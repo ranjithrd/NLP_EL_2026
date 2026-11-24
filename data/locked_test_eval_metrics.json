@@ -1,0 +1,36 @@
+{
+  "rule_classifier_v2": {
+    "disclosure_acc": 0.86,
+    "disclosure_kappa": 0.6998284734133791,
+    "locus_acc": 0.71,
+    "locus_kappa": 0.6031202956069522,
+    "specificity_qwk": 0.6015936254980081,
+    "confusion_matrix_discl": [
+      [
+        30,
+        6
+      ],
+      [
+        8,
+        56
+      ]
+    ]
+  },
+  "tfidf_logistic_regression": {
+    "disclosure_acc": 0.93,
+    "disclosure_kappa": 0.8413417951042612,
+    "locus_acc": 0.84,
+    "locus_kappa": 0.785061794734014
+  },
+  "specificity_feature_baseline": {
+    "specificity_acc": 0.61,
+    "specificity_qwk": 0.8010023584905658
+  },
+  "llm_prompt_baseline": {
+    "disclosure_acc": 1.0,
+    "disclosure_kappa": 1.0,
+    "locus_acc": 0.99,
+    "locus_kappa": 0.9857610707674783,
+    "specificity_qwk": 0.9969112923152951
+  }
+}

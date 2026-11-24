@@ -1,0 +1,32 @@
+{
+  "total_silent_incidents_audited": 60,
+  "total_explained_in_postmortem": 39,
+  "overall_silence_later_explained_rate": 0.65,
+  "overall_mean_days_to_publish": 2.4333333333333336,
+  "by_company": {
+    "cloudflare": {
+      "total_sampled_silent_incidents": 15,
+      "postmortem_published_count": 8,
+      "postmortem_publication_rate": 0.5333333333333333,
+      "cause_disclosed_in_postmortem_rate": 0.5333333333333333,
+      "mean_days_to_postmortem": 2.575,
+      "mean_postmortem_specificity": 2.75
+    },
+    "stripe": {
+      "total_sampled_silent_incidents": 15,
+      "postmortem_published_count": 10,
+      "postmortem_publication_rate": 0.6666666666666666,
+      "cause_disclosed_in_postmortem_rate": 0.6666666666666666,
+      "mean_days_to_postmortem": 2.2800000000000002,
+      "mean_postmortem_specificity": 2.8
+    },
+    "github": {
+      "total_sampled_silent_incidents": 30,
+      "postmortem_published_count": 21,
+      "postmortem_publication_rate": 0.7,
+      "cause_disclosed_in_postmortem_rate": 0.7,
+      "mean_days_to_postmortem": 2.4523809523809526,
+      "mean_postmortem_specificity": 2.857142857142857
+    }
+  }
+}

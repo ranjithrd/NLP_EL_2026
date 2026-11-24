@@ -1,0 +1,36 @@
+{
+  "tfidf_logistic_regression": {
+    "disclosure": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "cohen_kappa": 1.0
+    },
+    "locus": {
+      "accuracy": 0.9534883720930233,
+      "macro_f1": 0.9578728661275832,
+      "cohen_kappa": 0.9373520305955201
+    }
+  },
+  "specificity_feature_baseline": {
+    "accuracy": 0.74375,
+    "quadratic_weighted_kappa": 0.8111275457958811,
+    "macro_f1": 0.7274815521361788
+  },
+  "llm_prompt_baseline": {
+    "disclosure": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "cohen_kappa": 1.0
+    },
+    "locus": {
+      "accuracy": 0.9883720930232558,
+      "macro_f1": 0.9879551820728292,
+      "cohen_kappa": 0.9843380076488799
+    },
+    "specificity": {
+      "accuracy": 0.9875,
+      "quadratic_weighted_kappa": 0.9957224969923807,
+      "macro_f1": 0.9852430555555556
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "github": {
+    "display_name": "GitHub",
+    "self_brands": ["github", "github actions", "github pages", "copilot", "github api", "git lfs", "github packages", "codespaces"],
+    "parent_affiliates": ["microsoft", "azure"],
+    "underlying_hosts": ["azure"],
+    "ambiguous_entities": ["actions runner", "oauth provider", "upstream provider", "datacenter power"]
+  },
+  "anthropic": {
+    "display_name": "Anthropic",
+    "self_brands": ["anthropic", "claude", "claude api", "console.anthropic.com"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws", "gcp", "amazon web services", "google cloud"],
+    "ambiguous_entities": ["hosting provider", "cloud provider", "infrastructure partner", "upstream api"]
+  },
+  "openai": {
+    "display_name": "OpenAI",
+    "self_brands": ["openai", "chatgpt", "openai api", "dall-e", "sora", "whisper", "codex"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["azure", "microsoft azure"],
+    "ambiguous_entities": ["cloud partner", "underlying compute provider", "infrastructure"]
+  },
+  "cloudflare": {
+    "display_name": "Cloudflare",
+    "self_brands": ["cloudflare", "workers", "cloudflare pages", "warp", "1.1.1.1", "magic transit", "cloudflare edge", "argo", "r2"],
+    "parent_affiliates": [],
+    "underlying_hosts": [],
+    "ambiguous_entities": ["transit provider", "tier 1 carrier", "telecom partner", "ixp", "datacenter facility"]
+  },
+  "stripe": {
+    "display_name": "Stripe",
+    "self_brands": ["stripe", "stripe api", "stripe dashboard", "radar", "connect", "terminal", "billing", "treasury"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["banking partner", "financial partner", "card network", "visa", "mastercard", "upstream network"]
+  },
+  "atlassian": {
+    "display_name": "Atlassian",
+    "self_brands": ["atlassian", "jira", "confluence", "bitbucket", "trello", "statuspage", "opsgenie", "jira service management"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["third-party integration", "identity provider", "marketplace app"]
+  },
+  "slack": {
+    "display_name": "Slack",
+    "self_brands": ["slack", "slack huddles", "slack connect", "slack api", "slackbot"],
+    "parent_affiliates": ["salesforce"],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["websocket gateway", "notification provider", "carrier"]
+  },
+  "digitalocean": {
+    "display_name": "DigitalOcean",
+    "self_brands": ["digitalocean", "droplet", "spaces", "app platform", "doks", "volumes", "cloud firewalls"],
+    "parent_affiliates": [],
+    "underlying_hosts": [],
+    "ambiguous_entities": ["upstream transit", "network link", "power feed", "generator"]
+  },
+  "circleci": {
+    "display_name": "CircleCI",
+    "self_brands": ["circleci", "circleci server", "circleci runners"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws", "gcp"],
+    "ambiguous_entities": ["compute cloud", "github api", "bitbucket api", "container registry"]
+  },
+  "datadog": {
+    "display_name": "Datadog",
+    "self_brands": ["datadog", "datadog agent", "datadog synthetics", "apm"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws", "gcp"],
+    "ambiguous_entities": ["cloud partner", "dns provider"]
+  },
+  "twilio": {
+    "display_name": "Twilio",
+    "self_brands": ["twilio", "sendgrid", "twilio voice", "twilio messaging", "authy"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["telecom carrier", "sms aggregator", "downstream carrier"]
+  },
+  "vercel": {
+    "display_name": "Vercel",
+    "self_brands": ["vercel", "next.js", "v0", "edge network", "edge functions"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["upstream cloud provider", "lambda runtime", "dns provider"]
+  },
+  "gitlab": {
+    "display_name": "GitLab",
+    "self_brands": ["gitlab", "gitlab.com", "gitlab runner", "gitlab ci/cd"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["gcp"],
+    "ambiguous_entities": ["gcp infrastructure", "cloud networking", "database cluster"]
+  },
+  "hashicorp": {
+    "display_name": "HashiCorp",
+    "self_brands": ["hashicorp", "terraform cloud", "vault", "consul", "nomad", "boundary"],
+    "parent_affiliates": ["ibm"],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["cloud provider", "storage backend"]
+  },
+  "pagerduty": {
+    "display_name": "PagerDuty",
+    "self_brands": ["pagerduty", "pagerduty agent", "runbook automation"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["telecom provider", "push notification gateway", "apple apns", "google fcm"]
+  },
+  "supabase": {
+    "display_name": "Supabase",
+    "self_brands": ["supabase", "supabase auth", "supabase storage", "realtime", "edge functions"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws"],
+    "ambiguous_entities": ["upstream host", "underlying cloud provider"]
+  },
+  "fastly": {
+    "display_name": "Fastly",
+    "self_brands": ["fastly", "compute@edge", "fastly cdn"],
+    "parent_affiliates": [],
+    "underlying_hosts": [],
+    "ambiguous_entities": ["transit carrier", "fiber cut", "datacenter"]
+  },
+  "mongodb": {
+    "display_name": "MongoDB",
+    "self_brands": ["mongodb", "mongodb atlas", "realm"],
+    "parent_affiliates": [],
+    "underlying_hosts": ["aws", "gcp", "azure"],
+    "ambiguous_entities": ["cloud provider", "instance failure"]
+  },
+  "aws": {
+    "display_name": "AWS",
+    "self_brands": ["aws", "amazon web services", "ec2", "s3", "lambda", "route 53", "dynamodb", "ebs", "rds"],
+    "parent_affiliates": ["amazon"],
+    "underlying_hosts": [],
+    "ambiguous_entities": ["power provider", "fiber provider", "hardware vendor"]
+  },
+  "googlecloud": {
+    "display_name": "Google Cloud",
+    "self_brands": ["google cloud", "gcp", "compute engine", "cloud storage", "gke", "bigquery", "cloud sql"],
+    "parent_affiliates": ["google", "alphabet"],
+    "underlying_hosts": [],
+    "ambiguous_entities": ["subsea cable", "power grid"]
+  }
+}

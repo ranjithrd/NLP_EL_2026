@@ -1,0 +1,342 @@
+[
+  {
+    "test_num": 1,
+    "name": "Negated Cause",
+    "passed": true,
+    "input_text": "We have confirmed that this issue was not caused by a security incident or external cyberattack.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 2,
+    "name": "Remediation Only",
+    "passed": true,
+    "input_text": "We rolled back the latest database migration and API response latency has recovered to baseline.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": true,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 3,
+    "name": "Claims Known Unstated",
+    "passed": true,
+    "input_text": "The root cause has been identified by our engineering team and a mitigation is being rolled out.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": true,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 4,
+    "name": "Affiliate Blame",
+    "passed": true,
+    "input_text": "Actions job processing is degraded due to an ongoing outage in Microsoft Azure East US.",
+    "pred_discl": true,
+    "pred_locus": "external",
+    "pred_spec": 2,
+    "pred_subtype": "affiliate",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 5,
+    "name": "Cloud Host",
+    "passed": true,
+    "input_text": "Build runners cannot launch due to an EC2 API throttling error on AWS host infrastructure.",
+    "pred_discl": true,
+    "pred_locus": "external",
+    "pred_spec": 2,
+    "pred_subtype": "infrastructure",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 6,
+    "name": "Mixed Attribution",
+    "passed": true,
+    "input_text": "A sudden latency spike from our payment partner triggered a connection pool deadlock in our checkout service.",
+    "pred_discl": true,
+    "pred_locus": "mixed",
+    "pred_spec": 3,
+    "pred_subtype": "vendor",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 7,
+    "name": "Hedged Internal Cause",
+    "passed": true,
+    "input_text": "We believe the connection errors are related to an automated database index failover under heavy traffic.",
+    "pred_discl": true,
+    "pred_locus": "internal",
+    "pred_spec": 1,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": true,
+      "hedged": true
+    }
+  },
+  {
+    "test_num": 8,
+    "name": "Statuspage Boilerplate",
+    "passed": true,
+    "input_text": "Identified - The issue has been identified and a fix is being implemented.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 9,
+    "name": "Internal Spec 3",
+    "passed": true,
+    "input_text": "API requests failed due to an expired TLS certificate on the main ingress gateway.",
+    "pred_discl": true,
+    "pred_locus": "internal",
+    "pred_spec": 3,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 10,
+    "name": "Subsea Fiber Cut",
+    "passed": true,
+    "input_text": "Connectivity was severed due to a commercial subsea fiber optic cable cut in the Mediterranean.",
+    "pred_discl": true,
+    "pred_locus": "external",
+    "pred_spec": 3,
+    "pred_subtype": "environment",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 11,
+    "name": "Customer Script Loop",
+    "passed": true,
+    "input_text": "Degraded performance was caused by an aggressive retry loop from an automated customer script.",
+    "pred_discl": true,
+    "pred_locus": "external",
+    "pred_spec": 3,
+    "pred_subtype": "customer",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 12,
+    "name": "Open-Source Dependency",
+    "passed": true,
+    "input_text": "Orchestration failures resulted from a bug in the open-source terraform-provider-aws v5.2 library.",
+    "pred_discl": true,
+    "pred_locus": "external",
+    "pred_spec": 1,
+    "pred_subtype": "infrastructure",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": true,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 13,
+    "name": "Unclear Traffic Surge",
+    "passed": true,
+    "input_text": "Elevated response times were caused by an unexpected surge in network traffic load.",
+    "pred_discl": true,
+    "pred_locus": "unclear",
+    "pred_spec": 1,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": true,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 14,
+    "name": "Passive Voice Internal",
+    "passed": true,
+    "input_text": "A configuration change was made to edge routing tables without parameter validation.",
+    "pred_discl": true,
+    "pred_locus": "internal",
+    "pred_spec": 3,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 15,
+    "name": "Kernel Panic Spec 3",
+    "passed": true,
+    "input_text": "Out-of-memory kernel panic on primary caching nodes caused by an infinite loop in the session daemon.",
+    "pred_discl": true,
+    "pred_locus": "internal",
+    "pred_spec": 3,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 16,
+    "name": "Denial Outside Party",
+    "passed": true,
+    "input_text": "We have determined this issue is not an upstream carrier or transit provider failure.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 17,
+    "name": "Deferred Postmortem",
+    "passed": true,
+    "input_text": "The issue has been resolved. Detailed postmortem will be shared on our blog.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": true,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 18,
+    "name": "Cross-Sentence Cause",
+    "passed": true,
+    "input_text": "We found the issue. It was an expired SSL certificate on our container registry.",
+    "pred_discl": true,
+    "pred_locus": "internal",
+    "pred_spec": 3,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 19,
+    "name": "Carrier Hardware Failure",
+    "passed": true,
+    "input_text": "SMS delivery delays were caused by a hardware failure at our telecommunications gateway partner.",
+    "pred_discl": true,
+    "pred_locus": "external",
+    "pred_spec": 2,
+    "pred_subtype": "vendor",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  },
+  {
+    "test_num": 20,
+    "name": "Transient Self-Resolved",
+    "passed": true,
+    "input_text": "The issue was transient and has self-resolved with no further impact observed.",
+    "pred_discl": false,
+    "pred_locus": "none",
+    "pred_spec": 0,
+    "pred_subtype": "none",
+    "flags": {
+      "claims_known_unstated": false,
+      "implied_internal": false,
+      "deferred_to_postmortem": false,
+      "vague": false,
+      "hedged": false
+    }
+  }
+]

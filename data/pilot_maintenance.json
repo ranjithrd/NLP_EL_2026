@@ -1,0 +1,48 @@
+[
+  {
+    "incident_id": "INC-003",
+    "company_id": "github",
+    "title": "Planned Network Maintenance for GitHub Packages",
+    "impact": "maintenance",
+    "created_at": "2026-03-02T02:00:00Z",
+    "resolved_at": "2026-03-02T04:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "in_progress",
+        "created_at": "2026-03-02T02:00:00Z",
+        "body": "Scheduled maintenance is currently in progress. During this maintenance window, Packages will be read-only."
+      },
+      {
+        "update_id": "u2",
+        "status": "completed",
+        "created_at": "2026-03-02T04:00:00Z",
+        "body": "The scheduled network maintenance has been completed successfully."
+      }
+    ],
+    "templated_duplicate": false
+  },
+  {
+    "incident_id": "INC-030",
+    "company_id": "circleci",
+    "title": "Scheduled Infrastructure Upgrade",
+    "impact": "maintenance",
+    "created_at": "2026-03-29T01:00:00Z",
+    "resolved_at": "2026-03-29T03:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "in_progress",
+        "created_at": "2026-03-29T01:00:00Z",
+        "body": "We are performing scheduled maintenance on our database infrastructure."
+      },
+      {
+        "update_id": "u2",
+        "status": "completed",
+        "created_at": "2026-03-29T03:00:00Z",
+        "body": "The routine maintenance has been completed."
+      }
+    ],
+    "templated_duplicate": false
+  }
+]

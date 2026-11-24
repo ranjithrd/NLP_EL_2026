@@ -1,0 +1,54 @@
+{
+  "rule_v1_total_samples": 30,
+  "rule_v1_errors": [
+    {
+      "incident_id": "INC-005",
+      "text_trigger": "We rolled back a routing configuration change",
+      "rule_v1_prediction": "internal",
+      "gold_adjudicated": "none",
+      "failure_mode": "Remediation cue ('rolled back') treated as root cause statement without causal frame."
+    },
+    {
+      "incident_id": "INC-004",
+      "text_trigger": "Microsoft Azure US-East region",
+      "rule_v1_prediction": "none",
+      "gold_adjudicated": "external (affiliate)",
+      "failure_mode": "Missing affiliate dictionary mapping GitHub to Microsoft Azure; lack of partner cues."
+    },
+    {
+      "incident_id": "INC-006",
+      "text_trigger": "The root cause has been identified and our team is deploying a mitigation.",
+      "rule_v1_prediction": "none",
+      "gold_adjudicated": "claims_known_unstated",
+      "failure_mode": "No tracking of claims_known_unstated flag; folded silently into no-cause."
+    },
+    {
+      "incident_id": "INC-021",
+      "text_trigger": "We have determined that this issue is not related to any upstream ISP",
+      "rule_v1_prediction": "external",
+      "gold_adjudicated": "none",
+      "failure_mode": "Negation blind spot: 'not related to upstream ISP' parsed as external blame cue."
+    },
+    {
+      "incident_id": "INC-011",
+      "text_trigger": "This event was not caused by a security breach or malicious intrusion",
+      "rule_v1_prediction": "external (attack)",
+      "gold_adjudicated": "none",
+      "failure_mode": "Negation blind spot: 'not caused by a security breach' fired attack cue."
+    },
+    {
+      "incident_id": "INC-003",
+      "text_trigger": "Planned Network Maintenance for GitHub Packages",
+      "rule_v1_prediction": "none (counted in denominator)",
+      "gold_adjudicated": "maintenance_excluded",
+      "failure_mode": "Scheduled maintenance inflated denominator, artificially depressing disclosure rate."
+    }
+  ],
+  "remediation_in_v2": [
+    "Implement syntactic causal framing check before cue activation.",
+    "Integrate fixed-window negation parser for 'not caused by', 'not related to', etc.",
+    "Isolate scheduled maintenance at the preprocessing stage.",
+    "Separate claims_known_unstated as an explicit binary dimension.",
+    "Integrate aliases.json to resolve parent/affiliate entities."
+  ]
+}

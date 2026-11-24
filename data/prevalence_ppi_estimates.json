@@ -1,0 +1,16 @@
+{
+  "population_size": 749,
+  "labeled_gold_sample_size": 100,
+  "raw_unadjusted_no_cause_rate": 0.76,
+  "classify_and_count_corrected_no_cause_rate": 0.8964705882352941,
+  "gold_sample_no_cause_rate": 0.36,
+  "gold_sample_95_ci": [
+    0.26592,
+    0.45408
+  ],
+  "ppi_estimated_no_cause_rate": 0.74,
+  "ppi_95_ci": [
+    0.6602969980089498,
+    0.8197030019910502
+  ]
+}

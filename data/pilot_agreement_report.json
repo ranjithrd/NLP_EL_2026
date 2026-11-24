@@ -1,0 +1,23 @@
+{
+  "n_samples": 30,
+  "disclosure": {
+    "percent_agreement": 0.9666666666666667,
+    "cohen_kappa": 0.9230769230769231,
+    "gwet_ac1": 0.9412340842311457
+  },
+  "locus": {
+    "percent_agreement": 0.9,
+    "cohen_kappa": 0.862174578866769,
+    "gwet_ac1": 0.8779040189927082
+  },
+  "specificity": {
+    "percent_agreement": 0.9333333333333333,
+    "quadratic_weighted_kappa": 0.9801587301587301,
+    "cohen_kappa_unweighted": 0.899665551839465
+  },
+  "claims_known_unstated": {
+    "percent_agreement": 1.0,
+    "cohen_kappa": 1.0,
+    "gwet_ac1": 1.0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "disclosure": {
+    "accuracy": 0.8,
+    "cohen_kappa": 0.5992485911083282
+  },
+  "locus": {
+    "accuracy": 0.7875,
+    "cohen_kappa": 0.6972226860355094
+  },
+  "specificity": {
+    "accuracy": 0.675,
+    "quadratic_weighted_kappa": 0.6854197679970789
+  }
+}

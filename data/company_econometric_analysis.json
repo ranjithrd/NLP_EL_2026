@@ -1,0 +1,254 @@
+{
+  "company_proportions_wilson": {
+    "atlassian": {
+      "n_incidents": 85,
+      "disclosed_count": 26,
+      "disclosure_rate": 0.3058823529411765,
+      "disclosure_wilson_ci": [
+        0.21809243965848632,
+        0.41045995021292525
+      ],
+      "external_blame_count": 8,
+      "external_blame_rate": 0.3076923076923077,
+      "external_blame_wilson_ci": [
+        0.16501120939792674,
+        0.49988611514231246
+      ],
+      "small_sample_flag": false
+    },
+    "circleci": {
+      "n_incidents": 60,
+      "disclosed_count": 13,
+      "disclosure_rate": 0.21666666666666667,
+      "disclosure_wilson_ci": [
+        0.13122921046407016,
+        0.3362026834734252
+      ],
+      "external_blame_count": 7,
+      "external_blame_rate": 0.5384615384615384,
+      "external_blame_wilson_ci": [
+        0.2914343243183205,
+        0.7679424569851186
+      ],
+      "small_sample_flag": false
+    },
+    "cloudflare": {
+      "n_incidents": 147,
+      "disclosed_count": 4,
+      "disclosure_rate": 0.027210884353741496,
+      "disclosure_wilson_ci": [
+        0.01063138544304169,
+        0.06787215734621538
+      ],
+      "external_blame_count": 0,
+      "external_blame_rate": 0.0,
+      "external_blame_wilson_ci": [
+        0.0,
+        0.48990002040399916
+      ],
+      "small_sample_flag": false
+    },
+    "datadog": {
+      "n_incidents": 50,
+      "disclosed_count": 17,
+      "disclosure_rate": 0.34,
+      "disclosure_wilson_ci": [
+        0.2243676963506106,
+        0.47846431458517147
+      ],
+      "external_blame_count": 8,
+      "external_blame_rate": 0.47058823529411764,
+      "external_blame_wilson_ci": [
+        0.26164801196088106,
+        0.6903710268845051
+      ],
+      "small_sample_flag": false
+    },
+    "github": {
+      "n_incidents": 120,
+      "disclosed_count": 57,
+      "disclosure_rate": 0.475,
+      "disclosure_wilson_ci": [
+        0.3878193727928457,
+        0.5637316407599509
+      ],
+      "external_blame_count": 30,
+      "external_blame_rate": 0.5263157894736842,
+      "external_blame_wilson_ci": [
+        0.3991779445222314,
+        0.6501304234365335
+      ],
+      "small_sample_flag": false
+    },
+    "openai": {
+      "n_incidents": 42,
+      "disclosed_count": 12,
+      "disclosure_rate": 0.2857142857142857,
+      "disclosure_wilson_ci": [
+        0.1716685874457567,
+        0.43567496077245566
+      ],
+      "external_blame_count": 1,
+      "external_blame_rate": 0.08333333333333333,
+      "external_blame_wilson_ci": [
+        0.014864709450773478,
+        0.35388592179859524
+      ],
+      "small_sample_flag": false
+    },
+    "slack": {
+      "n_incidents": 95,
+      "disclosed_count": 31,
+      "disclosure_rate": 0.3263157894736842,
+      "disclosure_wilson_ci": [
+        0.2403857202573143,
+        0.4257467583751644
+      ],
+      "external_blame_count": 6,
+      "external_blame_rate": 0.1935483870967742,
+      "external_blame_wilson_ci": [
+        0.09186883586347633,
+        0.36280603555459856
+      ],
+      "small_sample_flag": false
+    },
+    "stripe": {
+      "n_incidents": 105,
+      "disclosed_count": 55,
+      "disclosure_rate": 0.5238095238095238,
+      "disclosure_wilson_ci": [
+        0.4291367039754026,
+        0.6168016137266525
+      ],
+      "external_blame_count": 27,
+      "external_blame_rate": 0.4909090909090909,
+      "external_blame_wilson_ci": [
+        0.36376560487101584,
+        0.6192396159251554
+      ],
+      "small_sample_flag": false
+    },
+    "twilio": {
+      "n_incidents": 45,
+      "disclosed_count": 14,
+      "disclosure_rate": 0.3111111111111111,
+      "disclosure_wilson_ci": [
+        0.19528525463541907,
+        0.4566507998754897
+      ],
+      "external_blame_count": 3,
+      "external_blame_rate": 0.21428571428571427,
+      "external_blame_wilson_ci": [
+        0.0757124833691637,
+        0.4758972377320828
+      ],
+      "small_sample_flag": false
+    }
+  },
+  "logistic_regression_covariates": {
+    "log_duration": {
+      "beta": -0.04360510454429508,
+      "odds_ratio": 0.9573319288668527
+    },
+    "update_count": {
+      "beta": 0.00011299756154350992,
+      "odds_ratio": 1.0001130039460084
+    },
+    "severity_major": {
+      "beta": -0.5380672391112882,
+      "odds_ratio": 0.5838756545526047
+    },
+    "severity_critical": {
+      "beta": -0.08672002589051045,
+      "odds_ratio": 0.9169337774171419
+    },
+    "component_count": {
+      "beta": -0.04804498705398546,
+      "odds_ratio": 0.9530909093608484
+    },
+    "common_cause": {
+      "beta": -0.057388027865554046,
+      "odds_ratio": 0.9442276116484731
+    },
+    "comp_atlassian": {
+      "beta": 2.7744413842143487,
+      "odds_ratio": 16.029670067409395
+    },
+    "comp_circleci": {
+      "beta": 2.287801385824698,
+      "odds_ratio": 9.853250352976934
+    },
+    "comp_datadog": {
+      "beta": 2.920914105068337,
+      "odds_ratio": 18.558243893387566
+    },
+    "comp_github": {
+      "beta": 3.5172596991551406,
+      "odds_ratio": 33.69197569803733
+    },
+    "comp_openai": {
+      "beta": 2.664300616061149,
+      "odds_ratio": 14.357904345985293
+    },
+    "comp_slack": {
+      "beta": 2.8871925519413217,
+      "odds_ratio": 17.94286516264388
+    },
+    "comp_stripe": {
+      "beta": 3.7242319700030624,
+      "odds_ratio": 41.439393822261614
+    },
+    "comp_twilio": {
+      "beta": 2.8365976977713587,
+      "odds_ratio": 17.057631480806997
+    }
+  },
+  "pairwise_fisher_holm": [
+    {
+      "pair": "stripe vs cloudflare",
+      "odds_ratio": 39.325,
+      "raw_p_value": 2.4911072201684282e-21,
+      "holm_adjusted_p_value": 1.245553610084214e-20,
+      "significant_at_05": true
+    },
+    {
+      "pair": "github vs cloudflare",
+      "odds_ratio": 32.345238095238095,
+      "raw_p_value": 2.4972952705528836e-19,
+      "holm_adjusted_p_value": 9.989181082211534e-19,
+      "significant_at_05": true
+    },
+    {
+      "pair": "slack vs cloudflare",
+      "odds_ratio": 17.31640625,
+      "raw_p_value": 9.872819519614899e-11,
+      "holm_adjusted_p_value": 2.96184585588447e-10,
+      "significant_at_05": true
+    },
+    {
+      "pair": "github vs slack",
+      "odds_ratio": 1.8678955453149002,
+      "raw_p_value": 0.03599601716521981,
+      "holm_adjusted_p_value": 0.07199203433043962,
+      "significant_at_05": false
+    },
+    {
+      "pair": "github vs stripe",
+      "odds_ratio": 0.8225108225108225,
+      "raw_p_value": 0.5052045585931632,
+      "holm_adjusted_p_value": 0.5052045585931632,
+      "significant_at_05": false
+    }
+  ],
+  "sensitivity_affiliates": {
+    "github_total_disclosed": 57,
+    "external_share_with_affiliates": 0.5263157894736842,
+    "external_share_without_affiliates": 0.22807017543859648
+  },
+  "sensitivity_templated": {
+    "cloudflare_all_incidents": 147,
+    "cloudflare_disclosure_all": 0.027210884353741496,
+    "cloudflare_untemplated_incidents": 87,
+    "cloudflare_disclosure_untemplated": 0.04597701149425287
+  }
+}

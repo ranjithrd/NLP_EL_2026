@@ -1,0 +1,1375 @@
+[
+  {
+    "incident_id": "INC-001",
+    "company_id": "cloudflare",
+    "title": "Cloudflare Network Degradation - London Datacenter",
+    "impact": "minor",
+    "created_at": "2026-03-01T10:00:00Z",
+    "resolved_at": "2026-03-01T11:15:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-01T10:00:00Z",
+        "body_raw": "We are investigating degraded performance in the London facility.",
+        "body_normalized": "We are investigating degraded performance in the London facility.",
+        "sentences": [
+          "We are investigating degraded performance in the London facility."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-01T10:30:00Z",
+        "body_raw": "Identified - The issue has been identified and a fix is being implemented.",
+        "body_normalized": "Identified - The issue has been identified and a fix is being implemented.",
+        "sentences": [
+          "Identified - The issue has been identified and a fix is being implemented."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-01T11:15:00Z",
+        "body_raw": "This incident has been resolved. Service is operating normally.",
+        "body_normalized": "This incident has been resolved. Service is operating normally.",
+        "sentences": [
+          "This incident has been resolved.",
+          "Service is operating normally."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "duplicate_count": 1,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating degraded performance in the London facility.",
+      "Identified - The issue has been identified and a fix is being implemented.",
+      "This incident has been resolved.",
+      "Service is operating normally."
+    ],
+    "sentence_count": 4,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-021",
+    "company_id": "cloudflare",
+    "title": "Intermittent Dashboard 502 Bad Gateway",
+    "impact": "minor",
+    "created_at": "2026-03-20T21:00:00Z",
+    "resolved_at": "2026-03-20T22:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-20T21:00:00Z",
+        "body_raw": "We are investigating intermittent errors when accessing the Cloudflare dashboard.",
+        "body_normalized": "We are investigating intermittent errors when accessing the Cloudflare dashboard.",
+        "sentences": [
+          "We are investigating intermittent errors when accessing the Cloudflare dashboard."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "monitoring",
+        "created_at": "2026-03-20T21:30:00Z",
+        "body_raw": "We have determined that this issue is not related to any upstream ISP or transit provider.",
+        "body_normalized": "We have determined that this issue is not related to any upstream ISP or transit provider.",
+        "sentences": [
+          "We have determined that this issue is not related to any upstream ISP or transit provider."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-20T22:00:00Z",
+        "body_raw": "Dashboard operations are normal.",
+        "body_normalized": "Dashboard operations are normal.",
+        "sentences": [
+          "Dashboard operations are normal."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating intermittent errors when accessing the Cloudflare dashboard.",
+      "We have determined that this issue is not related to any upstream ISP or transit provider.",
+      "Dashboard operations are normal."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-004",
+    "company_id": "github",
+    "title": "Degraded Performance with GitHub Actions",
+    "impact": "major",
+    "created_at": "2026-03-03T14:00:00Z",
+    "resolved_at": "2026-03-03T16:30:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-03T14:00:00Z",
+        "body_raw": "We are investigating delays in GitHub Actions job queues.",
+        "body_normalized": "We are investigating delays in GitHub Actions job queues.",
+        "sentences": [
+          "We are investigating delays in GitHub Actions job queues."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-03T15:10:00Z",
+        "body_raw": "Actions job queuing is degraded due to an upstream service interruption in Microsoft Azure US-East region.",
+        "body_normalized": "Actions job queuing is degraded due to an upstream service interruption in Microsoft Azure US-East region.",
+        "sentences": [
+          "Actions job queuing is degraded due to an upstream service interruption in Microsoft Azure US-East region."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-03T16:30:00Z",
+        "body_raw": "Azure services have recovered and all queued Actions jobs have completed.",
+        "body_normalized": "Azure services have recovered and all queued Actions jobs have completed.",
+        "sentences": [
+          "Azure services have recovered and all queued Actions jobs have completed."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating delays in GitHub Actions job queues.",
+      "Actions job queuing is degraded due to an upstream service interruption in Microsoft Azure US-East region.",
+      "Azure services have recovered and all queued Actions jobs have completed."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-022",
+    "company_id": "github",
+    "title": "GitHub Copilot Service Degradation",
+    "impact": "major",
+    "created_at": "2026-03-21T14:00:00Z",
+    "resolved_at": "2026-03-21T15:30:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-21T14:00:00Z",
+        "body_raw": "Copilot code completions are currently returning errors in IDE plugins.",
+        "body_normalized": "Copilot code completions are currently returning errors in IDE plugins.",
+        "sentences": [
+          "Copilot code completions are currently returning errors in IDE plugins."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-21T14:35:00Z",
+        "body_raw": "The root cause was an unhandled exception in our token serialization pipeline triggered by an update to model tokenizer weights.",
+        "body_normalized": "The root cause was an unhandled exception in our token serialization pipeline triggered by an update to model tokenizer weights.",
+        "sentences": [
+          "The root cause was an unhandled exception in our token serialization pipeline triggered by an update to model tokenizer weights."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-21T15:30:00Z",
+        "body_raw": "The tokenizer configuration was rolled back and completions are operational.",
+        "body_normalized": "The tokenizer configuration was rolled back and completions are operational.",
+        "sentences": [
+          "The tokenizer configuration was rolled back and completions are operational."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Copilot code completions are currently returning errors in IDE plugins.",
+      "The root cause was an unhandled exception in our token serialization pipeline triggered by an update to model tokenizer weights.",
+      "The tokenizer configuration was rolled back and completions are operational."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-005",
+    "company_id": "digitalocean",
+    "title": "Connectivity issues in NYC3",
+    "impact": "major",
+    "created_at": "2026-03-04T08:00:00Z",
+    "resolved_at": "2026-03-04T09:45:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-04T08:00:00Z",
+        "body_raw": "Our engineers are investigating packet loss affecting Droplets in NYC3.",
+        "body_normalized": "Our engineers are investigating packet loss affecting Droplets in NYC3.",
+        "sentences": [
+          "Our engineers are investigating packet loss affecting Droplets in NYC3."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "monitoring",
+        "created_at": "2026-03-04T09:15:00Z",
+        "body_raw": "We rolled back a routing configuration change and network latency has stabilized.",
+        "body_normalized": "We rolled back a routing configuration change and network latency has stabilized.",
+        "sentences": [
+          "We rolled back a routing configuration change and network latency has stabilized."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-04T09:45:00Z",
+        "body_raw": "All network links are healthy and the issue is resolved.",
+        "body_normalized": "All network links are healthy and the issue is resolved.",
+        "sentences": [
+          "All network links are healthy and the issue is resolved."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Our engineers are investigating packet loss affecting Droplets in NYC3.",
+      "We rolled back a routing configuration change and network latency has stabilized.",
+      "All network links are healthy and the issue is resolved."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-027",
+    "company_id": "digitalocean",
+    "title": "App Platform Build Failures",
+    "impact": "major",
+    "created_at": "2026-03-26T17:00:00Z",
+    "resolved_at": "2026-03-26T18:40:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-26T17:00:00Z",
+        "body_raw": "App Platform deployments are failing during the Docker build stage.",
+        "body_normalized": "App Platform deployments are failing during the Docker build stage.",
+        "sentences": [
+          "App Platform deployments are failing during the Docker build stage."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-26T17:45:00Z",
+        "body_raw": "We found the issue. It was an expired SSL certificate on our internal container registry.",
+        "body_normalized": "We found the issue. It was an expired SSL certificate on our internal container registry.",
+        "sentences": [
+          "We found the issue.",
+          "It was an expired SSL certificate on our internal container registry."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-26T18:40:00Z",
+        "body_raw": "Certificates were refreshed across all builders.",
+        "body_normalized": "Certificates were refreshed across all builders.",
+        "sentences": [
+          "Certificates were refreshed across all builders."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "App Platform deployments are failing during the Docker build stage.",
+      "We found the issue.",
+      "It was an expired SSL certificate on our internal container registry.",
+      "Certificates were refreshed across all builders."
+    ],
+    "sentence_count": 4,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-006",
+    "company_id": "anthropic",
+    "title": "Elevated Error Rates on Claude API",
+    "impact": "critical",
+    "created_at": "2026-03-05T18:00:00Z",
+    "resolved_at": "2026-03-05T20:10:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-05T18:00:00Z",
+        "body_raw": "We are experiencing elevated 500 errors across Claude API endpoints.",
+        "body_normalized": "We are experiencing elevated 500 errors across Claude API endpoints.",
+        "sentences": [
+          "We are experiencing elevated 500 errors across Claude API endpoints."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-05T18:45:00Z",
+        "body_raw": "The root cause has been identified and our team is deploying a mitigation.",
+        "body_normalized": "The root cause has been identified and our team is deploying a mitigation.",
+        "sentences": [
+          "The root cause has been identified and our team is deploying a mitigation."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-05T20:10:00Z",
+        "body_raw": "The mitigation is complete and API error rates have returned to baseline.",
+        "body_normalized": "The mitigation is complete and API error rates have returned to baseline.",
+        "sentences": [
+          "The mitigation is complete and API error rates have returned to baseline."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are experiencing elevated 500 errors across Claude API endpoints.",
+      "The root cause has been identified and our team is deploying a mitigation.",
+      "The mitigation is complete and API error rates have returned to baseline."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-007",
+    "company_id": "stripe",
+    "title": "Elevated API Latency on Checkout",
+    "impact": "major",
+    "created_at": "2026-03-06T12:00:00Z",
+    "resolved_at": "2026-03-06T13:40:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-06T12:00:00Z",
+        "body_raw": "We are observing increased response times for Checkout session creation.",
+        "body_normalized": "We are observing increased response times for Checkout session creation.",
+        "sentences": [
+          "We are observing increased response times for Checkout session creation."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-06T12:40:00Z",
+        "body_raw": "A sudden latency spike from an upstream card network partner caused connection pool exhaustion in our checkout service.",
+        "body_normalized": "A sudden latency spike from an upstream card network partner caused connection pool exhaustion in our checkout service.",
+        "sentences": [
+          "A sudden latency spike from an upstream card network partner caused connection pool exhaustion in our checkout service."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-06T13:40:00Z",
+        "body_raw": "Upstream partner latency resolved and connection pools have drained.",
+        "body_normalized": "Upstream partner latency resolved and connection pools have drained.",
+        "sentences": [
+          "Upstream partner latency resolved and connection pools have drained."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are observing increased response times for Checkout session creation.",
+      "A sudden latency spike from an upstream card network partner caused connection pool exhaustion in our checkout service.",
+      "Upstream partner latency resolved and connection pools have drained."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-025",
+    "company_id": "stripe",
+    "title": "Webhook Delivery Latency",
+    "impact": "minor",
+    "created_at": "2026-03-24T18:00:00Z",
+    "resolved_at": "2026-03-24T19:30:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-24T18:00:00Z",
+        "body_raw": "We are observing delays in dispatching webhook events to merchant endpoints.",
+        "body_normalized": "We are observing delays in dispatching webhook events to merchant endpoints.",
+        "sentences": [
+          "We are observing delays in dispatching webhook events to merchant endpoints."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-24T18:40:00Z",
+        "body_raw": "Webhook queues were backed up because a customer script entered an infinite loop of creating test charges, triggering rate limits on shared dispatch workers.",
+        "body_normalized": "Webhook queues were backed up because a customer script entered an infinite loop of creating test charges, triggering rate limits on shared dispatch workers.",
+        "sentences": [
+          "Webhook queues were backed up because a customer script entered an infinite loop of creating test charges, triggering rate limits on shared dispatch workers."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-24T19:30:00Z",
+        "body_raw": "The offending account was isolated and backlog queues have cleared.",
+        "body_normalized": "The offending account was isolated and backlog queues have cleared.",
+        "sentences": [
+          "The offending account was isolated and backlog queues have cleared."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are observing delays in dispatching webhook events to merchant endpoints.",
+      "Webhook queues were backed up because a customer script entered an infinite loop of creating test charges, triggering rate limits on shared dispatch workers.",
+      "The offending account was isolated and backlog queues have cleared."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-008",
+    "company_id": "slack",
+    "title": "Issues sending messages and loading channels",
+    "impact": "critical",
+    "created_at": "2026-03-07T15:20:00Z",
+    "resolved_at": "2026-03-07T17:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-07T15:20:00Z",
+        "body_raw": "Customers may be experiencing difficulties sending messages in Slack.",
+        "body_normalized": "Customers may be experiencing difficulties sending messages in Slack.",
+        "sentences": [
+          "Customers may be experiencing difficulties sending messages in Slack."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-07T16:05:00Z",
+        "body_raw": "We believe the connection errors are related to an automated database index failover that stalled under heavy traffic.",
+        "body_normalized": "We believe the connection errors are related to an automated database index failover that stalled under heavy traffic.",
+        "sentences": [
+          "We believe the connection errors are related to an automated database index failover that stalled under heavy traffic."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-07T17:00:00Z",
+        "body_raw": "Database nodes have re-synchronized and messaging is fully operational.",
+        "body_normalized": "Database nodes have re-synchronized and messaging is fully operational.",
+        "sentences": [
+          "Database nodes have re-synchronized and messaging is fully operational."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Customers may be experiencing difficulties sending messages in Slack.",
+      "We believe the connection errors are related to an automated database index failover that stalled under heavy traffic.",
+      "Database nodes have re-synchronized and messaging is fully operational."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-029",
+    "company_id": "slack",
+    "title": "Slack Huddles Disconnections",
+    "impact": "minor",
+    "created_at": "2026-03-28T19:00:00Z",
+    "resolved_at": "2026-03-28T20:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-28T19:00:00Z",
+        "body_raw": "Users are reporting dropped audio in Slack Huddles.",
+        "body_normalized": "Users are reporting dropped audio in Slack Huddles.",
+        "sentences": [
+          "Users are reporting dropped audio in Slack Huddles."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "monitoring",
+        "created_at": "2026-03-28T19:35:00Z",
+        "body_raw": "Audio drops were initially suspected to be a carrier routing issue. However, our investigation confirmed it was caused by a memory leak in our WebRTC gateway cluster.",
+        "body_normalized": "Audio drops were initially suspected to be a carrier routing issue. However, our investigation confirmed it was caused by a memory leak in our WebRTC gateway cluster.",
+        "sentences": [
+          "Audio drops were initially suspected to be a carrier routing issue.",
+          "However, our investigation confirmed it was caused by a memory leak in our WebRTC gateway cluster."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-28T20:00:00Z",
+        "body_raw": "Gateway servers were patched and audio connections are stable.",
+        "body_normalized": "Gateway servers were patched and audio connections are stable.",
+        "sentences": [
+          "Gateway servers were patched and audio connections are stable."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Users are reporting dropped audio in Slack Huddles.",
+      "Audio drops were initially suspected to be a carrier routing issue.",
+      "However, our investigation confirmed it was caused by a memory leak in our WebRTC gateway cluster.",
+      "Gateway servers were patched and audio connections are stable."
+    ],
+    "sentence_count": 4,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-009",
+    "company_id": "openai",
+    "title": "API Outage due to Expired TLS Certificate",
+    "impact": "critical",
+    "created_at": "2026-03-08T09:00:00Z",
+    "resolved_at": "2026-03-08T09:45:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "resolved",
+        "created_at": "2026-03-08T09:45:00Z",
+        "body_raw": "API requests failed between 09:00 UTC and 09:40 UTC due to an expired TLS certificate on the main API ingress gateway. A renewed certificate was installed.",
+        "body_normalized": "API requests failed between 09:00 UTC and 09:40 UTC due to an expired TLS certificate on the main API ingress gateway. A renewed certificate was installed.",
+        "sentences": [
+          "API requests failed between 09:00 UTC and 09:40 UTC due to an expired TLS certificate on the main API ingress gateway.",
+          "A renewed certificate was installed."
+        ],
+        "position_index": 0
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "API requests failed between 09:00 UTC and 09:40 UTC due to an expired TLS certificate on the main API ingress gateway.",
+      "A renewed certificate was installed."
+    ],
+    "sentence_count": 2,
+    "update_count": 1
+  },
+  {
+    "incident_id": "INC-010",
+    "company_id": "circleci",
+    "title": "Build Runner Delays across Linux Workflows",
+    "impact": "major",
+    "created_at": "2026-03-09T11:00:00Z",
+    "resolved_at": "2026-03-09T13:15:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-09T11:00:00Z",
+        "body_raw": "We are investigating an issue preventing new compute containers from provisioning.",
+        "body_normalized": "We are investigating an issue preventing new compute containers from provisioning.",
+        "sentences": [
+          "We are investigating an issue preventing new compute containers from provisioning."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-09T11:50:00Z",
+        "body_raw": "Container provisioning failures were caused by an EC2 API throttling error on our underlying AWS host infrastructure.",
+        "body_normalized": "Container provisioning failures were caused by an EC2 API throttling error on our underlying AWS host infrastructure.",
+        "sentences": [
+          "Container provisioning failures were caused by an EC2 API throttling error on our underlying AWS host infrastructure."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-09T13:15:00Z",
+        "body_raw": "AWS quota limits were raised and build backlogs have cleared.",
+        "body_normalized": "AWS quota limits were raised and build backlogs have cleared.",
+        "sentences": [
+          "AWS quota limits were raised and build backlogs have cleared."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating an issue preventing new compute containers from provisioning.",
+      "Container provisioning failures were caused by an EC2 API throttling error on our underlying AWS host infrastructure.",
+      "AWS quota limits were raised and build backlogs have cleared."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-011",
+    "company_id": "datadog",
+    "title": "Metrics ingestion delays",
+    "impact": "minor",
+    "created_at": "2026-03-10T14:10:00Z",
+    "resolved_at": "2026-03-10T15:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-10T14:10:00Z",
+        "body_raw": "We are investigating delayed graph updates for metrics in US1.",
+        "body_normalized": "We are investigating delayed graph updates for metrics in US1.",
+        "sentences": [
+          "We are investigating delayed graph updates for metrics in US1."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "monitoring",
+        "created_at": "2026-03-10T14:35:00Z",
+        "body_raw": "This event was not caused by a security breach or malicious intrusion. We have verified our systems are secure.",
+        "body_normalized": "This event was not caused by a security breach or malicious intrusion. We have verified our systems are secure.",
+        "sentences": [
+          "This event was not caused by a security breach or malicious intrusion.",
+          "We have verified our systems are secure."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-10T15:00:00Z",
+        "body_raw": "Metric pipelines have caught up. Full postmortem will be shared on our engineering blog.",
+        "body_normalized": "Metric pipelines have caught up. Full postmortem will be shared on our engineering blog.",
+        "sentences": [
+          "Metric pipelines have caught up.",
+          "Full postmortem will be shared on our engineering blog."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": true,
+    "all_sentences": [
+      "We are investigating delayed graph updates for metrics in US1.",
+      "This event was not caused by a security breach or malicious intrusion.",
+      "We have verified our systems are secure.",
+      "Metric pipelines have caught up.",
+      "Full postmortem will be shared on our engineering blog."
+    ],
+    "sentence_count": 5,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-026",
+    "company_id": "datadog",
+    "title": "Synthetics Test Execution Delay",
+    "impact": "minor",
+    "created_at": "2026-03-25T13:00:00Z",
+    "resolved_at": "2026-03-25T14:10:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-25T13:00:00Z",
+        "body_raw": "Synthetic monitoring tests are executing with delayed schedules in EU region.",
+        "body_normalized": "Synthetic monitoring tests are executing with delayed schedules in EU region.",
+        "sentences": [
+          "Synthetic monitoring tests are executing with delayed schedules in EU region."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "resolved",
+        "created_at": "2026-03-25T14:10:00Z",
+        "body_raw": "Execution queues have normalized. Root cause analysis will be published in a postmortem report next week.",
+        "body_normalized": "Execution queues have normalized. Root cause analysis will be published in a postmortem report next week.",
+        "sentences": [
+          "Execution queues have normalized.",
+          "Root cause analysis will be published in a postmortem report next week."
+        ],
+        "position_index": 1
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": true,
+    "all_sentences": [
+      "Synthetic monitoring tests are executing with delayed schedules in EU region.",
+      "Execution queues have normalized.",
+      "Root cause analysis will be published in a postmortem report next week."
+    ],
+    "sentence_count": 3,
+    "update_count": 2
+  },
+  {
+    "incident_id": "INC-012",
+    "company_id": "atlassian",
+    "title": "Jira Service Management Portal Inaccessible",
+    "impact": "major",
+    "created_at": "2026-03-11T16:00:00Z",
+    "resolved_at": "2026-03-11T18:20:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-11T16:00:00Z",
+        "body_raw": "Users are encountering HTTP 503 errors when accessing customer portals.",
+        "body_normalized": "Users are encountering HTTP 503 errors when accessing customer portals.",
+        "sentences": [
+          "Users are encountering HTTP 503 errors when accessing customer portals."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-11T16:45:00Z",
+        "body_raw": "A configuration change was made to the edge routing table without required parameter validation.",
+        "body_normalized": "A configuration change was made to the edge routing table without required parameter validation.",
+        "sentences": [
+          "A configuration change was made to the edge routing table without required parameter validation."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-11T18:20:00Z",
+        "body_raw": "The bad configuration was reverted and traffic has normalized.",
+        "body_normalized": "The bad configuration was reverted and traffic has normalized.",
+        "sentences": [
+          "The bad configuration was reverted and traffic has normalized."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Users are encountering HTTP 503 errors when accessing customer portals.",
+      "A configuration change was made to the edge routing table without required parameter validation.",
+      "The bad configuration was reverted and traffic has normalized."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-028",
+    "company_id": "atlassian",
+    "title": "Bitbucket Pipelines Processing Outage",
+    "impact": "critical",
+    "created_at": "2026-03-27T08:00:00Z",
+    "resolved_at": "2026-03-27T10:30:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-27T08:00:00Z",
+        "body_raw": "Pipelines builds are failing to start across all repositories.",
+        "body_normalized": "Pipelines builds are failing to start across all repositories.",
+        "sentences": [
+          "Pipelines builds are failing to start across all repositories."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-27T09:10:00Z",
+        "body_raw": "The outage was caused by an unexpected DDoS attack targeting our public webhook receiver endpoints.",
+        "body_normalized": "The outage was caused by an unexpected DDoS attack targeting our public webhook receiver endpoints.",
+        "sentences": [
+          "The outage was caused by an unexpected DDoS attack targeting our public webhook receiver endpoints."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-27T10:30:00Z",
+        "body_raw": "DDoS mitigation rules were engaged and malicious traffic was dropped.",
+        "body_normalized": "DDoS mitigation rules were engaged and malicious traffic was dropped.",
+        "sentences": [
+          "DDoS mitigation rules were engaged and malicious traffic was dropped."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Pipelines builds are failing to start across all repositories.",
+      "The outage was caused by an unexpected DDoS attack targeting our public webhook receiver endpoints.",
+      "DDoS mitigation rules were engaged and malicious traffic was dropped."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-013",
+    "company_id": "twilio",
+    "title": "SMS Delivery Failures to UK Numbers",
+    "impact": "major",
+    "created_at": "2026-03-12T07:30:00Z",
+    "resolved_at": "2026-03-12T09:10:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-12T07:30:00Z",
+        "body_raw": "We are monitoring increased message delivery delays for UK mobile carriers.",
+        "body_normalized": "We are monitoring increased message delivery delays for UK mobile carriers.",
+        "sentences": [
+          "We are monitoring increased message delivery delays for UK mobile carriers."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-12T08:15:00Z",
+        "body_raw": "Delivery failures are due to an unplanned hardware reboot at a major downstream carrier's signaling gateway.",
+        "body_normalized": "Delivery failures are due to an unplanned hardware reboot at a major downstream carrier's signaling gateway.",
+        "sentences": [
+          "Delivery failures are due to an unplanned hardware reboot at a major downstream carrier's signaling gateway."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-12T09:10:00Z",
+        "body_raw": "The telecommunications carrier resolved their gateway reboot and delivery receipts are normal.",
+        "body_normalized": "The telecommunications carrier resolved their gateway reboot and delivery receipts are normal.",
+        "sentences": [
+          "The telecommunications carrier resolved their gateway reboot and delivery receipts are normal."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are monitoring increased message delivery delays for UK mobile carriers.",
+      "Delivery failures are due to an unplanned hardware reboot at a major downstream carrier's signaling gateway.",
+      "The telecommunications carrier resolved their gateway reboot and delivery receipts are normal."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-014",
+    "company_id": "fastly",
+    "title": "Global CDN Degradation",
+    "impact": "critical",
+    "created_at": "2026-03-13T10:00:00Z",
+    "resolved_at": "2026-03-13T11:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-13T10:00:00Z",
+        "body_raw": "We are investigating global traffic anomalies and 503 errors across our CDN POPs.",
+        "body_normalized": "We are investigating global traffic anomalies and 503 errors across our CDN POPs.",
+        "sentences": [
+          "We are investigating global traffic anomalies and 503 errors across our CDN POPs."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-13T10:25:00Z",
+        "body_raw": "The service disruption was triggered by a valid customer configuration change that exposed a dormant software bug in our caching proxy daemon.",
+        "body_normalized": "The service disruption was triggered by a valid customer configuration change that exposed a dormant software bug in our caching proxy daemon.",
+        "sentences": [
+          "The service disruption was triggered by a valid customer configuration change that exposed a dormant software bug in our caching proxy daemon."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-13T11:00:00Z",
+        "body_raw": "A configuration patch was deployed globally to deactivate the buggy codepath.",
+        "body_normalized": "A configuration patch was deployed globally to deactivate the buggy codepath.",
+        "sentences": [
+          "A configuration patch was deployed globally to deactivate the buggy codepath."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating global traffic anomalies and 503 errors across our CDN POPs.",
+      "The service disruption was triggered by a valid customer configuration change that exposed a dormant software bug in our caching proxy daemon.",
+      "A configuration patch was deployed globally to deactivate the buggy codepath."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-015",
+    "company_id": "vercel",
+    "title": "Build Queue Backlog",
+    "impact": "minor",
+    "created_at": "2026-03-14T19:00:00Z",
+    "resolved_at": "2026-03-14T20:15:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-14T19:00:00Z",
+        "body_raw": "Build deployments are taking longer than expected to start.",
+        "body_normalized": "Build deployments are taking longer than expected to start.",
+        "sentences": [
+          "Build deployments are taking longer than expected to start."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "monitoring",
+        "created_at": "2026-03-14T19:40:00Z",
+        "body_raw": "Queue times were caused by an unexpected surge in deployment traffic.",
+        "body_normalized": "Queue times were caused by an unexpected surge in deployment traffic.",
+        "sentences": [
+          "Queue times were caused by an unexpected surge in deployment traffic."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-14T20:15:00Z",
+        "body_raw": "Additional worker capacity was allocated and build times are back to normal.",
+        "body_normalized": "Additional worker capacity was allocated and build times are back to normal.",
+        "sentences": [
+          "Additional worker capacity was allocated and build times are back to normal."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Build deployments are taking longer than expected to start.",
+      "Queue times were caused by an unexpected surge in deployment traffic.",
+      "Additional worker capacity was allocated and build times are back to normal."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-016",
+    "company_id": "supabase",
+    "title": "Authentication Errors in ap-southeast-1",
+    "impact": "major",
+    "created_at": "2026-03-15T04:00:00Z",
+    "resolved_at": "2026-03-15T05:30:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-15T04:00:00Z",
+        "body_raw": "We are observing elevated error rates for GoTrue authentication requests in Singapore.",
+        "body_normalized": "We are observing elevated error rates for GoTrue authentication requests in Singapore.",
+        "sentences": [
+          "We are observing elevated error rates for GoTrue authentication requests in Singapore."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-15T04:45:00Z",
+        "body_raw": "Authentication failures resulted from a race condition in the connection pooler introduced in version 0.24.1.",
+        "body_normalized": "Authentication failures resulted from a race condition in the connection pooler introduced in version 0.24.1.",
+        "sentences": [
+          "Authentication failures resulted from a race condition in the connection pooler introduced in version 0.24.1."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-15T05:30:00Z",
+        "body_raw": "Version 0.24.2 with the concurrency fix has been deployed across all Singapore nodes.",
+        "body_normalized": "Version 0.24.2 with the concurrency fix has been deployed across all Singapore nodes.",
+        "sentences": [
+          "Version 0.24.2 with the concurrency fix has been deployed across all Singapore nodes."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are observing elevated error rates for GoTrue authentication requests in Singapore.",
+      "Authentication failures resulted from a race condition in the connection pooler introduced in version 0.24.1.",
+      "Version 0.24.2 with the concurrency fix has been deployed across all Singapore nodes."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-017",
+    "company_id": "gitlab",
+    "title": "GitLab.com CI/CD Shared Runners Unavailable",
+    "impact": "critical",
+    "created_at": "2026-03-16T13:00:00Z",
+    "resolved_at": "2026-03-16T15:20:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-16T13:00:00Z",
+        "body_raw": "Shared runners are failing to pick up new pipeline jobs.",
+        "body_normalized": "Shared runners are failing to pick up new pipeline jobs.",
+        "sentences": [
+          "Shared runners are failing to pick up new pipeline jobs."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-16T14:00:00Z",
+        "body_raw": "Runner manager nodes lost connectivity due to a fiber line cut between two Google Cloud datacenters in us-central1.",
+        "body_normalized": "Runner manager nodes lost connectivity due to a fiber line cut between two Google Cloud datacenters in us-central1.",
+        "sentences": [
+          "Runner manager nodes lost connectivity due to a fiber line cut between two Google Cloud datacenters in us-central1."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-16T15:20:00Z",
+        "body_raw": "Google engineers rerouted redundant fiber links and runner capacity is restored.",
+        "body_normalized": "Google engineers rerouted redundant fiber links and runner capacity is restored.",
+        "sentences": [
+          "Google engineers rerouted redundant fiber links and runner capacity is restored."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "Shared runners are failing to pick up new pipeline jobs.",
+      "Runner manager nodes lost connectivity due to a fiber line cut between two Google Cloud datacenters in us-central1.",
+      "Google engineers rerouted redundant fiber links and runner capacity is restored."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-018",
+    "company_id": "hashicorp",
+    "title": "Terraform Cloud State API Latency",
+    "impact": "minor",
+    "created_at": "2026-03-17T11:00:00Z",
+    "resolved_at": "2026-03-17T12:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-17T11:00:00Z",
+        "body_raw": "We are investigating reports of slow run triggers on Terraform Cloud.",
+        "body_normalized": "We are investigating reports of slow run triggers on Terraform Cloud.",
+        "sentences": [
+          "We are investigating reports of slow run triggers on Terraform Cloud."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "resolved",
+        "created_at": "2026-03-17T12:00:00Z",
+        "body_raw": "Performance has recovered. The issue was transient and no further degradation is observed.",
+        "body_normalized": "Performance has recovered. The issue was transient and no further degradation is observed.",
+        "sentences": [
+          "Performance has recovered.",
+          "The issue was transient and no further degradation is observed."
+        ],
+        "position_index": 1
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating reports of slow run triggers on Terraform Cloud.",
+      "Performance has recovered.",
+      "The issue was transient and no further degradation is observed."
+    ],
+    "sentence_count": 3,
+    "update_count": 2
+  },
+  {
+    "incident_id": "INC-019",
+    "company_id": "pagerduty",
+    "title": "Push Notification Delays on iOS",
+    "impact": "major",
+    "created_at": "2026-03-18T16:00:00Z",
+    "resolved_at": "2026-03-18T17:45:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-18T16:00:00Z",
+        "body_raw": "We are investigating reports of delayed mobile push notifications for iOS users.",
+        "body_normalized": "We are investigating reports of delayed mobile push notifications for iOS users.",
+        "sentences": [
+          "We are investigating reports of delayed mobile push notifications for iOS users."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-18T16:40:00Z",
+        "body_raw": "Push delays were caused by connection timeouts communicating with Apple's Push Notification Service (APNs).",
+        "body_normalized": "Push delays were caused by connection timeouts communicating with Apple's Push Notification Service (APNs).",
+        "sentences": [
+          "Push delays were caused by connection timeouts communicating with Apple's Push Notification Service (APNs)."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-18T17:45:00Z",
+        "body_raw": "Apple APNs connection stability recovered and notification queues have drained.",
+        "body_normalized": "Apple APNs connection stability recovered and notification queues have drained.",
+        "sentences": [
+          "Apple APNs connection stability recovered and notification queues have drained."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating reports of delayed mobile push notifications for iOS users.",
+      "Push delays were caused by connection timeouts communicating with Apple's Push Notification Service (APNs).",
+      "Apple APNs connection stability recovered and notification queues have drained."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-020",
+    "company_id": "mongodb",
+    "title": "Atlas Cluster Provisioning Stalled",
+    "impact": "major",
+    "created_at": "2026-03-19T08:00:00Z",
+    "resolved_at": "2026-03-19T10:10:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-19T08:00:00Z",
+        "body_raw": "New Atlas cluster creations in Azure regions are experiencing timeouts.",
+        "body_normalized": "New Atlas cluster creations in Azure regions are experiencing timeouts.",
+        "sentences": [
+          "New Atlas cluster creations in Azure regions are experiencing timeouts."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-19T09:00:00Z",
+        "body_raw": "A bug in the open-source terraform-provider-azure library caused failed resource registrations when handling tags with special characters.",
+        "body_normalized": "A bug in the open-source terraform-provider-azure library caused failed resource registrations when handling tags with special characters.",
+        "sentences": [
+          "A bug in the open-source terraform-provider-azure library caused failed resource registrations when handling tags with special characters."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-19T10:10:00Z",
+        "body_raw": "A hotfix patching the library dependency was applied to our orchestration service.",
+        "body_normalized": "A hotfix patching the library dependency was applied to our orchestration service.",
+        "sentences": [
+          "A hotfix patching the library dependency was applied to our orchestration service."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "New Atlas cluster creations in Azure regions are experiencing timeouts.",
+      "A bug in the open-source terraform-provider-azure library caused failed resource registrations when handling tags with special characters.",
+      "A hotfix patching the library dependency was applied to our orchestration service."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-023",
+    "company_id": "aws",
+    "title": "Elevated Error Rates for Amazon S3 Requests in US-EAST-1",
+    "impact": "critical",
+    "created_at": "2026-03-22T06:00:00Z",
+    "resolved_at": "2026-03-22T09:00:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-22T06:00:00Z",
+        "body_raw": "We are investigating increased error rates for S3 API calls in US-EAST-1.",
+        "body_normalized": "We are investigating increased error rates for S3 API calls in US-EAST-1.",
+        "sentences": [
+          "We are investigating increased error rates for S3 API calls in US-EAST-1."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-22T07:15:00Z",
+        "body_raw": "An authorized S3 administrative command was executed with incorrect parameters, inadvertently removing a larger number of subsystem servers than intended.",
+        "body_normalized": "An authorized S3 administrative command was executed with incorrect parameters, inadvertently removing a larger number of subsystem servers than intended.",
+        "sentences": [
+          "An authorized S3 administrative command was executed with incorrect parameters, inadvertently removing a larger number of subsystem servers than intended."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-22T09:00:00Z",
+        "body_raw": "Subsystem servers were restarted and S3 request processing has fully recovered.",
+        "body_normalized": "Subsystem servers were restarted and S3 request processing has fully recovered.",
+        "sentences": [
+          "Subsystem servers were restarted and S3 request processing has fully recovered."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are investigating increased error rates for S3 API calls in US-EAST-1.",
+      "An authorized S3 administrative command was executed with incorrect parameters, inadvertently removing a larger number of subsystem servers than intended.",
+      "Subsystem servers were restarted and S3 request processing has fully recovered."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  },
+  {
+    "incident_id": "INC-024",
+    "company_id": "googlecloud",
+    "title": "Cloud Spanner API Elevated Latency",
+    "impact": "minor",
+    "created_at": "2026-03-23T11:00:00Z",
+    "resolved_at": "2026-03-23T12:15:00Z",
+    "updates": [
+      {
+        "update_id": "u1",
+        "status": "investigating",
+        "created_at": "2026-03-23T11:00:00Z",
+        "body_raw": "We are experiencing elevated read latencies for Cloud Spanner instances in europe-west3.",
+        "body_normalized": "We are experiencing elevated read latencies for Cloud Spanner instances in europe-west3.",
+        "sentences": [
+          "We are experiencing elevated read latencies for Cloud Spanner instances in europe-west3."
+        ],
+        "position_index": 0
+      },
+      {
+        "update_id": "u2",
+        "status": "identified",
+        "created_at": "2026-03-23T11:35:00Z",
+        "body_raw": "We believe the latency was caused by a localized electrical utility fault that forced a backup generator switchover at our Frankfurt data facility.",
+        "body_normalized": "We believe the latency was caused by a localized electrical utility fault that forced a backup generator switchover at our Frankfurt data facility.",
+        "sentences": [
+          "We believe the latency was caused by a localized electrical utility fault that forced a backup generator switchover at our Frankfurt data facility."
+        ],
+        "position_index": 1
+      },
+      {
+        "update_id": "u3",
+        "status": "resolved",
+        "created_at": "2026-03-23T12:15:00Z",
+        "body_raw": "Grid power has stabilized and Spanner read latency is back to normal.",
+        "body_normalized": "Grid power has stabilized and Spanner read latency is back to normal.",
+        "sentences": [
+          "Grid power has stabilized and Spanner read latency is back to normal."
+        ],
+        "position_index": 2
+      }
+    ],
+    "templated_duplicate": false,
+    "postmortem_linked": false,
+    "all_sentences": [
+      "We are experiencing elevated read latencies for Cloud Spanner instances in europe-west3.",
+      "We believe the latency was caused by a localized electrical utility fault that forced a backup generator switchover at our Frankfurt data facility.",
+      "Grid power has stabilized and Spanner read latency is back to normal."
+    ],
+    "sentence_count": 3,
+    "update_count": 3
+  }
+]

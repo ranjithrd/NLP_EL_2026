@@ -1,0 +1,9 @@
+{
+  "raw_count": 30,
+  "templated_dropped": 1,
+  "deduped_count": 29,
+  "maintenance_dropped": 2,
+  "unplanned_count": 27,
+  "analysable_count": 27,
+  "timestamp_utc": "2026-11-24T16:10:35.519383+00:00"
+}
