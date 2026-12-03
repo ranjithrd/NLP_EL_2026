@@ -45,3 +45,15 @@ def save(set_name, codes):
         d["labels"][ids[n]] = {**parse(code), "annotator": "ai", "code": code, "labelled_on": str(date.today())}
     p.write_text(json.dumps(d, indent=1), encoding="utf-8")
     return len(d["labels"]), len(ids)
+
+
+REST = DATA_DIR / "labels" / "rest_ai.json"
+
+
+def save_ids(codes):
+    """codes: {incident_id: code} for incidents outside the sampled sets -> data/labels/rest_ai.json."""
+    d = json.loads(REST.read_text()) if REST.exists() else {"provenance": PROVENANCE + " Incidents outside the sampled sets; read with routine boilerplate sentences removed.", "labels": {}}
+    for i, code in codes.items():
+        d["labels"][i] = {**parse(code), "annotator": "ai", "code": code, "labelled_on": str(date.today())}
+    REST.write_text(json.dumps(d, indent=1), encoding="utf-8")
+    return len(d["labels"])
