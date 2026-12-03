@@ -3,6 +3,7 @@ Handles normalization, sentence segmentation, deduplication, maintenance filteri
 and funnel metrics logging.
 """
 
+import html
 import json
 import re
 import unicodedata
@@ -28,14 +29,15 @@ def normalize_text(text: str) -> str:
     """Strip HTML, markdown, normalize unicode/whitespace, mask URLs, strip emoji."""
     if not text:
         return ""
-    # Unicode NFKC
-    text = unicodedata.normalize("NFKC", text)
-    # Convert markdown links to text + <URL>
-    text = MARKDOWN_LINK_RE.sub(r"\1 <URL>", text)
-    # Mask remaining raw URLs
-    text = URL_RE.sub("<URL>", text)
-    # Strip HTML
+    # Unicode NFKC, after decoding entities such as &nbsp;
+    text = unicodedata.normalize("NFKC", html.unescape(text))
+    # Links become their text plus a <URL> token. Tags are stripped before the token
+    # is inserted, otherwise the tag stripper would delete the token itself.
+    text = re.sub(r"<a\s[^>]*href=[^>]*>(.*?)</a>", r"\1 \\ue000", text, flags=re.I | re.S)
     text = HTML_TAG_RE.sub(" ", text)
+    text = MARKDOWN_LINK_RE.sub("\\1 \ue000", text)
+    text = URL_RE.sub("\ue000", text)
+    text = text.replace("\\ue000", "\ue000").replace("\ue000", "<URL>")
     # Strip emoji
     text = EMOJI_RE.sub("", text)
     # Normalize whitespace
@@ -48,6 +50,11 @@ def segment_sentences(text: str) -> List[str]:
 
     version numbers, abbreviations, or bullet points.
     """
+    # Line breaks, paragraphs and list items always end a sentence.
+    parts = re.split(r"<br\s*/?>|</p>|</li>|\r?\n", html.unescape(text or ""), flags=re.I)
+    if len(parts) > 1:
+        return [s for p in parts for s in segment_sentences(p)]
+
     cleaned = normalize_text(text)
     if not cleaned:
         return []

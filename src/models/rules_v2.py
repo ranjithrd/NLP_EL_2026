@@ -6,7 +6,8 @@ alias table entity attribution, specificity grading, and audit logging.
 import json
 import re
 from pathlib import Path
-from typing import Dict, List, Any, Tuple, Optional
+from typing import Dict, List, Any, Tuple, Optional, Union
+from src.paths import ALIASES_PATH
 
 # Causal frames (active and passive causal connectors)
 CAUSAL_FRAMES = [
@@ -71,7 +72,7 @@ INTERNAL_CUES = [
 ]
 
 class RuleClassifierV2:
-    def __init__(self, alias_path: str = "C:/NLP/src/data/aliases.json"):
+    def __init__(self, alias_path: Union[str, Path] = ALIASES_PATH):
         with open(alias_path, "r", encoding="utf-8") as f:
             self.aliases = json.load(f)
         self.audit_logs: List[Dict[str, Any]] = []

@@ -5,6 +5,7 @@ from Section 5.4 and run it through the data filtering pipeline.
 import json
 from pathlib import Path
 from src.data.pipeline import process_dataset
+from src.paths import DATA_DIR
 
 PILOT_RAW_INCIDENTS = [
     {
@@ -395,7 +396,7 @@ PILOT_RAW_INCIDENTS = [
 
 
 def main():
-    data_dir = Path("C:/NLP/data")
+    data_dir = DATA_DIR
     data_dir.mkdir(parents=True, exist_ok=True)
     raw_path = data_dir / "pilot_raw_30.json"
     with open(raw_path, "w", encoding="utf-8") as f:

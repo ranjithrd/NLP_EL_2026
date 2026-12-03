@@ -1,0 +1,2237 @@
+{
+ "note": "Disclosure/locus are rules-v3 outputs unless stated; labels are LLM silver, not human gold.",
+ "disclosure_prevalence_test_half": {
+  "n_labelled": 100,
+  "n_population": 4970,
+  "classifier_raw": 0.2356,
+  "labels_only_weighted": {
+   "est": 0.2851,
+   "ci95": [
+    0.2226,
+    0.3492
+   ]
+  },
+  "prediction_powered": {
+   "est": 0.3257,
+   "ci95": [
+    0.2677,
+    0.3898
+   ]
+  },
+  "adjusted_classify_and_count": {
+   "est": 0.3533,
+   "ci95": [
+    0.2729,
+    0.4756
+   ]
+  }
+ },
+ "disclosure_prevalence_all_silver": {
+  "n_labelled": 200,
+  "n_population": 4970,
+  "classifier_raw": 0.2356,
+  "labels_only_weighted": {
+   "est": 0.2929,
+   "ci95": [
+    0.2463,
+    0.3419
+   ]
+  },
+  "prediction_powered": {
+   "est": 0.2881,
+   "ci95": [
+    0.2551,
+    0.3223
+   ]
+  },
+  "adjusted_classify_and_count": {
+   "est": 0.2866,
+   "ci95": [
+    0.2527,
+    0.3292
+   ]
+  }
+ },
+ "disclosure_raw_including_templates": 0.2106,
+ "disclosure_excluding_single_update": 0.2376,
+ "silver_weighted_shares": {
+  "cause_stated": 0.2929,
+  "claims_known_unstated": 0.0806,
+  "locus_given_cause": {
+   "internal": 0.5185,
+   "external": 0.4399,
+   "mixed": 0.0,
+   "unclear": 0.0416
+  },
+  "specificity_given_cause": {
+   "1": 0.1977,
+   "2": 0.5482,
+   "3": 0.254
+  },
+  "hedged_given_cause": 0.0937,
+  "external_subtypes_count": {
+   "infrastructure": 10,
+   "vendor": 22,
+   "environment": 3,
+   "customer": 1,
+   "dependency": 2
+  }
+ },
+ "companies": {
+  "anthropic": {
+   "disclosure": {
+    "k": 5,
+    "n": 188,
+    "rate": 0.0266,
+    "ci95": [
+     0.0114,
+     0.0607
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 5,
+    "n": 320,
+    "rate": 0.0156,
+    "ci95": [
+     0.0067,
+     0.036
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 0,
+    "n": 5,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.4345
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 0,
+    "n": 5,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.4345
+    ]
+   },
+   "single_update_share": 0.085,
+   "late_edit_share": 0.027,
+   "short_history": false,
+   "ranked": true
+  },
+  "bitbucket": {
+   "disclosure": {
+    "k": 6,
+    "n": 81,
+    "rate": 0.0741,
+    "ci95": [
+     0.0344,
+     0.1523
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 6,
+    "n": 81,
+    "rate": 0.0741,
+    "ci95": [
+     0.0344,
+     0.1523
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 2,
+    "n": 6,
+    "rate": 0.3333,
+    "ci95": [
+     0.0968,
+     0.7
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 2,
+    "n": 6,
+    "rate": 0.3333,
+    "ci95": [
+     0.0968,
+     0.7
+    ]
+   },
+   "single_update_share": 0.062,
+   "late_edit_share": 0.049,
+   "short_history": false,
+   "ranked": true
+  },
+  "circleci": {
+   "disclosure": {
+    "k": 53,
+    "n": 230,
+    "rate": 0.2304,
+    "ci95": [
+     0.1807,
+     0.289
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 53,
+    "n": 236,
+    "rate": 0.2246,
+    "ci95": [
+     0.176,
+     0.282
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 33,
+    "n": 53,
+    "rate": 0.6226,
+    "ci95": [
+     0.4881,
+     0.7406
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 33,
+    "n": 53,
+    "rate": 0.6226,
+    "ci95": [
+     0.4881,
+     0.7406
+    ]
+   },
+   "single_update_share": 0.113,
+   "late_edit_share": 0.026,
+   "short_history": false,
+   "ranked": true
+  },
+  "cloudflare": {
+   "disclosure": {
+    "k": 3,
+    "n": 48,
+    "rate": 0.0625,
+    "ci95": [
+     0.0215,
+     0.1684
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 3,
+    "n": 50,
+    "rate": 0.06,
+    "ci95": [
+     0.0206,
+     0.1622
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 0,
+    "n": 3,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.5615
+    ]
+   },
+   "single_update_share": 0.188,
+   "late_edit_share": 0.042,
+   "short_history": true,
+   "ranked": false
+  },
+  "coinbase": {
+   "disclosure": {
+    "k": 29,
+    "n": 170,
+    "rate": 0.1706,
+    "ci95": [
+     0.1215,
+     0.2343
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 29,
+    "n": 431,
+    "rate": 0.0673,
+    "ci95": [
+     0.0473,
+     0.095
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 13,
+    "n": 29,
+    "rate": 0.4483,
+    "ci95": [
+     0.2841,
+     0.6245
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 13,
+    "n": 29,
+    "rate": 0.4483,
+    "ci95": [
+     0.2841,
+     0.6245
+    ]
+   },
+   "single_update_share": 0.012,
+   "late_edit_share": 0.059,
+   "short_history": false,
+   "ranked": true
+  },
+  "digitalocean": {
+   "disclosure": {
+    "k": 56,
+    "n": 332,
+    "rate": 0.1687,
+    "ci95": [
+     0.1322,
+     0.2127
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 57,
+    "n": 342,
+    "rate": 0.1667,
+    "ci95": [
+     0.1309,
+     0.2098
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 29,
+    "n": 56,
+    "rate": 0.5179,
+    "ci95": [
+     0.3901,
+     0.6433
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 29,
+    "n": 56,
+    "rate": 0.5179,
+    "ci95": [
+     0.3901,
+     0.6433
+    ]
+   },
+   "single_update_share": 0.205,
+   "late_edit_share": 0.033,
+   "short_history": false,
+   "ranked": true
+  },
+  "discord": {
+   "disclosure": {
+    "k": 10,
+    "n": 147,
+    "rate": 0.068,
+    "ci95": [
+     0.0374,
+     0.1207
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 10,
+    "n": 186,
+    "rate": 0.0538,
+    "ci95": [
+     0.0295,
+     0.0961
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 6,
+    "n": 10,
+    "rate": 0.6,
+    "ci95": [
+     0.3127,
+     0.8318
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 6,
+    "n": 10,
+    "rate": 0.6,
+    "ci95": [
+     0.3127,
+     0.8318
+    ]
+   },
+   "single_update_share": 0.02,
+   "late_edit_share": 0.02,
+   "short_history": false,
+   "ranked": true
+  },
+  "docker": {
+   "disclosure": {
+    "k": 6,
+    "n": 25,
+    "rate": 0.24,
+    "ci95": [
+     0.115,
+     0.4343
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 6,
+    "n": 25,
+    "rate": 0.24,
+    "ci95": [
+     0.115,
+     0.4343
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 5,
+    "n": 6,
+    "rate": 0.8333,
+    "ci95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 5,
+    "n": 6,
+    "rate": 0.8333,
+    "ci95": [
+     0.4365,
+     0.9699
+    ]
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 0.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "dropbox": {
+   "disclosure": {
+    "k": 2,
+    "n": 50,
+    "rate": 0.04,
+    "ci95": [
+     0.011,
+     0.1346
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 2,
+    "n": 81,
+    "rate": 0.0247,
+    "ci95": [
+     0.0068,
+     0.0856
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 2,
+    "n": 2,
+    "rate": 1.0,
+    "ci95": [
+     0.3424,
+     1.0
+    ]
+   },
+   "single_update_share": 0.08,
+   "late_edit_share": 0.06,
+   "short_history": false,
+   "ranked": true
+  },
+  "elastic": {
+   "disclosure": {
+    "k": 35,
+    "n": 216,
+    "rate": 0.162,
+    "ci95": [
+     0.1189,
+     0.217
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 35,
+    "n": 220,
+    "rate": 0.1591,
+    "ci95": [
+     0.1167,
+     0.2132
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 28,
+    "n": 35,
+    "rate": 0.8,
+    "ci95": [
+     0.6411,
+     0.8996
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 28,
+    "n": 35,
+    "rate": 0.8,
+    "ci95": [
+     0.6411,
+     0.8996
+    ]
+   },
+   "single_update_share": 0.046,
+   "late_edit_share": 0.014,
+   "short_history": false,
+   "ranked": true
+  },
+  "figma": {
+   "disclosure": {
+    "k": 9,
+    "n": 47,
+    "rate": 0.1915,
+    "ci95": [
+     0.1042,
+     0.3254
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 9,
+    "n": 47,
+    "rate": 0.1915,
+    "ci95": [
+     0.1042,
+     0.3254
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 7,
+    "n": 9,
+    "rate": 0.7778,
+    "ci95": [
+     0.4526,
+     0.9368
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 7,
+    "n": 9,
+    "rate": 0.7778,
+    "ci95": [
+     0.4526,
+     0.9368
+    ]
+   },
+   "single_update_share": 0.085,
+   "late_edit_share": 0.0,
+   "short_history": false,
+   "ranked": true
+  },
+  "flyio": {
+   "disclosure": {
+    "k": 13,
+    "n": 47,
+    "rate": 0.2766,
+    "ci95": [
+     0.1694,
+     0.4176
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 13,
+    "n": 47,
+    "rate": 0.2766,
+    "ci95": [
+     0.1694,
+     0.4176
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 7,
+    "n": 13,
+    "rate": 0.5385,
+    "ci95": [
+     0.2914,
+     0.7679
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 7,
+    "n": 13,
+    "rate": 0.5385,
+    "ci95": [
+     0.2914,
+     0.7679
+    ]
+   },
+   "single_update_share": 0.17,
+   "late_edit_share": 0.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "github": {
+   "disclosure": {
+    "k": 473,
+    "n": 601,
+    "rate": 0.787,
+    "ci95": [
+     0.7525,
+     0.8179
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 484,
+    "n": 617,
+    "rate": 0.7844,
+    "ci95": [
+     0.7503,
+     0.8151
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 127,
+    "n": 473,
+    "rate": 0.2685,
+    "ci95": [
+     0.2305,
+     0.3102
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 121,
+    "n": 473,
+    "rate": 0.2558,
+    "ci95": [
+     0.2186,
+     0.297
+    ]
+   },
+   "single_update_share": 0.055,
+   "late_edit_share": 0.92,
+   "short_history": false,
+   "ranked": true
+  },
+  "googlecloud": {
+   "disclosure": {
+    "k": 6,
+    "n": 8,
+    "rate": 0.75,
+    "ci95": [
+     0.4093,
+     0.9285
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 6,
+    "n": 8,
+    "rate": 0.75,
+    "ci95": [
+     0.4093,
+     0.9285
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 2,
+    "n": 6,
+    "rate": 0.3333,
+    "ci95": [
+     0.0968,
+     0.7
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 2,
+    "n": 6,
+    "rate": 0.3333,
+    "ci95": [
+     0.0968,
+     0.7
+    ]
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 1.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "hashicorp": {
+   "disclosure": {
+    "k": 0,
+    "n": 15,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.2039
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 0,
+    "n": 16,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.1936
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "external_excl_affiliates": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 0.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "jira": {
+   "disclosure": {
+    "k": 32,
+    "n": 242,
+    "rate": 0.1322,
+    "ci95": [
+     0.0952,
+     0.1807
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 32,
+    "n": 244,
+    "rate": 0.1311,
+    "ci95": [
+     0.0945,
+     0.1793
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 9,
+    "n": 32,
+    "rate": 0.2812,
+    "ci95": [
+     0.1556,
+     0.4537
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 9,
+    "n": 32,
+    "rate": 0.2812,
+    "ci95": [
+     0.1556,
+     0.4537
+    ]
+   },
+   "single_update_share": 0.058,
+   "late_edit_share": 0.045,
+   "short_history": false,
+   "ranked": true
+  },
+  "linode": {
+   "disclosure": {
+    "k": 45,
+    "n": 267,
+    "rate": 0.1685,
+    "ci95": [
+     0.1284,
+     0.2181
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 46,
+    "n": 304,
+    "rate": 0.1513,
+    "ci95": [
+     0.1154,
+     0.1959
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 23,
+    "n": 45,
+    "rate": 0.5111,
+    "ci95": [
+     0.37,
+     0.6504
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 23,
+    "n": 45,
+    "rate": 0.5111,
+    "ci95": [
+     0.37,
+     0.6504
+    ]
+   },
+   "single_update_share": 0.086,
+   "late_edit_share": 0.052,
+   "short_history": false,
+   "ranked": true
+  },
+  "mailgun": {
+   "disclosure": {
+    "k": 3,
+    "n": 51,
+    "rate": 0.0588,
+    "ci95": [
+     0.0202,
+     0.1592
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 3,
+    "n": 68,
+    "rate": 0.0441,
+    "ci95": [
+     0.0151,
+     0.1219
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 1,
+    "n": 3,
+    "rate": 0.3333,
+    "ci95": [
+     0.0615,
+     0.7923
+    ]
+   },
+   "single_update_share": 0.078,
+   "late_edit_share": 0.02,
+   "short_history": false,
+   "ranked": true
+  },
+  "mongodb": {
+   "disclosure": {
+    "k": 32,
+    "n": 206,
+    "rate": 0.1553,
+    "ci95": [
+     0.1122,
+     0.2111
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 33,
+    "n": 212,
+    "rate": 0.1557,
+    "ci95": [
+     0.113,
+     0.2105
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 22,
+    "n": 32,
+    "rate": 0.6875,
+    "ci95": [
+     0.5143,
+     0.8205
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 22,
+    "n": 32,
+    "rate": 0.6875,
+    "ci95": [
+     0.5143,
+     0.8205
+    ]
+   },
+   "single_update_share": 0.058,
+   "late_edit_share": 0.068,
+   "short_history": false,
+   "ranked": true
+  },
+  "netlify": {
+   "disclosure": {
+    "k": 31,
+    "n": 210,
+    "rate": 0.1476,
+    "ci95": [
+     0.106,
+     0.2019
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 31,
+    "n": 212,
+    "rate": 0.1462,
+    "ci95": [
+     0.105,
+     0.2001
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 23,
+    "n": 31,
+    "rate": 0.7419,
+    "ci95": [
+     0.5675,
+     0.863
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 23,
+    "n": 31,
+    "rate": 0.7419,
+    "ci95": [
+     0.5675,
+     0.863
+    ]
+   },
+   "single_update_share": 0.248,
+   "late_edit_share": 0.019,
+   "short_history": false,
+   "ranked": true
+  },
+  "newrelic": {
+   "disclosure": {
+    "k": 7,
+    "n": 77,
+    "rate": 0.0909,
+    "ci95": [
+     0.0447,
+     0.176
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 7,
+    "n": 77,
+    "rate": 0.0909,
+    "ci95": [
+     0.0447,
+     0.176
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 3,
+    "n": 7,
+    "rate": 0.4286,
+    "ci95": [
+     0.1582,
+     0.7495
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 3,
+    "n": 7,
+    "rate": 0.4286,
+    "ci95": [
+     0.1582,
+     0.7495
+    ]
+   },
+   "single_update_share": 0.156,
+   "late_edit_share": 0.078,
+   "short_history": false,
+   "ranked": true
+  },
+  "npm": {
+   "disclosure": {
+    "k": 1,
+    "n": 21,
+    "rate": 0.0476,
+    "ci95": [
+     0.0085,
+     0.2267
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 1,
+    "n": 55,
+    "rate": 0.0182,
+    "ci95": [
+     0.0032,
+     0.0961
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.7935
+    ]
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 0.0,
+   "short_history": false,
+   "ranked": false
+  },
+  "openai": {
+   "disclosure": {
+    "k": 1,
+    "n": 66,
+    "rate": 0.0152,
+    "ci95": [
+     0.0027,
+     0.081
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 1,
+    "n": 104,
+    "rate": 0.0096,
+    "ci95": [
+     0.0017,
+     0.0525
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 0.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "plaid": {
+   "disclosure": {
+    "k": 1,
+    "n": 21,
+    "rate": 0.0476,
+    "ci95": [
+     0.0085,
+     0.2267
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 1,
+    "n": 25,
+    "rate": 0.04,
+    "ci95": [
+     0.0071,
+     0.1954
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci95": [
+     0.2065,
+     1.0
+    ]
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 0.048,
+   "short_history": true,
+   "ranked": false
+  },
+  "reddit": {
+   "disclosure": {
+    "k": 3,
+    "n": 49,
+    "rate": 0.0612,
+    "ci95": [
+     0.021,
+     0.1652
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 3,
+    "n": 69,
+    "rate": 0.0435,
+    "ci95": [
+     0.0149,
+     0.1202
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "single_update_share": 0.0,
+   "late_edit_share": 0.02,
+   "short_history": false,
+   "ranked": true
+  },
+  "render": {
+   "disclosure": {
+    "k": 39,
+    "n": 208,
+    "rate": 0.1875,
+    "ci95": [
+     0.1403,
+     0.246
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 39,
+    "n": 231,
+    "rate": 0.1688,
+    "ci95": [
+     0.126,
+     0.2225
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 25,
+    "n": 39,
+    "rate": 0.641,
+    "ci95": [
+     0.4842,
+     0.7726
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 25,
+    "n": 39,
+    "rate": 0.641,
+    "ci95": [
+     0.4842,
+     0.7726
+    ]
+   },
+   "single_update_share": 0.144,
+   "late_edit_share": 0.034,
+   "short_history": false,
+   "ranked": true
+  },
+  "segment": {
+   "disclosure": {
+    "k": 13,
+    "n": 118,
+    "rate": 0.1102,
+    "ci95": [
+     0.0655,
+     0.1794
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 13,
+    "n": 121,
+    "rate": 0.1074,
+    "ci95": [
+     0.0639,
+     0.1752
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 9,
+    "n": 13,
+    "rate": 0.6923,
+    "ci95": [
+     0.4237,
+     0.8732
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 9,
+    "n": 13,
+    "rate": 0.6923,
+    "ci95": [
+     0.4237,
+     0.8732
+    ]
+   },
+   "single_update_share": 0.102,
+   "late_edit_share": 0.059,
+   "short_history": false,
+   "ranked": true
+  },
+  "slack": {
+   "disclosure": {
+    "k": 5,
+    "n": 25,
+    "rate": 0.2,
+    "ci95": [
+     0.0886,
+     0.3913
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 5,
+    "n": 25,
+    "rate": 0.2,
+    "ci95": [
+     0.0886,
+     0.3913
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 1,
+    "n": 5,
+    "rate": 0.2,
+    "ci95": [
+     0.0362,
+     0.6245
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 1,
+    "n": 5,
+    "rate": 0.2,
+    "ci95": [
+     0.0362,
+     0.6245
+    ]
+   },
+   "single_update_share": 0.16,
+   "late_edit_share": 0.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "snowflake": {
+   "disclosure": {
+    "k": 110,
+    "n": 159,
+    "rate": 0.6918,
+    "ci95": [
+     0.6162,
+     0.7584
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 115,
+    "n": 171,
+    "rate": 0.6725,
+    "ci95": [
+     0.5991,
+     0.7384
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 35,
+    "n": 110,
+    "rate": 0.3182,
+    "ci95": [
+     0.2385,
+     0.4101
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 35,
+    "n": 110,
+    "rate": 0.3182,
+    "ci95": [
+     0.2385,
+     0.4101
+    ]
+   },
+   "single_update_share": 0.019,
+   "late_edit_share": 0.119,
+   "short_history": false,
+   "ranked": true
+  },
+  "stripe": {
+   "disclosure": {
+    "k": 65,
+    "n": 178,
+    "rate": 0.3652,
+    "ci95": [
+     0.298,
+     0.4381
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 119,
+    "n": 238,
+    "rate": 0.5,
+    "ci95": [
+     0.437,
+     0.563
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 55,
+    "n": 65,
+    "rate": 0.8462,
+    "ci95": [
+     0.7394,
+     0.9142
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 55,
+    "n": 65,
+    "rate": 0.8462,
+    "ci95": [
+     0.7394,
+     0.9142
+    ]
+   },
+   "single_update_share": 0.135,
+   "late_edit_share": 0.067,
+   "short_history": false,
+   "ranked": true
+  },
+  "supabase": {
+   "disclosure": {
+    "k": 13,
+    "n": 59,
+    "rate": 0.2203,
+    "ci95": [
+     0.1335,
+     0.3413
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 13,
+    "n": 59,
+    "rate": 0.2203,
+    "ci95": [
+     0.1335,
+     0.3413
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 7,
+    "n": 13,
+    "rate": 0.5385,
+    "ci95": [
+     0.2914,
+     0.7679
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 7,
+    "n": 13,
+    "rate": 0.5385,
+    "ci95": [
+     0.2914,
+     0.7679
+    ]
+   },
+   "single_update_share": 0.102,
+   "late_edit_share": 0.0,
+   "short_history": true,
+   "ranked": false
+  },
+  "trello": {
+   "disclosure": {
+    "k": 3,
+    "n": 47,
+    "rate": 0.0638,
+    "ci95": [
+     0.0219,
+     0.1716
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 3,
+    "n": 47,
+    "rate": 0.0638,
+    "ci95": [
+     0.0219,
+     0.1716
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 2,
+    "n": 3,
+    "rate": 0.6667,
+    "ci95": [
+     0.2077,
+     0.9385
+    ]
+   },
+   "single_update_share": 0.021,
+   "late_edit_share": 0.085,
+   "short_history": false,
+   "ranked": true
+  },
+  "twilio": {
+   "disclosure": {
+    "k": 7,
+    "n": 186,
+    "rate": 0.0376,
+    "ci95": [
+     0.0183,
+     0.0756
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 8,
+    "n": 320,
+    "rate": 0.025,
+    "ci95": [
+     0.0127,
+     0.0485
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 2,
+    "n": 7,
+    "rate": 0.2857,
+    "ci95": [
+     0.0822,
+     0.6411
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 2,
+    "n": 7,
+    "rate": 0.2857,
+    "ci95": [
+     0.0822,
+     0.6411
+    ]
+   },
+   "single_update_share": 0.129,
+   "late_edit_share": 0.065,
+   "short_history": false,
+   "ranked": true
+  },
+  "vercel": {
+   "disclosure": {
+    "k": 37,
+    "n": 331,
+    "rate": 0.1118,
+    "ci95": [
+     0.0822,
+     0.1503
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 39,
+    "n": 342,
+    "rate": 0.114,
+    "ci95": [
+     0.0845,
+     0.1521
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 27,
+    "n": 37,
+    "rate": 0.7297,
+    "ci95": [
+     0.5702,
+     0.846
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 27,
+    "n": 37,
+    "rate": 0.7297,
+    "ci95": [
+     0.5702,
+     0.846
+    ]
+   },
+   "single_update_share": 0.172,
+   "late_edit_share": 0.097,
+   "short_history": false,
+   "ranked": true
+  },
+  "zoom": {
+   "disclosure": {
+    "k": 17,
+    "n": 244,
+    "rate": 0.0697,
+    "ci95": [
+     0.044,
+     0.1087
+    ]
+   },
+   "disclosure_with_templates": {
+    "k": 23,
+    "n": 320,
+    "rate": 0.0719,
+    "ci95": [
+     0.0484,
+     0.1055
+    ]
+   },
+   "external_or_mixed_given_cause": {
+    "k": 15,
+    "n": 17,
+    "rate": 0.8824,
+    "ci95": [
+     0.6566,
+     0.9671
+    ]
+   },
+   "external_excl_affiliates": {
+    "k": 15,
+    "n": 17,
+    "rate": 0.8824,
+    "ci95": [
+     0.6566,
+     0.9671
+    ]
+   },
+   "single_update_share": 0.16,
+   "late_edit_share": 0.074,
+   "short_history": false,
+   "ranked": true
+  }
+ },
+ "pairwise_fisher_holm": {
+  "pairs": 300,
+  "significant_at_05": 86
+ },
+ "regression_disclosure": {
+  "n": 4539,
+  "converged": true,
+  "pseudo_r2": 0.281,
+  "se": "clustered by company; company fixed effects",
+  "odds_ratios": {
+   "C(impact, Treatment('minor'))[T.critical]": {
+    "or": 0.936,
+    "ci95": [
+     0.673,
+     1.301
+    ],
+    "p": 0.6932
+   },
+   "C(impact, Treatment('minor'))[T.major]": {
+    "or": 1.095,
+    "ci95": [
+     0.86,
+     1.393
+    ],
+    "p": 0.4617
+   },
+   "C(impact, Treatment('minor'))[T.none]": {
+    "or": 1.541,
+    "ci95": [
+     1.138,
+     2.087
+    ],
+    "p": 0.0051
+   },
+   "C(year)[T.2025]": {
+    "or": 1.288,
+    "ci95": [
+     0.985,
+     1.684
+    ],
+    "p": 0.0646
+   },
+   "C(year)[T.2026]": {
+    "or": 1.448,
+    "ci95": [
+     1.091,
+     1.92
+    ],
+    "p": 0.0103
+   },
+   "log_dur": {
+    "or": 1.072,
+    "ci95": [
+     1.017,
+     1.13
+    ],
+    "p": 0.01
+   },
+   "log_updates": {
+    "or": 1.161,
+    "ci95": [
+     0.96,
+     1.403
+    ],
+    "p": 0.1236
+   },
+   "log_comp": {
+    "or": 1.043,
+    "ci95": [
+     0.901,
+     1.208
+    ],
+    "p": 0.5696
+   },
+   "late_edit": {
+    "or": 1.402,
+    "ci95": [
+     0.685,
+     2.87
+    ],
+    "p": 0.3549
+   },
+   "cc": {
+    "or": 21.798,
+    "ci95": [
+     5.415,
+     87.746
+    ],
+    "p": 0.0
+   }
+  }
+ },
+ "disclosure_excluding_github": {
+  "k": 698,
+  "n": 4369,
+  "rate": 0.1598,
+  "ci95": [
+   0.1492,
+   0.1709
+  ]
+ },
+ "disclosure_by_year_excluding_github": {
+  "2024": {
+   "k": 171,
+   "n": 1299,
+   "rate": 0.1316,
+   "ci95": [
+    0.1143,
+    0.1511
+   ]
+  },
+  "2025": {
+   "k": 240,
+   "n": 1401,
+   "rate": 0.1713,
+   "ci95": [
+    0.1525,
+    0.1919
+   ]
+  },
+  "2026": {
+   "k": 282,
+   "n": 1579,
+   "rate": 0.1786,
+   "ci95": [
+    0.1605,
+    0.1983
+   ]
+  }
+ },
+ "company_spread": {
+  "ranked_companies": 25,
+  "median_rate": 0.1322,
+  "min": 0.0266,
+  "max": 0.787,
+  "unweighted_mean": 0.1748
+ },
+ "disclosure_by_year": {
+  "2023": {
+   "k": 8,
+   "n": 98,
+   "rate": 0.0816,
+   "ci95": [
+    0.0419,
+    0.1529
+   ]
+  },
+  "2024": {
+   "k": 261,
+   "n": 1422,
+   "rate": 0.1835,
+   "ci95": [
+    0.1643,
+    0.2045
+   ]
+  },
+  "2025": {
+   "k": 391,
+   "n": 1596,
+   "rate": 0.245,
+   "ci95": [
+    0.2245,
+    0.2667
+   ]
+  },
+  "2026": {
+   "k": 511,
+   "n": 1854,
+   "rate": 0.2756,
+   "ci95": [
+    0.2558,
+    0.2964
+   ]
+  }
+ },
+ "disclosure_by_impact": {
+  "none": {
+   "k": 185,
+   "n": 1072,
+   "rate": 0.1726,
+   "ci95": [
+    0.1511,
+    0.1964
+   ]
+  },
+  "minor": {
+   "k": 660,
+   "n": 2647,
+   "rate": 0.2493,
+   "ci95": [
+    0.2332,
+    0.2662
+   ]
+  },
+  "major": {
+   "k": 240,
+   "n": 1012,
+   "rate": 0.2372,
+   "ci95": [
+    0.212,
+    0.2643
+   ]
+  },
+  "critical": {
+   "k": 86,
+   "n": 239,
+   "rate": 0.3598,
+   "ci95": [
+    0.3016,
+    0.4225
+   ]
+  }
+ },
+ "disclosure_by_n_updates": {
+  "1": {
+   "k": 110,
+   "n": 505,
+   "rate": 0.2178,
+   "ci95": [
+    0.184,
+    0.2559
+   ]
+  },
+  "2-3": {
+   "k": 368,
+   "n": 2170,
+   "rate": 0.1696,
+   "ci95": [
+    0.1544,
+    0.186
+   ]
+  },
+  "4-6": {
+   "k": 434,
+   "n": 1756,
+   "rate": 0.2472,
+   "ci95": [
+    0.2275,
+    0.2679
+   ]
+  },
+  "7+": {
+   "k": 259,
+   "n": 539,
+   "rate": 0.4805,
+   "ci95": [
+    0.4386,
+    0.5227
+   ]
+  }
+ },
+ "time_to_cause": {
+  "n_unedited": 746,
+  "median_minutes_from_first_update": 0.9,
+  "iqr_minutes": [
+   0.0,
+   69.9
+  ],
+  "median_update_index": 2.0,
+  "status_at_first_cause": {
+   "identified": 175,
+   "resolved": 556,
+   "investigating": 251,
+   "monitoring": 145,
+   "title": 34,
+   "SERVICE_INFORMATION": 1,
+   "SERVICE_DISRUPTION": 3,
+   "AVAILABLE": 1,
+   "update": 5
+  }
+ },
+ "claims_cause_known": {
+  "incidents_claiming_cause_known": 606,
+  "share_of_analysable": 0.1219,
+  "cause_stated_somewhere": {
+   "k": 99,
+   "n": 606,
+   "rate": 0.1634,
+   "ci95": [
+    0.1361,
+    0.1949
+   ]
+  },
+  "with_published_postmortem": {
+   "k": 62,
+   "n": 606,
+   "rate": 0.1023,
+   "ci95": [
+    0.0806,
+    0.129
+   ]
+  }
+ },
+ "late_edits": {
+  "note": "an update changed >=1h after posting; original wording is not recoverable",
+  "share": {
+   "k": 771,
+   "n": 4970,
+   "rate": 0.1551,
+   "ci95": [
+    0.1453,
+    0.1655
+   ]
+  },
+  "disclosure_if_late_edited": {
+   "k": 494,
+   "n": 771,
+   "rate": 0.6407,
+   "ci95": [
+    0.6062,
+    0.6738
+   ]
+  },
+  "disclosure_if_not": {
+   "k": 677,
+   "n": 4199,
+   "rate": 0.1612,
+   "ci95": [
+    0.1504,
+    0.1727
+   ]
+  }
+ },
+ "postmortem_crosscheck": {
+  "scope": "postmortems attached on the status page itself; external blogs not searched",
+  "status_page_silent": 3799,
+  "silent_with_attached_postmortem": {
+   "k": 246,
+   "n": 3799,
+   "rate": 0.0648,
+   "ci95": [
+    0.0574,
+    0.073
+   ]
+  },
+  "median_days_to_postmortem": 8.94,
+  "iqr_days": [
+   4.04,
+   16.89
+  ],
+  "n_dated": 246,
+  "any_incident_with_postmortem": {
+   "k": 298,
+   "n": 4970,
+   "rate": 0.06,
+   "ci95": [
+    0.0537,
+    0.0669
+   ]
+  },
+  "by_company_silent_explained": {
+   "linode": {
+    "k": 147,
+    "n": 222,
+    "rate": 0.6622,
+    "ci95": [
+     0.5977,
+     0.7212
+    ]
+   },
+   "trello": {
+    "k": 12,
+    "n": 44,
+    "rate": 0.2727,
+    "ci95": [
+     0.1635,
+     0.4185
+    ]
+   },
+   "bitbucket": {
+    "k": 19,
+    "n": 75,
+    "rate": 0.2533,
+    "ci95": [
+     0.1686,
+     0.3621
+    ]
+   },
+   "circleci": {
+    "k": 26,
+    "n": 177,
+    "rate": 0.1469,
+    "ci95": [
+     0.1023,
+     0.2065
+    ]
+   },
+   "jira": {
+    "k": 26,
+    "n": 210,
+    "rate": 0.1238,
+    "ci95": [
+     0.0859,
+     0.1752
+    ]
+   },
+   "mongodb": {
+    "k": 5,
+    "n": 174,
+    "rate": 0.0287,
+    "ci95": [
+     0.0123,
+     0.0655
+    ]
+   },
+   "digitalocean": {
+    "k": 5,
+    "n": 276,
+    "rate": 0.0181,
+    "ci95": [
+     0.0078,
+     0.0417
+    ]
+   },
+   "render": {
+    "k": 3,
+    "n": 169,
+    "rate": 0.0178,
+    "ci95": [
+     0.0061,
+     0.0509
+    ]
+   },
+   "anthropic": {
+    "k": 2,
+    "n": 183,
+    "rate": 0.0109,
+    "ci95": [
+     0.003,
+     0.039
+    ]
+   },
+   "vercel": {
+    "k": 1,
+    "n": 294,
+    "rate": 0.0034,
+    "ci95": [
+     0.0006,
+     0.019
+    ]
+   }
+  },
+  "ids": [
+   "anthropic:9g6qpr72ttbr",
+   "anthropic:b9802k1zb5l2",
+   "bitbucket:0t3fy4dr6sdn",
+   "bitbucket:466dz5g4jk3s",
+   "bitbucket:4mcg46242wz4",
+   "bitbucket:52znkw8lmxsf",
+   "bitbucket:bvc0xy1vlfgy",
+   "bitbucket:d7hdq9bfg25l",
+   "bitbucket:fxr44q252yzj",
+   "bitbucket:j41b2v131b6y",
+   "bitbucket:jfhrnk0m1jc9",
+   "bitbucket:k9sv7stwjx86",
+   "bitbucket:kp6zgtgk83mc",
+   "bitbucket:l1z18sw6ddbh",
+   "bitbucket:mb73p3vm5y5r",
+   "bitbucket:mgg6br7xyc6p",
+   "bitbucket:rgwgpfyx0mpy",
+   "bitbucket:v6lg728gnck0",
+   "bitbucket:vtywt50wxvtz",
+   "bitbucket:xwqvgfv2wfqw",
+   "bitbucket:z1lk6hmkp9gt",
+   "circleci:0z31ldjd8m5v",
+   "circleci:21cysyp8d333",
+   "circleci:22mrv46g6n7g",
+   "circleci:2l1y8dhrvtzd",
+   "circleci:31n0h4tcl02g",
+   "circleci:39rfrjmk5pvd",
+   "circleci:4x409633176t",
+   "circleci:59phbpt8l345",
+   "circleci:63xvc5hp49yk",
+   "circleci:6cfhhlr4rmm0",
+   "circleci:6yjv79g764yc",
+   "circleci:82j91239k876",
+   "circleci:8q9j33r2rssy",
+   "circleci:fjpg0vmh476k",
+   "circleci:gsyjwybg477g",
+   "circleci:jn756xtsy4xg",
+   "circleci:jq4bgq2sjt1r",
+   "circleci:rp9y8kszn25j",
+   "circleci:s501b363k4hs",
+   "circleci:tj6wdnfjwr64",
+   "circleci:txmlx271z61b",
+   "circleci:xk37ycndxbhc",
+   "circleci:ym5vldzgvxv5",
+   "circleci:yr50qd5pw3b8",
+   "circleci:z4hbq8h49j8c",
+   "circleci:zh1qd6lrntl7",
+   "digitalocean:4qwm6pzlx1z3",
+   "digitalocean:fxvdq88ych5y",
+   "digitalocean:lxghl0xl5c52",
+   "digitalocean:rj8pskv1j5n8",
+   "digitalocean:s4kt15q6xq19",
+   "jira:2shbvgzl7ljn",
+   "jira:37x99g8k7nh2",
+   "jira:4jrw66wzznqx",
+   "jira:4k8mdw0fgzqc",
+   "jira:5b6kytgmnt43",
+   "jira:6zvfcm26z79n",
+   "jira:74w06l8mn8nj",
+   "jira:90cyzwh234yl",
+   "jira:hh92k4yzd06s",
+   "jira:jv8mdjyh9cn7",
+   "jira:k3xn13mfw75x",
+   "jira:kvpmkndcdfyk",
+   "jira:lpgsb3mm1fhn",
+   "jira:ly6977b64j2k",
+   "jira:n2h95xyxj5kk",
+   "jira:qn7x71skgz18",
+   "jira:qr6wgkpkp881",
+   "jira:qtq461tgf0ky",
+   "jira:sxp1qnv35rhf",
+   "jira:vbl5kktb1tqy",
+   "jira:vwrp378v0zmk",
+   "jira:ws0393rxcgyl",
+   "jira:xcyt7ld659x4",
+   "jira:z7dkd8zvbs66",
+   "jira:z9kvvpkbngws",
+   "jira:zq3f0j7wph20",
+   "linode:0415rzr78vkp",
+   "linode:101wp5jdy6th",
+   "linode:10wt69vh152l",
+   "linode:123nn6qkhgh0",
+   "linode:16tzmm6vqpbq",
+   "linode:1h0hwggm668b",
+   "linode:1z87fjwntq94",
+   "linode:1zbc64w8cq1w",
+   "linode:2466t3hw700h",
+   "linode:2sj9yvvjx96y",
+   "linode:3x29sbsdn046",
+   "linode:3ypfvhx1gvvh",
+   "linode:4138w6w31tsg",
+   "linode:42qhqghw7y1f",
+   "linode:473r93ttdy25",
+   "linode:48898jhjk4cz",
+   "linode:4j0yzdxd6yt4",
+   "linode:4y8vgsdyjz3f",
+   "linode:4yyzbb6l6gpv",
+   "linode:5h5006z6y25l",
+   "linode:5pbfk6nvrwr9",
+   "linode:5sm8bv190416",
+   "linode:6blhjsy06mcl",
+   "linode:6hf9dt235wj0",
+   "linode:6zpngd7lrq4s",
+   "linode:6zy9t4xg3593",
+   "linode:73f2jf719vbr",
+   "linode:78l7qy9m2sn0",
+   "linode:7fr6bqbwkjkn",
+   "linode:7k16p1tnwhxs",
+   "linode:7whtg88vg4wb",
+   "linode:88sj1my7kpdq",
+   "linode:8qw95xkw0tpc",
+   "linode:8rfnfklxw5bz",
+   "linode:91127r4yls9w",
+   "linode:9dczj2tcqnrd",
+   "linode:9m3slxcjkfjy",
+   "linode:9y98zf4gvbdv",
+   "linode:bklgtykj0n3n",
+   "linode:bvpc42v4dyqz",
+   "linode:bw8zm1r1v992",
+   "linode:c6q3qgj65j10",
+   "linode:c8nwh83tk6sv",
+   "linode:ckv9km9jkvkq",
+   "linode:cq8qtvfb49sh",
+   "linode:cqjwnhvcgn4v",
+   "linode:crbyzh5l75vt",
+   "linode:ctm0j31pf51l",
+   "linode:cv0y0409nl7f",
+   "linode:cz00wvx15w35",
+   "linode:czf50dd5q40l",
+   "linode:d7w0wxqkzpd8",
+   "linode:dfmbpchmp6s1",
+   "linode:dgccf1q1m3b1",
+   "linode:dj3h400zlydn",
+   "linode:djxh8256ppcm",
+   "linode:dw5cxc8twwq5",
+   "linode:fhfll69zgrqj",
+   "linode:fsgmc1p06swx",
+   "linode:fztyx3ts2xk2",
+   "linode:g3wq4typg8td",
+   "linode:g7g492d545nm",
+   "linode:gqqr6jl5s58y",
+   "linode:h77l6x0k35t2",
+   "linode:hmg6f5dc4jjb",
+   "linode:hpqp80fzgn07",
+   "linode:hvtzb7kcgnjh",
+   "linode:jb0t090047p1",
+   "linode:jbqg4bbksyrb",
+   "linode:jcq8ygm347z6",
+   "linode:jddnc1lhxtg4",
+   "linode:jjrwrgsvs81d",
+   "linode:jnbd8xgc1j71",
+   "linode:jr5mt699lkm5",
+   "linode:js7yf798lw9z",
+   "linode:jy76zdym8jb4",
+   "linode:k8897mhm2kfg",
+   "linode:k8d8cl2bxjc8",
+   "linode:kbvg7325nc3b",
+   "linode:kgvkx1nzw8fc",
+   "linode:khnn8yd3cbg8",
+   "linode:krnvfzp0dwr2",
+   "linode:ksvnn9c3p9g9",
+   "linode:kvlppf7v0576",
+   "linode:ldvz7stfxtsg",
+   "linode:lfjjbm2jk9wm",
+   "linode:lrcn711zkpbz",
+   "linode:lwh1r4vk3rrb",
+   "linode:m2l4nhd0zyvv",
+   "linode:m895tz6skrks",
+   "linode:mcf3w8174t05",
+   "linode:mmcftzjkgh2h",
+   "linode:mrxy6gg8f4qw",
+   "linode:n8shhnp9c0x8",
+   "linode:ngq4st649x3f",
+   "linode:p09dyblkyt06",
+   "linode:p368j2hdf3b6",
+   "linode:p4wvrxf4p799",
+   "linode:pg261mgznj6h",
+   "linode:pkszd79ms629",
+   "linode:q39bf54ygrlt",
+   "linode:r0hk59qxr8l2",
+   "linode:r5jvg6gb0hvh",
+   "linode:r5n4mlz5r7s7",
+   "linode:r8kysjgn1x76",
+   "linode:rbn6blv73ys1",
+   "linode:rdvcrn0ytxm4",
+   "linode:rzfvmkvpj4mf",
+   "linode:s9q96vkhd4y3",
+   "linode:s9rhb5wz996h",
+   "linode:sprx84h3bcb3",
+   "linode:szzrk0z2rt8h",
+   "linode:t60d7b7pxrkh",
+   "linode:tcq6frx2n051",
+   "linode:tdd8x7fd156w",
+   "linode:ththk5lfphtz",
+   "linode:tygggs2k43ng",
+   "linode:v5gmz6wzn55y",
+   "linode:vjs09xzyyb22",
+   "linode:vr9dwg0b0g1n",
+   "linode:vs1mr8mnkbzg",
+   "linode:vzw5xkx20z5q",
+   "linode:w0xlffs9p2vt",
+   "linode:w3x39m2dlbvz",
+   "linode:wq8zlhk736fk",
+   "linode:wql6tnp1xgh7",
+   "linode:wsm51rhww6yz",
+   "linode:wwdps0jh93vg",
+   "linode:x88g07tr777v",
+   "linode:x9q6ng7zgtbq",
+   "linode:xbzbh7vc62jx",
+   "linode:xd4q7mbshr8f",
+   "linode:xjkv119z7yd7",
+   "linode:xrxqxn0td260",
+   "linode:xtkp9skdtnbd",
+   "linode:xtvcvkcj0mq3",
+   "linode:y3g26sr9504x",
+   "linode:yb0w6d32qpkp",
+   "linode:yj5nww0d37pb",
+   "linode:yjqkxmk2p68y",
+   "linode:ylyy2fcttqsq",
+   "linode:yxsknr52xc5b",
+   "linode:z4n5thmzk08z",
+   "linode:z52jk45nrgtz",
+   "linode:z56j5g4r7460",
+   "linode:z8gz379y282h",
+   "linode:zvdzt92mcvvk",
+   "mongodb:ds8dq4vkp6f9",
+   "mongodb:hpx3t4xbmwn2",
+   "mongodb:rdzgw5xds7gx",
+   "mongodb:sjm3p6vmyq2m",
+   "mongodb:vfty5r1x0z0j",
+   "render:8tsd93r1wbmz",
+   "render:9spxh4wslrht",
+   "render:h255yv1rsq2d",
+   "trello:1vwmyw2ygcd4",
+   "trello:2pf1zsf2h2tb",
+   "trello:64dml3bwzqxw",
+   "trello:96m441rms560",
+   "trello:b5skqhpbz9b8",
+   "trello:h11gfkgvjhhk",
+   "trello:hlvn1w1s45xl",
+   "trello:mdwnkr5ct66x",
+   "trello:nwtpdd286qgk",
+   "trello:r0k6f35rqy7h",
+   "trello:r1fz52194pcx",
+   "trello:z4jbxrgm72z6",
+   "vercel:8gzhyqg2txk8"
+  ]
+ }
+}

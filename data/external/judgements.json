@@ -1,0 +1,327 @@
+{
+ "method": "30 incidents per company were drawn at random from those rules v3 called silent (seed 7; Cloudflare population only 45). Claude read each status-page text. Incidents whose text does state a cause are excluded as rules-v3 misses; planned work is excluded. The rest were matched to the company's own later write-ups: GitHub monthly availability reports for the incident's month, Cloudflare's post-mortem tag (newest post 1 May 2026 at collection), and Stripe RCAs (only 2019 found; stripe.com/rcas returns 404). Cloudflare incidents are at most 18 days old, so a later post is possible. LLM reading, not human.",
+ "incidents": {
+  "github:3bmqzkljz8s3": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:3k40h28fkb2r": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:4843jm0lsls6": {
+   "exclude": "planned maintenance"
+  },
+  "github:5g8smlrj5ynp": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:6ddp6v8g5t72": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:6swp0zf7lk8h": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:72q3n8yxthcy": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:76t89hbfb09h": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:84bxn520qg2m": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:8532wfbvwqgr": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:8tzbpcnl75jp": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:cyf5mhwh42tt": {
+   "explained": false,
+   "specificity": 0
+  },
+  "github:d3nnz2ckp2f7": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:fr6wzzpg0bsv": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:gxycch3076xk": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:kfspvrz14xr0": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:lg4ndssz2n7l": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:lpd7npwx7wb5": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:lt4kyp4tgx45": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:ltyqfp67463z": {
+   "explained": false,
+   "specificity": 0
+  },
+  "github:lw6j95nyw3py": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:m07hfg0gly20": {
+   "explained": true,
+   "specificity": 3
+  },
+  "github:n2969465tx0b": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:ntrfd2jqldn6": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:q3gl44chgxwv": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:r7641l07b67v": {
+   "explained": false,
+   "specificity": 0
+  },
+  "github:tn6bvw0pttjr": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:v7vmwf4pyx6y": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:xlm9bd5xq5bk": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "github:zq3c1jst2vkq": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "cloudflare:0jozucwnpzy0": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:1ip2m5rvk7vb": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:1na2mbfshgdh": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:1nqok7v173qg": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:2wjvsj2kqt07": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:3l6q71x7a37k": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:3ptyvdaljq9b": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:5831aw44ia7i": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:69855o2zz6kl": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:76lqmua6x3tk": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:dpao7idy3zei": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:du63c25qjgjs": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:e7ktq32gphhe": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:f33c51cw0ojd": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:idlaxmxz4unz": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:iysf3fasf7wn": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:ljrvdciu7syf": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:njt9j3k2zdfw": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:no721jcnlrbh": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "cloudflare:nosp2iizzvc7": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:oz6to8yacrxe": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:pi6wgeh78wsn": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:pnfv9wfy2q4y": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:rikplz89rpml": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "cloudflare:sd2sya0mc6df": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "cloudflare:sozoycnmog2m": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:tawn3zx7wh0z": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:x5ma22sji8wi": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:xsgbfncq7of7": {
+   "explained": false,
+   "specificity": 0
+  },
+  "cloudflare:yu63fhh2peb7": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:3v15shvxqcsg": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:3y9q97y8cl7r": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:4q56z5h0hfqn": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:59qs3nq1ld2w": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:5jywybwt5qcz": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:9jycch3fl454": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:cjbh0zg1lwg7": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:d0sgc2g0pjgx": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:ddpzyzllchv4": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:f4dk950mzr66": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:fgjwdvdckk7p": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:hjhn2fjc5lrv": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:hvy6s6zmp1mn": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:jf3qmzzgq9k3": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:jkxl171k6zq7": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:jmpm4z37l381": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:k0m9vtfvkcjz": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:kk80k9by4lms": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:l2rfd306b763": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:l71phrngtqs0": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:ng9kxpt5jb6p": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:nty0cvrcrgr3": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:pg7ynt93z5sq": {
+   "exclude": "states a cause (rules-v3 miss)"
+  },
+  "stripe:rv8m0mtn024h": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:s4ps5f7zf4zh": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:tk5f1plzpwnm": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:xfftgfjqq36g": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:xprjs7djznsm": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:xw65m0409rp0": {
+   "explained": false,
+   "specificity": 0
+  },
+  "stripe:xxkcvlgj8wxw": {
+   "exclude": "states a cause (rules-v3 miss)"
+  }
+ }
+}

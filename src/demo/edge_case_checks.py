@@ -1,11 +1,11 @@
-"""Adversarial Evaluation Suite:
-Runs the 20 unseen adversarial test cases against the analysis pipeline
-and asserts/verifies correct classifications.
+"""Edge-case checks on 20 handwritten sentences (not unseen: they are also the demo presets).
+A regression check for rules v3, not evidence of accuracy.
 """
 
 import json
 from pathlib import Path
 from src.demo.server import analyze, AnalyzeRequest
+from src.paths import REPO_ROOT
 
 TEST_CASES = [
     {"name": "Negated Cause", "text": "We have confirmed that this issue was not caused by a security incident or external cyberattack.", "company": "datadog", "exp_discl": False, "exp_locus": "none"},
@@ -57,9 +57,9 @@ def run_tests():
             "flags": res["flags"]
         })
 
-    print(f"=== Adversarial Test Suite Completed: {passed} / {len(TEST_CASES)} Passed ===")
+    print(f"=== Edge-case checks: {passed} / {len(TEST_CASES)} Passed ===")
     
-    with open("C:/NLP/data/demo_adversarial_test_results.json", "w", encoding="utf-8") as f:
+    with open(REPO_ROOT / "results" / "edge_case_checks.json", "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
 
 if __name__ == "__main__":

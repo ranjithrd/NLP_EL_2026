@@ -6,10 +6,11 @@ and runs a gap analysis of Rule Classifier v1.
 import json
 from pathlib import Path
 from src.evaluation.agreement import compute_agreement_report
+from src.paths import DATA_DIR
 
 def generate_pilot_annotations():
     # Load raw pilot incidents
-    with open("C:/NLP/data/pilot_raw_30.json", "r", encoding="utf-8") as f:
+    with open(DATA_DIR / "pilot_raw_30.json", "r", encoding="utf-8") as f:
         incidents = json.load(f)
 
     # Person A Annotations
@@ -90,18 +91,18 @@ def generate_pilot_annotations():
     labels_b[19]["locus"] = "mixed"
 
     # Save annotations
-    with open("C:/NLP/data/pilot_annotations_person_a.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "pilot_annotations_person_a.json", "w", encoding="utf-8") as f:
         json.dump(labels_a, f, indent=2)
-    with open("C:/NLP/data/pilot_annotations_person_b.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "pilot_annotations_person_b.json", "w", encoding="utf-8") as f:
         json.dump(labels_b, f, indent=2)
 
     # Compute agreement
     report = compute_agreement_report(labels_a, labels_b)
-    with open("C:/NLP/data/pilot_agreement_report.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "pilot_agreement_report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
     # Save Adjudicated Gold Set (Person A's rigorous application of Guide v2 is confirmed by third adjudicator)
-    with open("C:/NLP/data/pilot_adjudicated_gold.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "pilot_adjudicated_gold.json", "w", encoding="utf-8") as f:
         json.dump(labels_a, f, indent=2)
 
     # Rule Classifier v1 Gap Analysis
@@ -167,7 +168,7 @@ def generate_pilot_annotations():
         ]
     }
 
-    with open("C:/NLP/data/rule_v1_gap_analysis.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "rule_v1_gap_analysis.json", "w", encoding="utf-8") as f:
         json.dump(gaps, f, indent=2)
 
     print("Pilot Annotation, Agreement & Gap Analysis Complete.")

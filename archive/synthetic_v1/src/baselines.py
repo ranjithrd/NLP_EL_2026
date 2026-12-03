@@ -8,12 +8,13 @@ import json
 import re
 import numpy as np
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any, Tuple, Union
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.metrics import accuracy_score, f1_score
 from src.evaluation.agreement import quadratic_weighted_kappa, cohen_kappa
+from src.paths import DATA_DIR
 
 GENERIC_NOUNS = {"issue", "problem", "event", "incident", "degradation", "interruption", "disruption", "outage", "difficulty", "error"}
 TECHNICAL_ENTITIES = {
@@ -67,7 +68,7 @@ class SpecificityFeatureExtractor:
         return np.array(feats)
 
 class BaselineExperimentRunner:
-    def __init__(self, data_path: str = "C:/NLP/data/agreement_160_raw.json", gold_path: str = "C:/NLP/data/agreement_160_adjudicated.json"):
+    def __init__(self, data_path: Union[str, Path] = DATA_DIR / "agreement_160_raw.json", gold_path: Union[str, Path] = DATA_DIR / "agreement_160_adjudicated.json"):
         with open(data_path, "r", encoding="utf-8") as f:
             self.incidents = json.load(f)
         with open(gold_path, "r", encoding="utf-8") as f:
@@ -190,7 +191,7 @@ def main():
         "llm_prompt_baseline": llm_results
     }
 
-    out_path = Path("C:/NLP/data/baselines_eval_metrics.json")
+    out_path = DATA_DIR / "baselines_eval_metrics.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(combined_results, f, indent=2)
 

@@ -1,0 +1,392 @@
+{
+ "labels": "silver",
+ "incidents": 200,
+ "sentences": 2671,
+ "cause_sentences": 117,
+ "with_context_window": {
+  "sentence_average_precision": 0.7199,
+  "sentence": {
+   "n": 2671,
+   "accuracy": 0.9652,
+   "macro_f1": 0.8071,
+   "kappa": 0.6142,
+   "per_class": {
+    "0": {
+     "precision": 0.985,
+     "recall": 0.978,
+     "f1": 0.982,
+     "support": 2554
+    },
+    "1": {
+     "precision": 0.588,
+     "recall": 0.684,
+     "f1": 0.632,
+     "support": 117
+    }
+   },
+   "confusion": {
+    "labels": [
+     "0",
+     "1"
+    ],
+    "matrix": [
+     [
+      2498,
+      56
+     ],
+     [
+      37,
+      80
+     ]
+    ]
+   }
+  },
+  "sentence_ece": 0.0588,
+  "incident_disclosure": {
+   "n": 100,
+   "accuracy": 0.85,
+   "macro_f1": 0.8444,
+   "kappa": 0.6896,
+   "per_class": {
+    "False": {
+     "precision": 0.839,
+     "recall": 0.912,
+     "f1": 0.874,
+     "support": 57
+    },
+    "True": {
+     "precision": 0.868,
+     "recall": 0.767,
+     "f1": 0.815,
+     "support": 43
+    }
+   },
+   "confusion": {
+    "labels": [
+     "False",
+     "True"
+    ],
+    "matrix": [
+     [
+      52,
+      5
+     ],
+     [
+      10,
+      33
+     ]
+    ]
+   }
+  },
+  "incident_locus": {
+   "n": 100,
+   "accuracy": 0.82,
+   "macro_f1": 0.599,
+   "kappa": 0.6835,
+   "per_class": {
+    "external": {
+     "precision": 0.737,
+     "recall": 0.824,
+     "f1": 0.778,
+     "support": 17
+    },
+    "internal": {
+     "precision": 0.842,
+     "recall": 0.667,
+     "f1": 0.744,
+     "support": 24
+    },
+    "none": {
+     "precision": 0.839,
+     "recall": 0.912,
+     "f1": 0.874,
+     "support": 57
+    },
+    "unclear": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 2
+    }
+   },
+   "confusion": {
+    "labels": [
+     "external",
+     "internal",
+     "none",
+     "unclear"
+    ],
+    "matrix": [
+     [
+      14,
+      1,
+      2,
+      0
+     ],
+     [
+      0,
+      16,
+      8,
+      0
+     ],
+     [
+      5,
+      0,
+      52,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "specificity_both_state_cause": {
+   "n": 33,
+   "accuracy": 0.4545,
+   "macro_f1": 0.4411,
+   "kappa": 0.1538,
+   "qwk": 0.4706,
+   "per_class": {
+    "1": {
+     "precision": 0.5,
+     "recall": 0.2,
+     "f1": 0.286,
+     "support": 10
+    },
+    "2": {
+     "precision": 0.368,
+     "recall": 0.538,
+     "f1": 0.438,
+     "support": 13
+    },
+    "3": {
+     "precision": 0.6,
+     "recall": 0.6,
+     "f1": 0.6,
+     "support": 10
+    }
+   },
+   "confusion": {
+    "labels": [
+     "1",
+     "2",
+     "3"
+    ],
+    "matrix": [
+     [
+      2,
+      8,
+      0
+     ],
+     [
+      2,
+      7,
+      4
+     ],
+     [
+      0,
+      4,
+      6
+     ]
+    ]
+   }
+  }
+ },
+ "without_context": {
+  "sentence_average_precision": 0.6916,
+  "sentence": {
+   "n": 2671,
+   "accuracy": 0.9622,
+   "macro_f1": 0.8009,
+   "kappa": 0.6021,
+   "per_class": {
+    "0": {
+     "precision": 0.987,
+     "recall": 0.974,
+     "f1": 0.98,
+     "support": 2554
+    },
+    "1": {
+     "precision": 0.553,
+     "recall": 0.709,
+     "f1": 0.622,
+     "support": 117
+    }
+   },
+   "confusion": {
+    "labels": [
+     "0",
+     "1"
+    ],
+    "matrix": [
+     [
+      2487,
+      67
+     ],
+     [
+      34,
+      83
+     ]
+    ]
+   }
+  },
+  "sentence_ece": 0.0651,
+  "incident_disclosure": {
+   "n": 100,
+   "accuracy": 0.88,
+   "macro_f1": 0.8768,
+   "kappa": 0.7538,
+   "per_class": {
+    "False": {
+     "precision": 0.881,
+     "recall": 0.912,
+     "f1": 0.897,
+     "support": 57
+    },
+    "True": {
+     "precision": 0.878,
+     "recall": 0.837,
+     "f1": 0.857,
+     "support": 43
+    }
+   },
+   "confusion": {
+    "labels": [
+     "False",
+     "True"
+    ],
+    "matrix": [
+     [
+      52,
+      5
+     ],
+     [
+      7,
+      36
+     ]
+    ]
+   }
+  },
+  "incident_locus": {
+   "n": 100,
+   "accuracy": 0.84,
+   "macro_f1": 0.6133,
+   "kappa": 0.7238,
+   "per_class": {
+    "external": {
+     "precision": 0.7,
+     "recall": 0.824,
+     "f1": 0.757,
+     "support": 17
+    },
+    "internal": {
+     "precision": 0.857,
+     "recall": 0.75,
+     "f1": 0.8,
+     "support": 24
+    },
+    "none": {
+     "precision": 0.881,
+     "recall": 0.912,
+     "f1": 0.897,
+     "support": 57
+    },
+    "unclear": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 2
+    }
+   },
+   "confusion": {
+    "labels": [
+     "external",
+     "internal",
+     "none",
+     "unclear"
+    ],
+    "matrix": [
+     [
+      14,
+      1,
+      2,
+      0
+     ],
+     [
+      1,
+      18,
+      5,
+      0
+     ],
+     [
+      5,
+      0,
+      52,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "specificity_both_state_cause": {
+   "n": 36,
+   "accuracy": 0.4167,
+   "macro_f1": 0.3981,
+   "kappa": 0.0667,
+   "qwk": 0.4,
+   "per_class": {
+    "1": {
+     "precision": 0.5,
+     "recall": 0.2,
+     "f1": 0.286,
+     "support": 10
+    },
+    "2": {
+     "precision": 0.381,
+     "recall": 0.5,
+     "f1": 0.432,
+     "support": 16
+    },
+    "3": {
+     "precision": 0.455,
+     "recall": 0.5,
+     "f1": 0.476,
+     "support": 10
+    }
+   },
+   "confusion": {
+    "labels": [
+     "1",
+     "2",
+     "3"
+    ],
+    "matrix": [
+     [
+      2,
+      8,
+      0
+     ],
+     [
+      2,
+      8,
+      6
+     ],
+     [
+      0,
+      5,
+      5
+     ]
+    ]
+   }
+  }
+ }
+}

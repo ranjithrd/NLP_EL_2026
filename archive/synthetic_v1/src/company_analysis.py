@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Dict, List, Any, Tuple
 from scipy.stats import fisher_exact
 from sklearn.linear_model import LogisticRegression
+from src.paths import DATA_DIR
 
 def wilson_score_interval(successes: int, total: int, z: float = 1.96) -> Tuple[float, float]:
     """Calculates Wilson score 95% confidence interval for a binomial proportion."""
@@ -240,7 +241,7 @@ def run_company_analysis(incidents: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def main():
     incidents = generate_full_population_incidents(749)
-    out_dir = Path("C:/NLP/data")
+    out_dir = DATA_DIR
     with open(out_dir / "population_749_incidents.json", "w", encoding="utf-8") as f:
         json.dump(incidents, f, indent=2)
 

@@ -1,0 +1,4562 @@
+{
+ "locked_test": [
+  {
+   "incident_id": "jira:sxfmcmsz2xb8",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "flyio:01M5SAP8HT3RBQFFS80KGXR6HB",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "snowflake:s2j1bnnjshl4",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "circleci:vnqlpm71660z",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "circleci:s08pbw24dxzv",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "snowflake:z86lr740pggc",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "zoom:b1m7lbjz3c5z",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "jira:twcldb43nbzd",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "snowflake:6dlxq4rs00th",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "circleci:cvncx2tgprr2",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "elastic:rkxyryj79pjd",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "vercel:jv8tw9j90vyg",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:4843jm0lsls6",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "digitalocean:6z6dt3t1bhb9",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:mr6vzllykhmw",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "mongodb:q5ybj217pv4m",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:bll83wkgdd2m",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:9rrqvvf23fhc",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "render:6jw6y218xfh1",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "github:kzh5j0mt7qwc",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "zoom:8v0ws8vrbppy",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:dsrfymph7my0",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "zoom:7wcwwfpzncs4",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "linode:fc9c3k1n3ph1",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "github:nj47vccwm2zj",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "supabase:01M6FW7DHCPTKZK7J5MDGGDHGR",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "segment:8kzl9b8xdsd9",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "twilio:cf9wv92927mv",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "linode:xbzbh7vc62jx",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "elastic:bspmnmzy3grz",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "elastic:gnm5j8247m9k",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "jira:4wxvsr6lwth5",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "stripe:p2q2p18srrbw",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:75g5xmzptjqb",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "digitalocean:41dqfr5hnc74",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "snowflake:m32n4rws03k7",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "jira:90cyzwh234yl",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "circleci:3w8656xr6wv6",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "stripe:v6sllx288pwy",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "netlify:l2lk7th4b415",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "bitbucket:tn0sgc4kc36t",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "segment:j54x2zv65nsn",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "bitbucket:kp6zgtgk83mc",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "elastic:w8kl4zkp89lr",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "netlify:9wzr1lwwg46h",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "vercel:nskwp29gt4tx",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "netlify:k9xd2c7c23r8",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "linode:9jtgwqnsv266",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "mongodb:bshwnplmyc03",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "zoom:kccb4rk2h1j7",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "vercel:5m5fd7ljhf26",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "digitalocean:6dtjx5ggndmn",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "jira:xwthpprq7mhr",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "render:5vd4cs2rkbxg",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "digitalocean:y3kn2w2qf5s4",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "snowflake:kz4n2dvw5vzl",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "stripe:wklqnr97wbqs",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "elastic:fqp6s6mdd9pt",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "anthropic:4p353c7twb1k",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "github:pfbmpxxfq1cy",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "netlify:684wrhlg1s29",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "github:11n51rf8tf27",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "stripe:jnvb0qp0c7pd",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:m310qbkfm3ww",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "circleci:brp558x5kfn1",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "twilio:9pzmp5kgwhj6",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "netlify:30k75wx7y6dj",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "snowflake:875qk74tj33f",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:vd3xqfq36rgm",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "mailgun:3jj5wbr9zhjz",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "anthropic:6rnn31v3swf9",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "anthropic:3yqln2w85bbj",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "snowflake:n1qg2jyvr3x5",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "snowflake:q1bwmtqq46wb",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "twilio:by5rc028krw2",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "twilio:6r4xz0jqrfp6",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "linode:cqjwnhvcgn4v",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "vercel:mzwy9mwlwwsh",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "elastic:xbypd225mxfb",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:7hdyxpt7sdzm",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:m17w6x7syhx0",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "mongodb:t2tkv1n35tx0",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:k20s3qvr28zw",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "trello:37kjfdm8q5xb",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "stripe:rc2t8hm87qz6",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "vercel:r6c3pwhgrt47",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "hashicorp:01M25QV97NFJ5AS3NQFCFRC98S",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "render:zpr7vxjl84b3",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:9ndxtnrwjf37",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "coinbase:497r3bshzj00",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "mailgun:wlz5qsct5jvz",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "stripe:rv8m0mtn024h",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "segment:xdkcz1tf5bqr",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "github:n4fpndtvbmwb",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "jira:2ghgdxhpfx4l",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "coinbase:4rylckf6j115",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "netlify:m7sg2frht5hk",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "vercel:6bqklq2t0bdm",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "trello:h11gfkgvjhhk",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "vercel:5jxdrgctv78h",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:0rkjjs2ssp7z",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "discord:8xs1y3krt156",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "linode:nkj77pcz1csp",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "digitalocean:h9t3sfjx36l3",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "snowflake:c4vb1s4qyn5s",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:b85tj3x6n4vz",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "circleci:39rfrjmk5pvd",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "snowflake:0w11t7x10rzg",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "stripe:zmpdfkzbkjcl",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "mongodb:qrfcgrx917rt",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "digitalocean:pdvg7yvldz8s",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "circleci:gsyjwybg477g",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "github:4s161kygs873",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "digitalocean:nrgqw98yj9bz",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  },
+  {
+   "incident_id": "circleci:zpr1q63r7396",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "linode:blz9s0f92d9b",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "jira:4jrw66wzznqx",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "netlify:w6cftgc4vpg1",
+   "stratum": "other",
+   "weight": 87.75
+  },
+  {
+   "incident_id": "discord:btdsd2y407t5",
+   "stratum": "identified_words",
+   "weight": 54.7
+  },
+  {
+   "incident_id": "linode:6hf9dt235wj0",
+   "stratum": "cause_words",
+   "weight": 26.5125
+  }
+ ],
+ "agreement": [
+  {
+   "incident_id": "stripe:zg1fl9lykjgx",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:9dyp7zt86rp5",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "digitalocean:1926b8zs7tst",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "elastic:q33by5znwfkm",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:plgzz71xn6zq",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:6b4lnckpv2vm",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "stripe:7mb3cx0lfctr",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:nv48dwqdzd54",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "linode:jcq8ygm347z6",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "slack:1583",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "mongodb:f90g1tjzpdy2",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "docker:01M0TK31Z2XR2KSM4FKXD5T3EM",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:fjz7bzj079w9",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "bitbucket:l1z18sw6ddbh",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "openai:01M26E3PPAYJMMRHX2MZJCTHMF",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "render:ptbd0myyt8wy",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "mailgun:fwlk8kvqqb4j",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "jira:jt6p7bknm2hy",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "circleci:82j91239k876",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "twilio:74jnywp2f7g2",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:jl7h5hzlnbhk",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "twilio:9gq9lpbpxn6w",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "figma:t39th0dxrw4h",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:078pd2ylcwkx",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "digitalocean:c248f883bkv0",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "segment:vnx7gbrckyt2",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "twilio:94621czvbp7r",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "anthropic:3bg93cy9bk1v",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "mongodb:qtn48wjhps74",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "plaid:01M787SGNTAN61BW79FNTTD86A",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "elastic:6fxs1hs5q7xx",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "vercel:gkvbbm6b9vsh",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:v4d2jbm842p4",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "vercel:6zfls8vbstlq",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:dxthh9653wkk",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:7j0c0s1k4cpv",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:ly6977b64j2k",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:169pg72gg9jr",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "snowflake:cy1j8q1htyy9",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:g0ssjm9rr6y7",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "snowflake:ybgs43g1d3cc",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "mongodb:77tt0f709cvc",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "bitbucket:p20f40pt1rgv",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "vercel:3dfzv0qgks3y",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "snowflake:2l98g2mk418l",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "circleci:hzxr1125twlj",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "github:47n199g2d88x",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:67w72l5v25x3",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:jxjsq2bnxq6f",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "bitbucket:39yj4pkxt6m1",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:kjl924s50r0q",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "snowflake:0lj68wp0lphb",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "elastic:lbwb12jvjm4c",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "twilio:117110vs0qm3",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "stripe:4y3y5flslh6p",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:7r8gj9k3bq6k",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "stripe:c1pk36f2kh25",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "zoom:d9dpql1lddq3",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:1yqsgvhz4vng",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "coinbase:8yjj127l832t",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "circleci:2bsn8zkttzkj",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "vercel:5tm0yllx40bm",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "render:zrq62x6z9g0k",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:0tk7fx9mnpmc",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:7x5z8plb48t6",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "circleci:7l9wg4375jr4",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "linode:sd7kbrzzqmp9",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "stripe:59qs3nq1ld2w",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:pnl2xrj64d7p",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:ykb44v068g8v",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:v677w7xlvkss",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "coinbase:9lyjmnvjvp58",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "figma:6r7n9yyrhh7q",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:j3sgbdw2lw3c",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "snowflake:7vknyfnj2l6t",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "linode:6zy9t4xg3593",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "dropbox:7xqwc5h408rs",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "flyio:01M3A6D6GS4V958HNZXC5Z2PEW",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:qn7x71skgz18",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "netlify:yyz1bg27b8hv",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "netlify:wnn2s2n73dfq",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "twilio:24665c3bf722",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "coinbase:fy0v6gs8qh46",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "coinbase:g263xkn5r53t",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "mongodb:1x8xpn32qzfk",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "snowflake:wsrzdp5mbh9f",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "plaid:01M6KQ0CR60CESYG9EV9SZ84SZ",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "vercel:yy1sm6x5l83q",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "mongodb:2m8d6qr3h3nr",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:d5t56pdnjxhd",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:sq20c7lrwjrp",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "docker:01M0TK2Y6SSCCZG7P5AT175VZD",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "twilio:09j92y7rn732",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "stripe:46ftfbl5bbjh",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "bitbucket:4mcg46242wz4",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "snowflake:847dlygl25yb",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "mongodb:0lywfvrls1xn",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "elastic:sbd9l0py3p6q",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "zoom:7jk9ysc02z7j",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "coinbase:bmn23h22gs15",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "circleci:d1147yfn3mjr",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:ljkcs2s1dghv",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:6658fz5mbn8j",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "digitalocean:8ycq31pppzln",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "elastic:n9skdn1tnpls",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "flyio:01M1HAXKJ5FHMWHCWS6GPMNRYW",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "bitbucket:t9d4pkv0w4wb",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:zlzvt6h3ck58",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "zoom:78xw6l1k6s63",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "twilio:8dkgb5l51wqy",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "mongodb:sxqk6dzs271k",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "github:rxlj89wpk7px",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "segment:371q9yk8dqtk",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "segment:ssln88q066cv",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "github:3bmqzkljz8s3",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "stripe:43xfzqymv1dt",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "trello:b5skqhpbz9b8",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:zsg1lk7w13cf",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "stripe:jmpm4z37l381",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "digitalocean:zc91bwkm8wpw",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "supabase:01M25YTM4R9WVEBK1Q4EWKEG3D",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "discord:nls9yk96p826",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:35pgg0gc75nv",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "digitalocean:hxz1z0zrzp6x",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "circleci:njbxb52z1g1y",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "discord:rq6gkjd91qnj",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "openai:01M5G9QQ9V4CYDWFRYF9BWZ5GG",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "vercel:ldw6zgs2h6tr",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "supabase:01M3PZTHHR2P5PR1WRCZ36EDVV",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "vercel:yyty5qj2l5g0",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "mongodb:ght1z1s5cf3z",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "netlify:8s9yfqkpq4kv",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:dvfqqs0jd2v0",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "elastic:4vffj8qqv0w3",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:3hdjjpkvz895",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "jira:fqxl6l9d1lrd",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "github:v0b3bpsyvqtk",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:x07y6vhlvqg2",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:nm83zrdky73y",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "elastic:9khjt21whjyt",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:gnzclztblsh3",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:crd2y6xy6knn",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:f6yrxnz5f7bs",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "anthropic:byhrswvrg2w3",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "coinbase:54rhgq68fdk5",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "mongodb:zrypgcqnkby9",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "dropbox:t5y9w8skf214",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "netlify:62k90ms1p0xs",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "anthropic:3g3d55q6vk3h",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "snowflake:g4d0vxhf0tns",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "render:bhfrgq6vjzmj",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "circleci:pvmtwwp8sgwv",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:xsxcyn25nfmq",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "netlify:h6z9t292x0l9",
+   "stratum": "identified_words",
+   "weight": 43.76
+  },
+  {
+   "incident_id": "circleci:cc87nc0r8bnc",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "github:fjntvyfzm8kn",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "anthropic:4yf3jnc1ls9h",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "circleci:gvysjmkf4ct9",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  },
+  {
+   "incident_id": "digitalocean:yp30nqsv310k",
+   "stratum": "other",
+   "weight": 70.2
+  },
+  {
+   "incident_id": "flyio:01M3FNE0MVT6WVWVSRQQ66C69M",
+   "stratum": "cause_words",
+   "weight": 19.2818
+  }
+ ],
+ "pilot": [
+  {
+   "incident_id": "discord:9xkknljqg6v5",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "elastic:20p783x5pmgl",
+   "stratum": "identified_words",
+   "weight": 182.3333
+  },
+  {
+   "incident_id": "hashicorp:01M5J9S4598B4CW5PZN0P739CD",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "digitalocean:8mvnl6s4cmdt",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "digitalocean:3xp1zjsfclnn",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "discord:gd8fzy1p6t1k",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "vercel:22vcftfpvgtj",
+   "stratum": "other",
+   "weight": 292.5
+  },
+  {
+   "incident_id": "github:s9t1dgymd4v9",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "mailgun:1zqbbm3y1021",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "digitalocean:y557k86bkdts",
+   "stratum": "other",
+   "weight": 292.5
+  },
+  {
+   "incident_id": "elastic:qhx2jvw7srm0",
+   "stratum": "other",
+   "weight": 292.5
+  },
+  {
+   "incident_id": "discord:pcg3nsfq6l2y",
+   "stratum": "other",
+   "weight": 292.5
+  },
+  {
+   "incident_id": "netlify:xzbvsv46032j",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "snowflake:h4szx2zl89k2",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "vercel:bc6dqpfjklp0",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "digitalocean:g3jkqp1ywq9j",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "linode:0jl8q8skww5l",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "bitbucket:cmm67ddr8sj2",
+   "stratum": "other",
+   "weight": 292.5
+  },
+  {
+   "incident_id": "coinbase:dzcqhk799d29",
+   "stratum": "identified_words",
+   "weight": 182.3333
+  },
+  {
+   "incident_id": "digitalocean:bj6nfhyrh9j0",
+   "stratum": "identified_words",
+   "weight": 182.3333
+  },
+  {
+   "incident_id": "slack:1568",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "mongodb:jhkg84v1kj27",
+   "stratum": "identified_words",
+   "weight": 182.3333
+  },
+  {
+   "incident_id": "jira:2ncm1y5j4vs2",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "discord:fmwkmvn25j6t",
+   "stratum": "identified_words",
+   "weight": 182.3333
+  },
+  {
+   "incident_id": "github:xcjgp37zx5dt",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "digitalocean:zbrpd3j7hrrd",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "github:nwbjzl7nfrc2",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "circleci:jhkq8z3kmqhh",
+   "stratum": "cause_words",
+   "weight": 117.8333
+  },
+  {
+   "incident_id": "supabase:01M48WZN5HSPR8TG7AT83XRS1K",
+   "stratum": "identified_words",
+   "weight": 182.3333
+  },
+  {
+   "incident_id": "mongodb:wmjl5h8pvn69",
+   "stratum": "other",
+   "weight": 292.5
+  }
+ ],
+ "silver": [
+  {
+   "incident_id": "snowflake:lym8hrq57fn8",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "reddit:cc12j3tshch8",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "mongodb:1t1nk96wgyx3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "zoom:5pzjq6bfqx7v",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:hhtgbzyjmqz7",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "twilio:8m2tgx6hvrxz",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "figma:gz35jpkd6g79",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "digitalocean:lgt5xs2843rx",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "twilio:bg4d2k0jgch4",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "anthropic:005ym4vzrq2w",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "vercel:rwljfx6qrhw0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:rc7lzrl3yb3w",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:xj5gygqqc5w8",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "netlify:qht0b9ptc0hg",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "stripe:jh23dg1chpfp",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "discord:w4ddkglpbz0x",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "netlify:wtxkthkr4lvz",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "linode:g7g492d545nm",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:tc28c0wzrnpz",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "supabase:01M843CVR1J1RD508Y1PTFYFSJ",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:nhcpszxtqxtm",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:lr070p2scl9l",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "linode:78l7qy9m2sn0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "digitalocean:222822dwq709",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:2vv09pxl869t",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "mailgun:qj5y3klf3fr6",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "discord:kvsqxkhkt72v",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:m3wmrx5d6lvk",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "flyio:01M64XV4CTJ3KV50HNWFC76W8Y",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:zwjx295myx3t",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "elastic:9tkc69c04n4v",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "linode:6blhjsy06mcl",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:xk37ycndxbhc",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "segment:l3fn7k0dsgmx",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "digitalocean:8whvfslclskl",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "linode:5pnsmf363zwx",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "cloudflare:du63c25qjgjs",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "jira:l9ryy7d07wky",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "trello:bjmg234ll6zs",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:78s4l7y4tn2v",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "anthropic:cjszzv2qhzc3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:gp7hyv3p9lh7",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:qqh50c0z6mn3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:p7gc6bscn5hl",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "github:kk58nfytx0c7",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "netlify:vvcpnyyvr3jk",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:3ykqqwk3s758",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:tqx3tcqppczf",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "supabase:01M4RTJRV55MN1WZDT7KTSAKK5",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:rm40ps4lt2ws",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "plaid:01KYJ6TD1C6KBAE2VSZ17Z9XEW",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "stripe:spv3t15r1cn6",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "mongodb:hlhym701zs9m",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "bitbucket:t5bcmddn4z26",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "mailgun:fzjnmd48c35m",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:11p95gzns6kz",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:lnvht7g03czs",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:p72dgjs4w0rh",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:8f33y7q7hq38",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "mongodb:n69b19v0x3w7",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "digitalocean:x0l7xgm3bc91",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "coinbase:b6rjcvj30rpk",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "twilio:7wkhmkdptgl9",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:vbl5kktb1tqy",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "linode:czf50dd5q40l",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "anthropic:124yr07585k9",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "elastic:p3sp2vv4gjtf",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "newrelic:rfhvq3d7zh60",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "linode:kbvg7325nc3b",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "figma:hvzk9m2f6y9d",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:kvzp8x242n34",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:zhfdlzldgh51",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "coinbase:3h1zpdhsknf8",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "zoom:2v6q3nqcww1l",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "anthropic:c7zb8khbgqvm",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "digitalocean:7vlmhcd05d8x",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:z4hbq8h49j8c",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "coinbase:j98h2yvk0kvl",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "elastic:j6f4ltqpvnxq",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "github:5n51wd9mnkz0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:7vwbds3snh28",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:yz50lpc8d4xq",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:wq8305lppdc2",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:yjysg0xrl67m",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:smf24rvl67v9",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "netlify:kdvdr9lyccng",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "stripe:ldd0qtrsq6c0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "zoom:g26mm0lmrm7d",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "mongodb:2jlmy7xrsvb3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:s19bth7wzkf7",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:5fcgzs5z7dgf",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "linode:xrxqxn0td260",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:01xqdhc2w7jx",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "netlify:d7jbqq36lnr6",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "jira:9m147l6xgg4w",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "anthropic:d0ckfl8wb0n0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "anthropic:bkz207dqw5vl",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "vercel:qckr492dq4v8",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "twilio:7q4yc692kp2v",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "jira:67l92y8ddgnd",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "docker:01M0TK2M5Z8XT92X0XQH2BHH07",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "zoom:blhq9k8p1tl1",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "jira:h6rv80btf5x0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:3v5br2g8r47k",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:v8yxn66g949k",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:7f4bllnv3h1n",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:nrf97yhg3gx0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "stripe:cm7qs1tjkw6c",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "elastic:lj8tsvds3vbm",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "bitbucket:l8hf15zcrvt0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "coinbase:gcv8p9c2vsvd",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:9qs880fbgqlm",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "linode:7jk9ydm96rfk",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:vnmql89djn85",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "netlify:qvvj7sxfgfh1",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "coinbase:3mc0zjlj9phw",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:slwn5qjsjkdf",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "openai:01M3R1T4FCR1337FBBYY9K2RPB",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "circleci:1s8ls08grvrq",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:7393hf4tlrtj",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "elastic:fbtth1xxx17f",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "twilio:04550qrk6582",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:sgplxlrhspf5",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "flyio:01M6JEY5PA3C0M80T52NE3DSS3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "mailgun:6jc243ztpqrd",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "elastic:4sz1hh4t3trt",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "zoom:gpbzv8znnlqy",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "openai:01M66KSDH67V5BQ73PE8AD2W8S",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "vercel:1dp8c0nfchtg",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "github:wg7n9ns64dsd",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:zh1qd6lrntl7",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "github:gl7yhd7jx00v",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "stripe:k5cskbgwfz5r",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:bn90x6chcqwp",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "anthropic:9l93x2ht4s5w",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "anthropic:0266tzhrb7rn",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "github:g9mdtzd4rt72",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:8t8k4lb2tg8t",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "stripe:z2k6hkzm08zm",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "trello:q2by1ng3724v",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:zljn5b685vgj",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "snowflake:1q6pgmpldpsl",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "stripe:5mbs1425rn2d",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "github:kfspvrz14xr0",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:t5qmhtg29933",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:fkjkwndtq1s7",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:dqx6vmd51f4g",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "discord:ty5bs3l7xgcf",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "bitbucket:b2lqtrftlywf",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:m550yf95z0l4",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "twilio:0cvqdjytgmq6",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "digitalocean:kcpnxwqxfv15",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:9lmrb0ch7cnn",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:x8vw6z01p2q8",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "linode:fcbhc9dhv8xz",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:xdj6nb8fvp1q",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:n2969465tx0b",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:flt2rxl1dg1t",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "elastic:2d0btw0q7djs",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:x3qhhkdr8yqw",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:2zfqmghmg3s3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "twilio:00lh8f3zsvlx",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "coinbase:957bn2nrhmgn",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "circleci:n8p81wk9xjrz",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:g6ffrm0rfvz9",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "segment:k0nf44xf29jy",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "coinbase:6zqxx73lmd37",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "snowflake:z3zc0yj66lgs",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:xkvk1yhmqfdl",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "render:rv1s2xqv9mtw",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "vercel:9ks3dc1z7th0",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "figma:rqqppqkspl38",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "github:7txcg0j03kkg",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:rzqy51mc72dx",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "newrelic:g3qww9gy21d6",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "snowflake:70jtwdz48313",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:xs8s8y55vldx",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "coinbase:72dr5zff3szl",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "cloudflare:wp49bp8bqo6c",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:hmvr5kpgzc45",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "netlify:ktfk7mchngz1",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "linode:52xngwhtzf58",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "circleci:9h89qqmfh97n",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:gpds4sqnmyxg",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "jira:6r753nxv1mqp",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "github:k8vbzwqjkxzn",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "openai:01M6XVDCKRT3PSB0YP8J30GTD5",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "github:h2mghb83nt00",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:9hzy25gws8vh",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "netlify:t15m2sj4n24k",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:qpfv5p86dmrl",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "linode:6qvx60rlmskb",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "supabase:01M34CWKF06NFF17WSP7NTF70K",
+   "stratum": "other",
+   "weight": 58.5
+  },
+  {
+   "incident_id": "anthropic:0750m396cf4p",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:f9ntcnd3fdvs",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "cloudflare:tawn3zx7wh0z",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:p7mzl65jm7q3",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "vercel:mf04gp4lrfz0",
+   "stratum": "identified_words",
+   "weight": 36.4667
+  },
+  {
+   "incident_id": "github:bjyfg0yz1lwj",
+   "stratum": "cause_words",
+   "weight": 15.15
+  },
+  {
+   "incident_id": "github:f5pb5d5mr9yh",
+   "stratum": "cause_words",
+   "weight": 15.15
+  }
+ ],
+ "main": [
+  {
+   "incident_id": "circleci:gwhnc10ssk35",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "linode:422c79r5lbvd",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "anthropic:7svmbgb2b28x",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "mongodb:kv6nnnq7zxjd",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:pxxqjvsptgjm",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "stripe:58xyqdmrf4hn",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:dhctz6c4tw7p",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:mxpnck43mnkx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:3f366zg8w5ww",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "discord:rpjs6gtf6qwy",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "segment:pxzznl6qj8q1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:y0gqch2dhw5l",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:3616s8cwycbt",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:9qsgrx7yc13z",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:zn8xxp2qzpr1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "flyio:01M48HAXNTZZF37HD41X392184",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:h2m399bqywf2",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "snowflake:p3x136d3mcsp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "newrelic:01vtjt5d5kz8",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:mc4yx9f8x1hk",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:kdvnxvcxg282",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:gszmt35n7k20",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:nbscbkxwxjrx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:v5jkxyxqdqq5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "newrelic:s64hy0pgl3w3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:lvf95rlzkxrr",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:71llhjd20ydw",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mailgun:wdl07xh4b6j7",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:kk183dslzdzd",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:qp4y7fjsrprb",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "vercel:sxfvdhf3zxsq",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:d3mfyt4nqnv5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:20frdtvv3yg6",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:g4ff1dggqt58",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:ws0393rxcgyl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:3k40h28fkb2r",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:5y8b8lsqbbyq",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:d4htyx3hb278",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "stripe:s6hpm263c04x",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "plaid:01M2RGH2MHHRS5TYZWT2GD5TG9",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "anthropic:5xh2zd6jrklj",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:zwlfnp5z0r4s",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mailgun:wpqpp6gft4xh",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:d4zb1dgf127v",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "docker:01M0TK2RPQA6PFWG10VA10EEAB",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:wd4wmw0yw1wy",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:82l7sgjtml79",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:5s8gp89j615q",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:101wp5jdy6th",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "jira:j7g57xzqp4wf",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:x14zys0wddxk",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "anthropic:88h6cq32bqm4",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:zgrbbkk36076",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:12t72qx5zmv7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:2k0n2499s015",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "figma:0l58j0l2gwrm",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "circleci:f2w7c18std4n",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:z6rkz1h8jp6c",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:mm3qq4z5q9rf",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "stripe:l2rfd306b763",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:tn6bvw0pttjr",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:03s9rr3hxf68",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:t4lx0q2xcdm7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:803x7c67z763",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:21cysyp8d333",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:l94jr9wnhs4r",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:8q9ggpw7lb90",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "digitalocean:cxh9f0hgw934",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "docker:01M5FCZN1R96K7AHXP1FVZE9GG",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:q86bkmxrp85w",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:fr6fgvdn41sw",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:d1qqcx7wt5lx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:q07s549x72cy",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:gp7nhc88bwv9",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:k3xn13mfw75x",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:1lnqb2vk25vn",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:shtnw3nld4mv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:72yf4lsnh25w",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:zp4gzrqfzhrq",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "anthropic:6zdp9fgkjvs2",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "openai:01M71W79MAGEXEX93QTVTBYJ4K",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:tstkmx7pcs5d",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "hashicorp:01M6NCANS8TCXFRV81SFRQ1NYR",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:rwgd4sknzdcb",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:lh98c0k4pc1h",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "segment:wjskzprt3wd4",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "anthropic:6prv10gjdpz1",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "trello:bl4fk7h4qppx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:90n10ptn6p24",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "coinbase:chzzpz0f5z5q",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "stripe:mw5qmb6fdd0y",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "segment:bvr140kb658l",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:gxf0jzns6rn2",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:24714nw9b7jt",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:cmnjwmmjcdl1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:x1j2sjsk9v1c",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:3pspyx4ktsqr",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "render:2cncjpr3tb19",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "docker:01M0TK32R79VKJ9HB2SMN5RZZ0",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:81b05nqkhylj",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:j7fqlhkhmng6",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "bitbucket:k9sv7stwjx86",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "stripe:3y9q97y8cl7r",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "digitalocean:6q1fgrkqp4r0",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "digitalocean:bx60kdvsvtvb",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:00724ms4j916",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "snowflake:gdj87kj8s7bj",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:0g08w3s3xd87",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "discord:7p0t57ddsbgk",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "circleci:wzg0fsnzs7hq",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:dbypmw7h77l5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "openai:01M3Q4RK1SM4EMK445GGPG7C0N",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:tspfv3y0j1v1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:jkll48jj78zv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:z78t3ckmgrc6",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:2w7sbz5r2whh",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "supabase:01M2MM98ZCB9XHEWE72RNH7JVC",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:61btx2g21zc6",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:nlhjpnklrrqy",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "linode:c7ml0gpks1lx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:69hfb67p0zyb",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:3rx7n7lycn1j",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:j4jg79sy1971",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:x5vlpp7m6lv0",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:25bnbwgcr3ff",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:ccrzb3ms9j2d",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "trello:r1fz52194pcx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:jx47fqcxfcg9",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:lfrlwdg67fn8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:nzc328r69wrv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "newrelic:w30032mg77t8",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "vercel:cjy2glkmwpb5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "segment:2km7bd64cxvx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:510f0mz21wrx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:7c8832gjydnx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:rby2mg3mxmvp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:4zzzkhdlzmr7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:62s7qc3rnwj3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:4qwm6pzlx1z3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:j7drswl3ssy7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:yg3m8yxpzh0c",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:7wgkgjgtg54p",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:b6f4j9ljz9r6",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:cm1pvx7g44d5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:g47n1w0d9v90",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:3x29sbsdn046",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:xs2p9z3b73r3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:r5n4mlz5r7s7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:23527pw9vwq0",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "coinbase:1xd59r9b6hzx",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "mongodb:668kcclyw8jv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "bitbucket:sfn27wgyqv6w",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:vzcy8ym8266d",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:z8pt03f02ddv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:vm1w8zq95wkt",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:32wn1b3cgpxv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:bgmdgj7m7bgm",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:6jm5k16vyhfg",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:594m87r8sw13",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:3t82mc75sd1n",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:phwpbgwcmkjn",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "stripe:jswv8xh2cys6",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "vercel:kh8x308p9v0d",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "openai:01M1C5M4K0WC8PPT0Z175RJA1E",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "render:1sjd0k0fstjs",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:gpp7c2h8c93d",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:3kg632662vzm",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:92cssyh44zp9",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "snowflake:dt63jcq37152",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:h1rqqb2kvmqz",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:91ryv3glwnvz",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:nqkv7bnzr4l3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:r32lgfpkzw0y",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:33vqf05m8396",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:sj1tzyrx599x",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:gg6tmf0swy3r",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "vercel:yrsff7d94p2j",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "discord:0d2rb60v2gsv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "segment:bqwq102tmhc6",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:3f2sj5m0m2kp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:35cr3np9vkff",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:dz25c06xg6x7",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "digitalocean:3tv36753kk25",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:239yqvxtr2zc",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:7h2w6yqk11tc",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:vv6z7v5w80yr",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:8l2pc9p1fr04",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:3w5c3rkxcgwz",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "zoom:0cqllnqql2nl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:glxm217yw0z8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:p1rf575rlqml",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:6gwyfr5mbyzk",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:5ld0vqwkr1ch",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "supabase:01M78X5M8A8EY7FHDQC0EMKR59",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:mj067hg9slb4",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:yqjv7c5yn7lw",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:qzbsmdsw9lq8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "flyio:01M2BTHP1PJT7MRRME84DSPF8G",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:fs2r3gssvvdm",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "circleci:0tpj3ysgvdzy",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "mongodb:279h4bcrcrlr",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "discord:1dznfwp4q812",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:k7bc8pkxpmbp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "segment:q9g5zn1k5ljq",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "netlify:cnpg02b6lf09",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:5h8hf02v0n55",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "circleci:974glcrjxd54",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "openai:01M4H7FKXDA425TDNP2CRGEYA3",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "newrelic:3hl7gtxjgmjf",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "mongodb:wlj5fnpvp9tf",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "digitalocean:zgc7tnzs04g1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "discord:4z88xmn4qxxc",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "coinbase:45gkt3n44fw3",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "vercel:zxb1gkbxnktp",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:slgf0l5smt3j",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:7pp05qws153l",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:1jbgfp2yyqwq",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:lg4s05t6ttxb",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "docker:01M0TK2WNFA2TB8DAHFE5P3BM0",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:7cdrxm2vcd8t",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:bfkxf0w61z1n",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:0tlgts8cn5y8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:mbl4sxqfc70w",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:3yssy4r5s4lf",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:1r9tfm1vf1xx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "dropbox:91cfkxppxfrl",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "elastic:pwc3mhx05wgw",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "stripe:q8w52cvgxj65",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "linode:wsm51rhww6yz",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "zoom:f6qtr98rsvgf",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:cdx6s1yqnx9t",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:khqysj5pjg7n",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:82hy4zzd316g",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:h5692lfkkmgt",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "reddit:zc6wxh76w04b",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "stripe:kl8wz1n0z7m7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:mwpy9pk485kr",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:8k2lq2ll529y",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:5vyy0c9yzhyc",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:lndywpdkh91f",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:d342w8m11mkz",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "elastic:ck9d36whxplq",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:8x024h1cdvpw",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:dfpfsngcwywf",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:2yxmsbx1r89b",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "bitbucket:hnskkq06xypw",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "cloudflare:xsgbfncq7of7",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "stripe:nzdb2p904jnd",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:w1lpmbnkc4s1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:l76qh74ryp16",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "segment:n6k90v3snt00",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:kpv13bbn84n5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:90mbtfzxhwfn",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:v6sx0dv6rv2x",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:qcs4jty0rc8d",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:3qd5tyytypqh",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:kw59fjhlv3jq",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:kpkc9bwsd42f",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:4pv662qvyqhv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:bgw09y2ghbxj",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:myvz2tsj2dh8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:l1bt9psnsqpg",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:mkwxg3xb9j0p",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:lt2qlgvhct3h",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "linode:hvk9d7fqd5d5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:bdy15gr1l3qz",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:815sxv4670by",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "flyio:01M52YDPQA7DB00ZB4KVCWXWF8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:9rfydl2xdqqj",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:y9mzgs37nn0v",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "vercel:8s89twjp1r3y",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:nf9gq60vkb4f",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "discord:nrwykczfny3n",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "digitalocean:t8b645wwhm7m",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:n09rp0nmdkmg",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "render:9kdyn40nv8nj",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:pqmjg396rrmz",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "circleci:122qz8p3r2rh",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "jira:5tnv3q22xd5q",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:g0lx6zjcy5wr",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "anthropic:5l56lb3k3p1t",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "mongodb:c8zztxdpkljj",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "trello:77j8718hqxsk",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:gch8hbs1yfz5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:62ybmw0tn6gw",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:f6b2blrl5f5f",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "figma:hcj9r8n3dmxq",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "discord:f3dxbcrcsysw",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "jira:50c77g3fb4y3",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "linode:xtvcvkcj0mq3",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "zoom:53fmrd48jlv5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:n84pxhcqtfp1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "hashicorp:01M1PRS06XEYC48D769GDVZ0YW",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "newrelic:7qgzmv42jp2s",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "coinbase:d6bx9snd1jzl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:6g38m7fyc324",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:bcmqpbwytchf",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:5g0clrrkmc5y",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:sd4v95zxm3np",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "discord:5k4xndv2kp6y",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "jira:fjw4vd2nftp2",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:8p4r9kzpmm2v",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "jira:vy8023rcgjl2",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "discord:h3xfmqrqhqw3",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:r3x7x31k7nn1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "discord:mmhxf33jt23y",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mailgun:mr339nyrzv46",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:7p05r5610bqd",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "zoom:3f5jf7q3sx0s",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "newrelic:pxp00j5cv6sv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:htvvqjwphfyd",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:m4xfyzd8mn2n",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:txmlx271z61b",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "snowflake:46l87jjm2m5f",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "supabase:01M2MRGDQCTTKKD6YP568X7HEA",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:3483v9fw5pm3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:j4tjnbxsw12l",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:s4kt15q6xq19",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "netlify:jzcgrm0vmdjw",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:tyjjp463pg91",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "twilio:1f1p2zfgxffn",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:tsrh60nkbchl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:1gl0by5cnv1x",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "docker:01M2G1Q4XJATGS4DMMXPAY94QH",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "render:hcf1gm5v8q1p",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "vercel:j6cdljvmf2wf",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "anthropic:b3zd1rqxycty",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "bitbucket:m46pb7484jrd",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "netlify:c5xjb7v4pql1",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:hzd6d6xhjpl6",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:khl3w6s9br2g",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:7b8qz2hhp28n",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:ktdtzqfbml4c",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:db4x8hh362t8",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "npm:s219g6z13p2n",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "render:yf37n9j60ws1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:76l7xym7jd5m",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "elastic:42vz0n1wgdmv",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "render:0q9swm179xx4",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "mongodb:ggrxstpcnljv",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:z7gsp4wd05c5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "discord:44jrtg7vmnzx",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "circleci:gpvvfsd1px4c",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:chv6qxv3szlm",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "twilio:93sfs6dvqm9x",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "circleci:bxh29092xxm8",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:h8z3w9ycj0pm",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:5bnwwg9tzd4q",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "dropbox:wqx7s21cr4tf",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:ml7wplmxbt5l",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:q987xpbqjbpl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "anthropic:29wh90pcv3r1",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "discord:zcg0x5jrfq0t",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "snowflake:vxbwspclkw99",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:qcvjkzcs7j74",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:k7bhmjkblcwp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "circleci:vbdtw9yjtdkx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "elastic:2l311jzg02w3",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "trello:1vwmyw2ygcd4",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "bitbucket:0y9sqyfyl262",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "digitalocean:p6j21rldnxtl",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "circleci:jn756xtsy4xg",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "trello:8l3zvbmfj6pr",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:b66vgs5vz8rz",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:z770knm7jd2v",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mongodb:tlf395rtc6q1",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:j1rds3y7w8dl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:5cxwn2d0bzxc",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "bitbucket:z1lk6hmkp9gt",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "netlify:5915gspnb59r",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:j8t05z0nh91f",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "linode:l2r5v3w3fpnl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "vercel:1x2wqn9l3lwt",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:z3ypcqcfbdpp",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "zoom:fn0250d7z7yx",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "jira:7yg61d3jfpdp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "bitbucket:5lmkb6lcqchl",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:hnf21m9jkl3c",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:rl7f90w0n0gq",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:vd0tjct0g9x7",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:47dqh6pzqybt",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "circleci:0lmly6968mrt",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "stripe:75fb63s2y4pk",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "anthropic:978mjkgw6mh7",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "stripe:yjm1y16ksmfq",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "stripe:k0m9vtfvkcjz",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "github:6wlqmlpsn6by",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "render:lgyy0ygwsjhv",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "elastic:6dqm0bmznbf0",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "digitalocean:q2sl05rc7mgp",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "stripe:3nrxrjyfymp4",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "coinbase:f50y154bsb45",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "snowflake:xdxj4klf7sc5",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "mailgun:ygvdpjpm2scl",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "mongodb:v2d572p364wf",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "zoom:4fzgzm1vwcz4",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "github:bq1m45stqm8s",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  },
+  {
+   "incident_id": "reddit:rj9mggtc19wf",
+   "stratum": "identified_words",
+   "weight": 15.6286
+  },
+  {
+   "incident_id": "anthropic:7fqgwx96rxhc",
+   "stratum": "other",
+   "weight": 25.0714
+  },
+  {
+   "incident_id": "github:dnslv7xdl4fj",
+   "stratum": "cause_words",
+   "weight": 8.1577
+  }
+ ]
+}

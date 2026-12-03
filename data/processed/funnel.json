@@ -1,0 +1,169 @@
+{
+  "funnel": {
+    "raw": 5990,
+    "drop_planned": 24,
+    "drop_non_english": 4,
+    "drop_no_user_impact": 11,
+    "unplanned_user_impacting": 5951,
+    "drop_templated_near_duplicates": 981,
+    "analysable": 4970
+  },
+  "strata": {
+    "identified_words": 1094,
+    "cause_words": 2121,
+    "other": 1755
+  },
+  "companies": 35,
+  "common_cause_days": [
+    "2025-06-12 gcp (4 companies)",
+    "2025-10-20 aws (8 companies)"
+  ],
+  "years": {
+    "2023": 98,
+    "2024": 1422,
+    "2025": 1596,
+    "2026": 1854
+  },
+  "per_company": {
+    "anthropic": {
+      "unplanned": 320,
+      "analysable": 188
+    },
+    "bitbucket": {
+      "unplanned": 81,
+      "analysable": 81
+    },
+    "circleci": {
+      "unplanned": 236,
+      "analysable": 230
+    },
+    "cloudflare": {
+      "unplanned": 50,
+      "analysable": 48
+    },
+    "coinbase": {
+      "unplanned": 431,
+      "analysable": 170
+    },
+    "digitalocean": {
+      "unplanned": 342,
+      "analysable": 332
+    },
+    "discord": {
+      "unplanned": 186,
+      "analysable": 147
+    },
+    "docker": {
+      "unplanned": 25,
+      "analysable": 25
+    },
+    "dropbox": {
+      "unplanned": 81,
+      "analysable": 50
+    },
+    "elastic": {
+      "unplanned": 220,
+      "analysable": 216
+    },
+    "figma": {
+      "unplanned": 47,
+      "analysable": 47
+    },
+    "flyio": {
+      "unplanned": 47,
+      "analysable": 47
+    },
+    "github": {
+      "unplanned": 617,
+      "analysable": 601
+    },
+    "googlecloud": {
+      "unplanned": 8,
+      "analysable": 8
+    },
+    "hashicorp": {
+      "unplanned": 16,
+      "analysable": 15
+    },
+    "jira": {
+      "unplanned": 244,
+      "analysable": 242
+    },
+    "linode": {
+      "unplanned": 304,
+      "analysable": 267
+    },
+    "mailgun": {
+      "unplanned": 68,
+      "analysable": 51
+    },
+    "mongodb": {
+      "unplanned": 212,
+      "analysable": 206
+    },
+    "netlify": {
+      "unplanned": 212,
+      "analysable": 210
+    },
+    "newrelic": {
+      "unplanned": 77,
+      "analysable": 77
+    },
+    "npm": {
+      "unplanned": 55,
+      "analysable": 21
+    },
+    "openai": {
+      "unplanned": 104,
+      "analysable": 66
+    },
+    "plaid": {
+      "unplanned": 25,
+      "analysable": 21
+    },
+    "reddit": {
+      "unplanned": 69,
+      "analysable": 49
+    },
+    "render": {
+      "unplanned": 231,
+      "analysable": 208
+    },
+    "segment": {
+      "unplanned": 121,
+      "analysable": 118
+    },
+    "slack": {
+      "unplanned": 25,
+      "analysable": 25
+    },
+    "snowflake": {
+      "unplanned": 171,
+      "analysable": 159
+    },
+    "stripe": {
+      "unplanned": 238,
+      "analysable": 178
+    },
+    "supabase": {
+      "unplanned": 59,
+      "analysable": 59
+    },
+    "trello": {
+      "unplanned": 47,
+      "analysable": 47
+    },
+    "twilio": {
+      "unplanned": 320,
+      "analysable": 186
+    },
+    "vercel": {
+      "unplanned": 342,
+      "analysable": 331
+    },
+    "zoom": {
+      "unplanned": 320,
+      "analysable": 244
+    }
+  }
+}

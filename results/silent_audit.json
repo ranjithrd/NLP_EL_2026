@@ -1,0 +1,38 @@
+{
+ "method": "Rate = (v3 positives + silent population x share of audited silent incidents that state a cause) / n. Assumes v3 positives are right, so it can still be off in either direction. Interval covers audit sampling only.",
+ "companies": {
+  "cloudflare": {
+   "rules_v3_rate": 0.0625,
+   "audited": 30,
+   "missed": 3,
+   "corrected_rate": 0.1562,
+   "ci95": [
+    0.0949,
+    0.3027
+   ],
+   "n": 48
+  },
+  "github": {
+   "rules_v3_rate": 0.787,
+   "audited": 29,
+   "missed": 25,
+   "corrected_rate": 0.9706,
+   "ci95": [
+    0.9349,
+    0.9883
+   ],
+   "n": 601
+  },
+  "stripe": {
+   "rules_v3_rate": 0.3652,
+   "audited": 30,
+   "missed": 9,
+   "corrected_rate": 0.5556,
+   "ci95": [
+    0.471,
+    0.6691
+   ],
+   "n": 178
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "method": "30 incidents per company were drawn at random from those rules v3 called silent (seed 7; Cloudflare population only 45). Claude read each status-page text. Incidents whose text does state a cause are excluded as rules-v3 misses; planned work is excluded. The rest were matched to the company's own later write-ups: GitHub monthly availability reports for the incident's month, Cloudflare's post-mortem tag (newest post 1 May 2026 at collection), and Stripe RCAs (only 2019 found; stripe.com/rcas returns 404). Cloudflare incidents are at most 18 days old, so a later post is possible. LLM reading, not human.",
+ "by_company": {
+  "cloudflare": {
+   "silent_population": 45,
+   "sampled": 30,
+   "excluded_after_reading": 3,
+   "n": 27,
+   "explained_externally": 0,
+   "rate": 0.0,
+   "ci95": [
+    6.938893903907228e-18,
+    0.12455903714463581
+   ],
+   "specificity": {}
+  },
+  "github": {
+   "silent_population": 128,
+   "sampled": 30,
+   "excluded_after_reading": 26,
+   "n": 4,
+   "explained_externally": 1,
+   "rate": 0.25,
+   "ci95": [
+    0.045586062644636216,
+    0.6993639475573634
+   ],
+   "specificity": {
+    "github:m07hfg0gly20": 3
+   }
+  },
+  "stripe": {
+   "silent_population": 113,
+   "sampled": 30,
+   "excluded_after_reading": 9,
+   "n": 21,
+   "explained_externally": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.15464382326420195
+   ],
+   "specificity": {}
+  }
+ }
+}

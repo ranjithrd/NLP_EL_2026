@@ -1,0 +1,1146 @@
+{
+ "labels": "silver (LLM annotator)",
+ "model": "llama3.2:1b",
+ "n": 200,
+ "failed": [],
+ "disclosure_all": {
+  "n": 200,
+  "accuracy": 0.665,
+  "macro_f1": 0.6067,
+  "kappa": 0.2776,
+  "per_class": {
+   "False": {
+    "precision": 0.633,
+    "recall": 0.946,
+    "f1": 0.758,
+    "support": 111
+   },
+   "True": {
+    "precision": 0.824,
+    "recall": 0.315,
+    "f1": 0.455,
+    "support": 89
+   }
+  },
+  "confusion": {
+   "labels": [
+    "False",
+    "True"
+   ],
+   "matrix": [
+    [
+     105,
+     6
+    ],
+    [
+     61,
+     28
+    ]
+   ]
+  }
+ },
+ "disclosure_test_half": {
+  "n": 100,
+  "accuracy": 0.71,
+  "macro_f1": 0.658,
+  "kappa": 0.3629,
+  "per_class": {
+   "False": {
+    "precision": 0.671,
+    "recall": 0.965,
+    "f1": 0.791,
+    "support": 57
+   },
+   "True": {
+    "precision": 0.889,
+    "recall": 0.372,
+    "f1": 0.525,
+    "support": 43
+   }
+  },
+  "confusion": {
+   "labels": [
+    "False",
+    "True"
+   ],
+   "matrix": [
+    [
+     55,
+     2
+    ],
+    [
+     27,
+     16
+    ]
+   ]
+  }
+ },
+ "locus_all": {
+  "n": 200,
+  "accuracy": 0.565,
+  "macro_f1": 0.2492,
+  "kappa": 0.1417,
+  "per_class": {
+   "external": {
+    "precision": 0.212,
+    "recall": 0.184,
+    "f1": 0.197,
+    "support": 38
+   },
+   "internal": {
+    "precision": 1.0,
+    "recall": 0.021,
+    "f1": 0.042,
+    "support": 47
+   },
+   "none": {
+    "precision": 0.633,
+    "recall": 0.946,
+    "f1": 0.758,
+    "support": 111
+   },
+   "unclear": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "support": 4
+   }
+  },
+  "confusion": {
+   "labels": [
+    "external",
+    "internal",
+    "none",
+    "unclear"
+   ],
+   "matrix": [
+    [
+     7,
+     0,
+     31,
+     0
+    ],
+    [
+     18,
+     1,
+     28,
+     0
+    ],
+    [
+     6,
+     0,
+     105,
+     0
+    ],
+    [
+     2,
+     0,
+     2,
+     0
+    ]
+   ]
+  }
+ },
+ "predictions": {
+  "snowflake:lym8hrq57fn8": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "reddit:cc12j3tshch8": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "mongodb:1t1nk96wgyx3": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "zoom:5pzjq6bfqx7v": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "segment:hhtgbzyjmqz7": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "twilio:8m2tgx6hvrxz": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "figma:gz35jpkd6g79": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "digitalocean:lgt5xs2843rx": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "twilio:bg4d2k0jgch4": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "anthropic:005ym4vzrq2w": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "vercel:rwljfx6qrhw0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "segment:rc7lzrl3yb3w": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "snowflake:xj5gygqqc5w8": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "netlify:qht0b9ptc0hg": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "stripe:jh23dg1chpfp": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "discord:w4ddkglpbz0x": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "netlify:wtxkthkr4lvz": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:g7g492d545nm": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:tc28c0wzrnpz": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "supabase:01M843CVR1J1RD508Y1PTFYFSJ": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:nhcpszxtqxtm": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:lr070p2scl9l": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:78l7qy9m2sn0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "digitalocean:222822dwq709": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "render:2vv09pxl869t": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "mailgun:qj5y3klf3fr6": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "discord:kvsqxkhkt72v": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "snowflake:m3wmrx5d6lvk": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "flyio:01M64XV4CTJ3KV50HNWFC76W8Y": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "segment:zwjx295myx3t": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "elastic:9tkc69c04n4v": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:6blhjsy06mcl": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:xk37ycndxbhc": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "segment:l3fn7k0dsgmx": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "digitalocean:8whvfslclskl": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "linode:5pnsmf363zwx": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "cloudflare:du63c25qjgjs": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "jira:l9ryy7d07wky": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "trello:bjmg234ll6zs": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:78s4l7y4tn2v": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "anthropic:cjszzv2qhzc3": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "vercel:gp7hyv3p9lh7": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:qqh50c0z6mn3": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "vercel:p7gc6bscn5hl": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:kk58nfytx0c7": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "netlify:vvcpnyyvr3jk": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "snowflake:3ykqqwk3s758": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "vercel:tqx3tcqppczf": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "supabase:01M4RTJRV55MN1WZDT7KTSAKK5": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "jira:rm40ps4lt2ws": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "plaid:01KYJ6TD1C6KBAE2VSZ17Z9XEW": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "stripe:spv3t15r1cn6": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "mongodb:hlhym701zs9m": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "bitbucket:t5bcmddn4z26": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "mailgun:fzjnmd48c35m": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "snowflake:11p95gzns6kz": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:lnvht7g03czs": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "jira:p72dgjs4w0rh": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:8f33y7q7hq38": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "mongodb:n69b19v0x3w7": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "digitalocean:x0l7xgm3bc91": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "coinbase:b6rjcvj30rpk": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "twilio:7wkhmkdptgl9": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "jira:vbl5kktb1tqy": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "linode:czf50dd5q40l": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "anthropic:124yr07585k9": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "elastic:p3sp2vv4gjtf": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "newrelic:rfhvq3d7zh60": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:kbvg7325nc3b": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "figma:hvzk9m2f6y9d": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:kvzp8x242n34": {
+   "cause_stated": false,
+   "locus": "internal",
+   "specificity": 3
+  },
+  "github:zhfdlzldgh51": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "coinbase:3h1zpdhsknf8": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "zoom:2v6q3nqcww1l": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "anthropic:c7zb8khbgqvm": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "digitalocean:7vlmhcd05d8x": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:z4hbq8h49j8c": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "coinbase:j98h2yvk0kvl": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "elastic:j6f4ltqpvnxq": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:5n51wd9mnkz0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:7vwbds3snh28": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:yz50lpc8d4xq": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:wq8305lppdc2": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:yjysg0xrl67m": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "github:smf24rvl67v9": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "netlify:kdvdr9lyccng": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "stripe:ldd0qtrsq6c0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "zoom:g26mm0lmrm7d": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "mongodb:2jlmy7xrsvb3": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:s19bth7wzkf7": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "render:5fcgzs5z7dgf": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:xrxqxn0td260": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "segment:01xqdhc2w7jx": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "netlify:d7jbqq36lnr6": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "jira:9m147l6xgg4w": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "anthropic:d0ckfl8wb0n0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "anthropic:bkz207dqw5vl": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "vercel:qckr492dq4v8": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "twilio:7q4yc692kp2v": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "jira:67l92y8ddgnd": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "docker:01M0TK2M5Z8XT92X0XQH2BHH07": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "zoom:blhq9k8p1tl1": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "jira:h6rv80btf5x0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "render:3v5br2g8r47k": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "render:v8yxn66g949k": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:7f4bllnv3h1n": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "vercel:nrf97yhg3gx0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "stripe:cm7qs1tjkw6c": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "elastic:lj8tsvds3vbm": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "bitbucket:l8hf15zcrvt0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "coinbase:gcv8p9c2vsvd": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "vercel:9qs880fbgqlm": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:7jk9ydm96rfk": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "render:vnmql89djn85": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "netlify:qvvj7sxfgfh1": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "coinbase:3mc0zjlj9phw": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "jira:slwn5qjsjkdf": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "openai:01M3R1T4FCR1337FBBYY9K2RPB": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "circleci:1s8ls08grvrq": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "render:7393hf4tlrtj": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "elastic:fbtth1xxx17f": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "twilio:04550qrk6582": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:sgplxlrhspf5": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "flyio:01M6JEY5PA3C0M80T52NE3DSS3": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "mailgun:6jc243ztpqrd": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "elastic:4sz1hh4t3trt": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "zoom:gpbzv8znnlqy": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "openai:01M66KSDH67V5BQ73PE8AD2W8S": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "vercel:1dp8c0nfchtg": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:wg7n9ns64dsd": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "circleci:zh1qd6lrntl7": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:gl7yhd7jx00v": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "stripe:k5cskbgwfz5r": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "render:bn90x6chcqwp": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "anthropic:9l93x2ht4s5w": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "anthropic:0266tzhrb7rn": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:g9mdtzd4rt72": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "segment:8t8k4lb2tg8t": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "stripe:z2k6hkzm08zm": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "trello:q2by1ng3724v": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "segment:zljn5b685vgj": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "snowflake:1q6pgmpldpsl": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "stripe:5mbs1425rn2d": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:kfspvrz14xr0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "github:t5qmhtg29933": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "jira:fkjkwndtq1s7": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "snowflake:dqx6vmd51f4g": {
+   "cause_stated": false,
+   "locus": "mixed",
+   "specificity": 2
+  },
+  "discord:ty5bs3l7xgcf": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "bitbucket:b2lqtrftlywf": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "jira:m550yf95z0l4": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "twilio:0cvqdjytgmq6": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "digitalocean:kcpnxwqxfv15": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:9lmrb0ch7cnn": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "jira:x8vw6z01p2q8": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "linode:fcbhc9dhv8xz": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "snowflake:xdj6nb8fvp1q": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:n2969465tx0b": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:flt2rxl1dg1t": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "elastic:2d0btw0q7djs": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "snowflake:x3qhhkdr8yqw": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:2zfqmghmg3s3": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "twilio:00lh8f3zsvlx": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "coinbase:957bn2nrhmgn": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "circleci:n8p81wk9xjrz": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:g6ffrm0rfvz9": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "segment:k0nf44xf29jy": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "coinbase:6zqxx73lmd37": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "snowflake:z3zc0yj66lgs": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:xkvk1yhmqfdl": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "render:rv1s2xqv9mtw": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "vercel:9ks3dc1z7th0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "figma:rqqppqkspl38": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:7txcg0j03kkg": {
+   "cause_stated": true,
+   "locus": "internal",
+   "specificity": 3
+  },
+  "github:rzqy51mc72dx": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "newrelic:g3qww9gy21d6": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "snowflake:70jtwdz48313": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "vercel:xs8s8y55vldx": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "coinbase:72dr5zff3szl": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "cloudflare:wp49bp8bqo6c": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:hmvr5kpgzc45": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "netlify:ktfk7mchngz1": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "linode:52xngwhtzf58": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "circleci:9h89qqmfh97n": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "vercel:gpds4sqnmyxg": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "jira:6r753nxv1mqp": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:k8vbzwqjkxzn": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 3
+  },
+  "openai:01M6XVDCKRT3PSB0YP8J30GTD5": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:h2mghb83nt00": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:9hzy25gws8vh": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  },
+  "netlify:t15m2sj4n24k": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:qpfv5p86dmrl": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "linode:6qvx60rlmskb": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "supabase:01M34CWKF06NFF17WSP7NTF70K": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "anthropic:0750m396cf4p": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:f9ntcnd3fdvs": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "cloudflare:tawn3zx7wh0z": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 2
+  },
+  "github:p7mzl65jm7q3": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "vercel:mf04gp4lrfz0": {
+   "cause_stated": false,
+   "locus": "external",
+   "specificity": 0
+  },
+  "github:bjyfg0yz1lwj": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 3
+  },
+  "github:f5pb5d5mr9yh": {
+   "cause_stated": true,
+   "locus": "external",
+   "specificity": 2
+  }
+ }
+}

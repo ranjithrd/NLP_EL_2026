@@ -6,3 +6,13 @@ __pycache__/
 .idea/
 *.log
 .DS_Store
+
+.venv/
+
+# Status-page text owned by the companies: not redistributed until terms are checked
+# (docs/datasheet.md). Share with teammates directly; rebuild with src.data.collect.
+data/raw/
+data/processed/incidents.jsonl
+data/processed/rules_v3_predictions.jsonl
+results/cache/
+data/external/sources.json

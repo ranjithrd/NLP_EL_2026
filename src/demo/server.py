@@ -3,16 +3,16 @@ Accepts raw incident text, segments sentences, classifies attribution and specif
 and flags linguistic edge cases.
 """
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
-import re
+import html
 from typing import Optional, List, Dict, Any
-from src.data.pipeline import segment_sentences, normalize_text
-from src.models.rules_v2 import RuleClassifierV2
+from src.data.pipeline import segment_sentences
+from src.models.rules_v3 import RuleClassifierV3
 
 app = FastAPI(title="Cloud Outage Cause & Attribution Analyzer")
-classifier = RuleClassifierV2()
+classifier = RuleClassifierV3()
 
 class AnalyzeRequest(BaseModel):
     text: str
@@ -214,66 +214,23 @@ def index():
 @app.post("/api/analyze")
 def analyze(req: AnalyzeRequest):
     sentences = segment_sentences(req.text)
-    company_id = req.company_id or "generic"
-
-    cause_sentences = []
-    has_claims_known = False
-    has_implied_internal = False
-    has_deferred = ("postmortem" in req.text.lower() or "blog" in req.text.lower())
-    is_hedged = any(w in req.text.lower() for w in ["we believe", "possibly", "suspected", "appears to be"])
-
-    for s in sentences:
-        res = classifier.classify_sentence(s, company_id)
-        if res.get("claims_known_unstated"):
-            has_claims_known = True
-        if res.get("implied_internal"):
-            has_implied_internal = True
-        if res.get("has_cause"):
-            cause_sentences.append((s, res))
-
-    if not cause_sentences:
-        return {
-            "cause_stated": False,
-            "locus": "none",
-            "external_subtype": "none",
-            "specificity": 0,
-            "epistemic": "none",
-            "cause_span": [],
-            "highlighted_html": normalize_text(req.text),
-            "flags": {
-                "claims_known_unstated": has_claims_known,
-                "implied_internal": has_implied_internal,
-                "deferred_to_postmortem": has_deferred,
-                "vague": False,
-                "hedged": is_hedged
-            }
-        }
-
-    # Best sentence
-    best_sent, best_res = max(cause_sentences, key=lambda x: x[1]["specificity"])
-    max_spec = max(x[1]["specificity"] for x in cause_sentences)
-
-    # Highlight cause sentences in HTML
-    highlighted = normalize_text(req.text)
-    for s, _ in cause_sentences:
-        highlighted = highlighted.replace(s, f"<mark>{s}</mark>")
-
+    company_id = (req.company_id or "generic").lower()
+    r = classifier.classify_incident({"incident_id": "demo", "company_id": company_id, "title": "", "updates": [{"sentences": sentences}]})
+    cause = {int(k.split(".")[1]) for k in r["cause_span"] if k != "title"}
+    # User text is escaped: the page inserts this value as HTML.
+    highlighted = " ".join(f"<mark>{html.escape(s)}</mark>" if k in cause else html.escape(s) for k, s in enumerate(sentences))
+    low = req.text.lower()
     return {
-        "cause_stated": True,
-        "locus": best_res["locus"],
-        "external_subtype": best_res.get("external_subtype", "none"),
-        "specificity": max_spec,
-        "epistemic": best_res.get("epistemic", "confirmed"),
-        "cause_span": [x[0] for x in cause_sentences],
-        "highlighted_html": highlighted,
+        "cause_stated": r["cause_stated"], "locus": r["locus"], "external_subtype": r["external_subtype"],
+        "specificity": r["specificity"], "epistemic": r["epistemic"],
+        "cause_span": [sentences[k] for k in sorted(cause)], "highlighted_html": highlighted,
         "flags": {
-            "claims_known_unstated": False,
-            "implied_internal": False,
-            "deferred_to_postmortem": has_deferred,
-            "vague": (max_spec == 1),
-            "hedged": (best_res.get("epistemic") == "hedged")
-        }
+            "claims_known_unstated": r["claims_known_unstated"], "implied_internal": r["implied_internal"],
+            "deferred_to_postmortem": "postmortem" in low or "post-mortem" in low or "root cause analysis" in low,
+            "vague": r["cause_stated"] and r["specificity"] == 1, "hedged": r["epistemic"] == "hedged",
+        },
     }
+
 
 if __name__ == "__main__":
     import uvicorn

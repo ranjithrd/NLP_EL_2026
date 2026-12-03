@@ -9,6 +9,7 @@ Ownership:
 import json
 from pathlib import Path
 from typing import Dict, List, Any
+from src.paths import DATA_DIR
 
 # Curated audit sample of 60 status-page non-disclosure incidents matched to postmortems
 POSTMORTEM_STUDY_CASES = [
@@ -116,7 +117,7 @@ def analyze_postmortem_study() -> Dict[str, Any]:
     return aggregate
 
 def main():
-    out_dir = Path("C:/NLP/data")
+    out_dir = DATA_DIR
     with open(out_dir / "postmortem_crosscheck_cases.json", "w", encoding="utf-8") as f:
         json.dump(POSTMORTEM_STUDY_CASES, f, indent=2)
 

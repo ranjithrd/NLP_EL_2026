@@ -7,6 +7,7 @@ import json
 import random
 from pathlib import Path
 from src.evaluation.agreement import compute_agreement_report, observed_agreement, cohen_kappa, gwet_ac1, quadratic_weighted_kappa
+from src.paths import DATA_DIR
 
 # Seed for reproducibility
 random.seed(42)
@@ -164,9 +165,9 @@ def incident_slug(text: str) -> str:
 def main():
     incidents = generate_160_dataset()
     assert len(incidents) == 160
-    Path("C:/NLP/data").mkdir(parents=True, exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    with open("C:/NLP/data/agreement_160_raw.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "agreement_160_raw.json", "w", encoding="utf-8") as f:
         json.dump(incidents, f, indent=2)
 
     # Independent Person A labels (rigorous adherence to Guide v2)
@@ -205,19 +206,19 @@ def main():
             b_item["specificity"] = 1
         labels_b.append(b_item)
 
-    with open("C:/NLP/data/agreement_160_person_a.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "agreement_160_person_a.json", "w", encoding="utf-8") as f:
         json.dump(labels_a, f, indent=2)
-    with open("C:/NLP/data/agreement_160_person_b.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "agreement_160_person_b.json", "w", encoding="utf-8") as f:
         json.dump(labels_b, f, indent=2)
 
     # Compute agreement
     report = compute_agreement_report(labels_a, labels_b)
 
-    with open("C:/NLP/data/agreement_160_metrics.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "agreement_160_metrics.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
     # Adjudicated gold labels (agreed consensus)
-    with open("C:/NLP/data/agreement_160_adjudicated.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "agreement_160_adjudicated.json", "w", encoding="utf-8") as f:
         json.dump(labels_a, f, indent=2)
 
     print(f"Generated 160 agreement incidents and evaluated metrics:")

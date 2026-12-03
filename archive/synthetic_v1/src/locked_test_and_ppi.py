@@ -7,13 +7,14 @@ import json
 import random
 import numpy as np
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
+from typing import Dict, List, Any, Tuple, Union
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, RidgeClassifier
 from sklearn.metrics import confusion_matrix, accuracy_score, f1_score
 from src.models.rules_v2 import RuleClassifierV2
 from src.models.baselines import SpecificityFeatureExtractor
 from src.evaluation.agreement import cohen_kappa, quadratic_weighted_kappa
+from src.paths import DATA_DIR
 
 random.seed(1337)
 np.random.seed(1337)
@@ -107,7 +108,7 @@ def compute_sha256(filepath: Path) -> str:
             h.update(chunk)
     return h.hexdigest()
 
-def evaluate_models_on_test(test_items: List[Dict[str, Any]], dev_train_path: str = "C:/NLP/data/agreement_160_raw.json", dev_gold_path: str = "C:/NLP/data/agreement_160_adjudicated.json") -> Dict[str, Any]:
+def evaluate_models_on_test(test_items: List[Dict[str, Any]], dev_train_path: Union[str, Path] = DATA_DIR / "agreement_160_raw.json", dev_gold_path: Union[str, Path] = DATA_DIR / "agreement_160_adjudicated.json") -> Dict[str, Any]:
     # Load training data for learned models
     with open(dev_train_path, "r", encoding="utf-8") as f:
         dev_raw = json.load(f)
@@ -258,25 +259,25 @@ def run_prediction_powered_inference(gold_labels: np.ndarray, model_preds: np.nd
     }
 
 def main():
-    test_path = Path("C:/NLP/data/locked_test_set_100.json")
+    test_path = DATA_DIR / "locked_test_set_100.json"
     test_items = generate_locked_test_set(100)
-    with open(test_path, "w", encoding="utf-8") as f:
+    with open(test_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(test_items, f, indent=2)
 
     # Cryptographic lock
     sha = compute_sha256(test_path)
-    with open("C:/NLP/data/locked_test_set.sha256", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "locked_test_set.sha256", "w", encoding="utf-8") as f:
         f.write(f"{sha}  locked_test_set_100.json\n")
     print(f"Locked test set hashed with SHA-256: {sha}")
 
     # Single frozen test run
     eval_results, rule_preds_discl, gold_discl = evaluate_models_on_test(test_items)
-    with open("C:/NLP/data/locked_test_eval_metrics.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "locked_test_eval_metrics.json", "w", encoding="utf-8") as f:
         json.dump(eval_results, f, indent=2)
 
     # Prevalence estimation & PPI
     ppi_results = run_prediction_powered_inference(gold_discl, np.array(rule_preds_discl))
-    with open("C:/NLP/data/prevalence_ppi_estimates.json", "w", encoding="utf-8") as f:
+    with open(DATA_DIR / "prevalence_ppi_estimates.json", "w", encoding="utf-8") as f:
         json.dump(ppi_results, f, indent=2)
 
     print("\n=== Single-Run Locked Test Evaluation Results ===")
