@@ -1,4 +1,4 @@
-"""Regenerate the numbers block of PROJECT_CONTEXT.md from results/ and data/processed/.
+"""Regenerate the numbers block of PROJECT_CONTEXT.md from results/.
 
     python -m src.evaluation.build_context
 """
@@ -7,76 +7,50 @@ import json
 import re
 from datetime import date
 
-from src.annotation.app import SETS, read_labels
-from src.evaluation.labels import samples
 from src.paths import DATA_DIR, REPO_ROOT
 
 R = REPO_ROOT / "results"
 pc = lambda x: f"{100 * x:.1f}%"
 ci = lambda c: f"{100 * c[0]:.1f}–{100 * c[1]:.1f}%"
-
-
-def load(name):
-    p = R / name
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+J = lambda n: json.loads((R / n).read_text()) if (R / n).exists() else None
 
 
 def main():
-    a, e, f = load("analysis.json"), load("experiments_silver.json"), json.loads((DATA_DIR / "processed/funnel.json").read_text())
-    fn, o = f["funnel"], []
-    o += ["### Dataset (real, public status pages)", "", "| Filter step | Incidents |", "| --- | --- |", f"| Collected with full update logs | {fn['raw']:,} |",
-          f"| − planned work that reached this step | {fn['drop_planned']} |", f"| − non-English | {fn['drop_non_english']} |", f"| − no user impact described | {fn['drop_no_user_impact']} |",
-          f"| Unplanned, user-impacting | {fn['unplanned_user_impacting']:,} |", f"| − near-duplicate templates | {fn['drop_templated_near_duplicates']} |", f"| **Analysable** | **{fn['analysable']:,}** |", "",
-          f"{f['companies']} companies. By year: " + ", ".join(f"{k}: {v:,}" for k, v in f["years"].items()) + " (2023 is December only).",
-          "Common-cause days detected automatically: " + "; ".join(f["common_cause_days"]) + ".", ""]
-    pt, pa, w = a["disclosure_prevalence_test_half"], a["disclosure_prevalence_all_silver"], a["silver_weighted_shares"]
-    o += ["### RQ1: how often is a cause stated? (PRELIMINARY: LLM labels)", "", "| Estimate | Cause stated | 95% CI |", "| --- | --- | --- |",
-          f"| Labels only, weighted, n = {pa['n_labelled']} (**use this one**) | **{pc(pa['labels_only_weighted']['est'])}** | {ci(pa['labels_only_weighted']['ci95'])} |",
-          f"| Prediction-powered, held-out half, n = {pt['n_labelled']} | {pc(pt['prediction_powered']['est'])} | {ci(pt['prediction_powered']['ci95'])} |",
-          f"| Adjusted classify-and-count, held-out half | {pc(pt['adjusted_classify_and_count']['est'])} | {ci(pt['adjusted_classify_and_count']['ci95'])} |",
-          f"| Raw classifier (biased low, do not quote alone) | {pc(pt['classifier_raw'])} | – |", "",
-          f"Claims the cause is known without stating it: {pc(w['claims_known_unstated'])} of incidents (LLM labels, weighted).",
-          f"Sensitivity (raw classifier): including templates {pc(a['disclosure_raw_including_templates'])}; excluding single-update incidents {pc(a['disclosure_excluding_single_update'])}; excluding GitHub {pc(a['disclosure_excluding_github']['rate'])}.", ""]
-    lg, sg = w["locus_given_cause"], w["specificity_given_cause"]
-    o += ["### RQ2–3: who is responsible, and how specific? (PRELIMINARY: 89 cause-bearing LLM labels, weighted)", "",
-          "Locus when a cause is stated: " + ", ".join(f"{k} {pc(v)}" for k, v in lg.items()) + ".",
-          "Specificity when a cause is stated: " + ", ".join(f"level {k} {pc(v)}" for k, v in sg.items()) + f". Hedged: {pc(w['hedged_given_cause'])}.",
-          f"External sub-types (count): {w['external_subtypes_count']}.", ""]
-    o += ["### Systems on the held-out silver half (n = 100). Agreement with LLM labels, NOT accuracy", "", "| System (disclosure) | Agreement | Macro-F1 | κ |", "| --- | --- | --- | --- |"]
-    for k, v in e["disclosure_test_half"].items():
-        o.append(f"| {k} | {pc(v['accuracy'])} | {v['macro_f1']:.2f} | {v['kappa']:.2f} |")
-    for p in sorted(R.glob("finetune_*_silver.json")):
-        d = json.loads(p.read_text())
-        t = d["runs"][0]["test_half"]
-        o.append(f"| {d['model']} fine-tuned ({len(d['runs'])} seed) | {pc(t['accuracy'])} | {t['macro_f1']:.2f} | {t['kappa']:.2f} |")
-    for p in sorted(R.glob("llm_*_silver.json")):
-        d = json.loads(p.read_text())
-        t = d["disclosure_test_half"]
-        o.append(f"| {d['model']} zero-shot (local LLM) | {pc(t['accuracy'])} | {t['macro_f1']:.2f} | {t['kappa']:.2f} |")
-    mc, r3 = e["mcnemar_rules_v3_vs"], e["rules_v3_test_half_end_to_end"]
-    o += ["", f"McNemar, rules v3 vs: inherited v2 p = {mc['rules v2 (inherited)']['p_exact']:.2f}; TF-IDF p = {mc['TF-IDF + LR']['p_exact']:.2f}. Neither difference is significant at n = 100.",
-          f"Rules v3 end to end: locus κ = {r3['locus_all_incidents']['kappa']:.2f}, specificity QWK = {r3['specificity_all_incidents']['qwk']:.2f}, claims-known κ = {r3['claims_known_unstated']['kappa']:.2f}.",
-          f"Generalisation, TF-IDF macro-F1: grouped CV {e['disclosure_cv_all']['TF-IDF + LR']['macro_f1']['mean']:.2f} → leave-one-company-out {e['disclosure_leave_one_company_out']['TF-IDF + LR']['macro_f1']:.2f}. Performance drops on unseen companies.", ""]
-    o += ["### Companies (rules-v3 output, uncorrected: undercounts, compare ranks and gaps only)", "", "| Company | Cause stated | Wilson 95% CI | External or mixed, of stated |", "| --- | --- | --- | --- |"]
-    for c, v in sorted(a["companies"].items(), key=lambda z: -z[1]["disclosure"]["rate"]):
+    f, fn, au, bp, sc = J("final_eval.json"), json.loads((DATA_DIR / "processed/funnel.json").read_text()), J("silent_audit.json"), J("blog_postmortems.json"), J("spotcheck.json")
+    F, P, W = fn["funnel"], f["population"], f["weighted_shares"]
+    o = ["### Dataset", "", f"{F['raw']:,} incidents collected → {F['unplanned_user_impacting']:,} unplanned and user-impacting → **{F['analysable']:,} analysable** after removing {F['drop_templated_near_duplicates']} near-duplicate templates. "
+         f"{fn['companies']} companies, Dec 2023 – Nov 2026. Common-cause days found automatically: " + "; ".join(fn["common_cause_days"]) + ".", "",
+         f"Labels: **910 AI-labelled incidents** (Claude; dev {f['dev_n']} = silver 200 + pilot 30 + agreement 160 + main 400; held-out test {f['test_n']}).",
+         (f"Team spot checks: {sc['n']} incidents, {pc(sc['fully_agreed'])} fully agreed with the AI label." if sc else "Team spot checks: **not done yet** (run `python -m src.annotation.app --annotator A --spotcheck 30`)."), ""]
+    pv = f["prevalence"]
+    o += ["### RQ1: how often is a cause stated?", "", "| Estimate | Cause stated | 95% CI |", "| --- | --- | --- |",
+          f"| **Labels only, weighted, n = {pv['rules v3, all 910 labels']['n_labelled']} (headline)** | **{pc(pv['rules v3, all 910 labels']['labels_only']['est'])}** | {ci(pv['rules v3, all 910 labels']['labels_only']['ci95'])} |",
+          f"| Best model on all 4,970 incidents (sentence pipeline) | {pc(P['overall']['rate'])} | {ci(P['overall']['ci95'])} |",
+          f"| Prediction-powered, corrected on held-out 120 | {pc(pv['sentence pipeline trained on dev, corrected on locked test only']['prediction_powered']['est'])} | {ci(pv['sentence pipeline trained on dev, corrected on locked test only']['prediction_powered']['ci95'])} |", "",
+          f"About **two in three incidents never say why**. Excluding GitHub: {pc(P['excluding_github']['rate'])}. Claims the cause is known but never states it: {pc(W['claims_known_unstated'])} of all incidents ({pc(W['claims_known_among_no_cause'])} of the silent ones).", "",
+          "### RQ2–3: who is responsible, and how specific? (weighted labels)", "",
+          "When a cause is stated: " + ", ".join(f"{k} {pc(v)}" for k, v in W["locus_given_cause"].items()) + ". Specificity: " + ", ".join(f"level {k} {pc(v)}" for k, v in W["specificity_given_cause"].items()) + f". Hedged: {pc(W['hedged_given_cause'])}.",
+          f"External causes by type (counts): {W['external_subtypes']}. Mixed and unclear are too rare to model.", "",
+          "### Systems on the held-out 120 (agreement with AI labels)", "", "| System | Cause stated κ [95% CI] | Who κ | How specific QWK |", "| --- | --- | --- | --- |"]
+    loc, spe = f["locus"], f["specificity"]
+    alias = {"sentence pipeline (±1 context)": ("sentence pipeline", "sentence pipeline (ordinal)"), "TF-IDF + LR (company masked)": ("TF-IDF (two-stage)", "TF-IDF (two-stage)"),
+             "rules v4": ("rules v4", "rules v4"), "rules v3": ("rules v3", "rules v3"), "rules v2 (inherited)": ("rules v2 (inherited)", "rules v2 (inherited)")}
+    for n, v in sorted(f["disclosure"].items(), key=lambda z: -z[1]["kappa"]):
+        a = alias.get(n)
+        o.append(f"| {n} | {v['kappa']:.2f} [{v['kappa_ci95'][0]:.2f}–{v['kappa_ci95'][1]:.2f}] | {loc[a[0]]['kappa']:.2f} | {spe[a[1]]['qwk']:.2f} |" if a else f"| {n} | {v['kappa']:.2f} [{v['kappa_ci95'][0]:.2f}–{v['kappa_ci95'][1]:.2f}] | – | – |")
+    g = f["generalisation_tfidf_dev"]
+    o += ["", f"Best: **{f['best_disclosure_system']}**; it beats rules v3 (McNemar p = {f['mcnemar_vs_best']['rules v3']['p_exact']:.3f}); vs DistilBERT p = {f['mcnemar_vs_best']['DistilBERT fine-tuned']['p_exact']:.2f}, TF-IDF p = {f['mcnemar_vs_best']['TF-IDF + LR (company masked)']['p_exact']:.2f}.",
+          f"Generalisation (TF-IDF on dev): grouped CV κ {g['grouped_5fold']['kappa']:.2f}, unseen company κ {g['leave_one_company_out']['kappa']:.2f}, later time period κ {g['time_split']['kappa']:.2f}. Calibration ECE {f['calibration_tfidf_test']['ece']:.3f}.", "",
+          "### Companies (sentence pipeline on all incidents; ranked = ≥30 incidents and three-year history)", "", "| Company | Cause stated | 95% CI | External share of stated | Mean specificity |", "| --- | --- | --- | --- | --- |"]
+    for c, v in sorted(P["companies"].items(), key=lambda z: -z[1]["rate"]):
         if v["ranked"]:
-            d, x = v["disclosure"], v["external_or_mixed_given_cause"]
-            o.append(f"| {c} | {d['k']}/{d['n']} = {pc(d['rate'])} | {ci(d['ci95'])} | {x['k']}/{x['n']} |")
-    gh = a["companies"]["github"]
-    o += ["", "Not ranked (short history or n < 30): " + ", ".join(c for c, v in a["companies"].items() if not v["ranked"]) + ".",
-          f"Median company {pc(a['company_spread']['median_rate'])}. {a['pairwise_fisher_holm']['significant_at_05']} of {a['pairwise_fisher_holm']['pairs']} pairwise differences survive Holm correction.",
-          f"GitHub external share excluding affiliates (Microsoft/Azure): {gh['external_excl_affiliates']['k']}/{gh['external_excl_affiliates']['n']} vs {gh['external_or_mixed_given_cause']['k']}/{gh['external_or_mixed_given_cause']['n']} with. Unnamed providers cannot be resolved.", ""]
-    le, ck, pm = a["late_edits"], a["claims_cause_known"], a["postmortem_crosscheck"]
-    o += ["### Timing, edits and postmortems", "",
-          f"- **Update record modified ≥ 1 h after posting: {pc(le['share']['rate'])}** of incidents. Cause stated in {pc(le['disclosure_if_late_edited']['rate'])} of edited vs {pc(le['disclosure_if_not']['rate'])} of unedited (rules v3). GitHub edits {pc(gh['late_edit_share'])} of its incidents. This is association: adding company effects makes it non-significant.",
-          f"- {ck['incidents_claiming_cause_known']} incidents say at some point that the cause is known; only {pc(ck['cause_stated_somewhere']['rate'])} of those ever state it on the page (rules v3).",
-          f"- Of {pm['status_page_silent']:,} incidents silent on cause, {pc(pm['silent_with_attached_postmortem']['rate'])} have a postmortem attached to the status page (median {pm['median_days_to_postmortem']} days). Highly concentrated: Linode alone is {pm['by_company_silent_explained']['linode']['k']} of {pm['silent_with_attached_postmortem']['k']}. External blogs were NOT searched.",
-          "- Disclosure by number of updates (rules v3): " + ", ".join(f"{k}: {pc(v['rate'])}" for k, v in a["disclosure_by_n_updates"].items()) + ".",
-          "- By year excluding GitHub (rules v3): " + ", ".join(f"{k}: {pc(v['rate'])}" for k, v in a["disclosure_by_year_excluding_github"].items()) + ".", "",
-          "### Human annotation progress", "", "| Set | Needed | A | B | Adjudicated |", "| --- | --- | --- | --- | --- |"]
-    sm = samples()
-    for s in SETS:
-        o.append(f"| {s} | {len(sm[s])} | {len(read_labels(s, 'A'))} | {len(read_labels(s, 'B'))} | {len(read_labels(s, 'adjudicated'))} |")
+            o.append(f"| {c} | {v['k']}/{v['n']} = {pc(v['rate'])} | {ci(v['ci95'])} | {pc(v['external_share_of_stated']) if v['external_share_of_stated'] is not None else '–'} | {v['mean_specificity_of_stated']} |")
+    o += ["", f"Median company {pc(P['company_spread']['median'])} (range {pc(P['company_spread']['min'])}–{pc(P['company_spread']['max'])}). {P['pairwise_fisher_holm']['significant_at_05']} of {P['pairwise_fisher_holm']['pairs']} company pairs differ after Holm correction.", "",
+          "### Drivers and timing", "",
+          "- Updates: " + ", ".join(f"{k}: {pc(v['rate'])}" for k, v in P["by_updates"].items()) + ". Impact: " + ", ".join(f"{k}: {pc(v['rate'])}" for k, v in P["by_impact"].items()) + ".",
+          "- Year, excluding GitHub: " + ", ".join(f"{k}: {pc(v['rate'])}" for k, v in P["by_year_excluding_github"].items()) + ".",
+          f"- Updates edited ≥1 h after posting: cause stated in {pc(P['late_edit']['edited']['rate'])} vs {pc(P['late_edit']['not_edited']['rate'])}. With company fixed effects the odds ratio is {P['regression']['odds_ratios']['late_edit'][0]} [{P['regression']['odds_ratios']['late_edit'][1]}–{P['regression']['odds_ratios']['late_edit'][2]}], p = {P['regression']['odds_ratios']['late_edit'][3]}. Longer incidents also state causes more (OR {P['regression']['odds_ratios']['log_dur'][0]} per log-minute).",
+          (f"- Blog postmortems for silent incidents: Cloudflare {bp['by_company']['cloudflare']['explained_externally']}/{bp['by_company']['cloudflare']['n']}, Stripe {bp['by_company']['stripe']['explained_externally']}/{bp['by_company']['stripe']['n']}, GitHub {bp['by_company']['github']['explained_externally']}/{bp['by_company']['github']['n']}. Silence on the status page is rarely explained elsewhere." if bp else ""), ""]
     p = REPO_ROOT / "PROJECT_CONTEXT.md"
     t = p.read_text(encoding="utf-8")
     t = re.sub(r"(<!-- numbers:start -->).*?(<!-- numbers:end -->)", lambda m: m[1] + "\n" + "\n".join(o) + "\n" + m[2], t, flags=re.S)

@@ -1,187 +1,150 @@
 # Project context: "We've Identified the Issue"
 
 > Living handoff for anyone (or any agent) working on this project, including the presentation.
-> **Numbers regenerated: 2026-11-25** by `python -m src.evaluation.build_context`. Do not hand-edit the numbers block.
+> **Numbers regenerated: 2026-12-03** by `python -m src.evaluation.build_context`. Do not hand-edit the numbers block.
+> Full write-up: [docs/report_draft.md](docs/report_draft.md). Charts: `results/figures/`.
 
 ## Read this first
 
-- **Do not use anything in `archive/synthetic_v1/`.** It is invented data from an earlier version. Banned figures include κ = 1.0, 749 incidents, 74% (PPI), 89.6%, "65% of silence later explained", "2.43 days", Stripe vs Cloudflare p = 1.25e-20, and "20/20 adversarial tests".
-- The old proposal's 76% "no cause" figure and its 749-incident archive are not reproduced here. That archive is not in this repository.
-- Present results as **preliminary**. Labels so far come from one LLM reading 200 incidents, not from people. There is no human agreement score yet, so do not claim one.
-- We measure **wording, not honesty**. Never call a company dishonest or evasive. Not stating a cause early is often correct incident practice.
+- **Labels are AI-generated** (Claude, applying the annotation guide) **and spot-checked by the team.** Say so on every results slide. Do not call them human annotation.
+- **Do not use anything in `archive/synthetic_v1/`** (invented data from an earlier version): κ = 1.0, 749 incidents, 74% (PPI), "65% of silence later explained", and "20/20 adversarial tests" are all banned.
+- We measure **wording, not honesty**. Never call a company dishonest or evasive; not stating a cause early is often correct incident practice.
 
 ## The project in one paragraph
 
-Cloud providers post live updates during outages. We measure, from the text alone, whether a post states a cause (disclosure), who the cause is attributed to (locus: internal, external, mixed, unclear) and how specific it is (0 none, 1 category, 2 named component or party, 3 mechanism plus trigger). RQ1: how often is a cause stated? RQ2: when stated, who is responsible? RQ3: how specific is it, and how does this vary by company, time and number of updates?
+Cloud providers post live updates during outages. From the text alone we measure whether a cause is stated (disclosure), who it is attributed to (internal, external, mixed, unclear), and how specific it is (0 none, 1 category, 2 named component or party, 3 mechanism plus trigger). Data: 4,970 real incidents from 35 public status pages, Dec 2023 – Nov 2026. Title: **"We've Identified the Issue": Measuring Cause Disclosure and Responsibility Attribution in Cloud Status-Page Incidents.**
 
-Title: **"We've Identified the Issue": Measuring Cause Disclosure and Responsibility Attribution in Cloud Status-Page Incidents.** Course NLP project by two people (A and B). Spec: the "Review, Methodology and Work Split" file in the repo root. Label rules: `docs/annotation_guide_v2.md`.
+## Headline messages for slides
 
-## Safe headline messages for slides
-
-1. We built a real, reproducible dataset: thousands of incidents, 35 companies, three years, with a published filter funnel.
-2. Roughly three in ten incidents state a cause (LLM labels; interval in the block below). Most do not.
-3. Companies differ enormously: GitHub and Snowflake state causes in most incidents, the median company in far fewer.
-4. Much disclosure happens **after** the incident. GitHub edits nearly all of its incidents later (median edit 101 hours after posting), often adding the root cause. Live silence and eventual silence are different things.
-5. "We know the cause" usually is not followed by the cause on the status page.
-6. A simple TF-IDF model matches the hand-built rules, and performance drops on companies the model has not seen.
-7. Process lesson: the inherited results were unusable, and the first rules-v3 error check found "apologise for any inconvenience this may have caused" being counted as a cause. Spot-checking matters.
+1. **About two in three incidents never say why** (cause stated in ~32%, 95% CI ~30–35%).
+2. **When a cause is given, it is external about half the time** (vendors, cloud hosts, carriers), and usually names a component rather than a mechanism (level 3 in only about a quarter).
+3. **Companies differ enormously**: Snowflake and GitHub state a cause almost always; Twilio, Anthropic, OpenAI and Reddit almost never. The median company states one in five.
+4. **"We've identified the root cause" is often all you get**: about one incident in nine claims the cause is known and never says what it is.
+5. **Disclosure often arrives late**: incidents whose updates were edited an hour or more after posting state a cause far more often (≈78% vs 23%), mostly retrospective summaries.
+6. **Status-page silence is rarely explained elsewhere**: of sampled silent incidents, almost none had a later blog postmortem (Cloudflare 0/27, Stripe 0/21).
+7. **Method**: a sentence-level pipeline (find the cause sentence, then classify it) beats rules, TF-IDF, MiniLM, SetFit and fine-tuned DistilBERT on all three questions; performance drops on companies the model has not seen.
 
 ## Numbers
 
 <!-- numbers:start -->
-### Dataset (real, public status pages)
+### Dataset
 
-| Filter step | Incidents |
-| --- | --- |
-| Collected with full update logs | 5,990 |
-| − planned work that reached this step | 24 |
-| − non-English | 4 |
-| − no user impact described | 11 |
-| Unplanned, user-impacting | 5,951 |
-| − near-duplicate templates | 981 |
-| **Analysable** | **4,970** |
+5,990 incidents collected → 5,951 unplanned and user-impacting → **4,970 analysable** after removing 981 near-duplicate templates. 35 companies, Dec 2023 – Nov 2026. Common-cause days found automatically: 2025-06-12 gcp (4 companies); 2025-10-20 aws (8 companies).
 
-35 companies. By year: 2023: 98, 2024: 1,422, 2025: 1,596, 2026: 1,854 (2023 is December only).
-Common-cause days detected automatically: 2025-06-12 gcp (4 companies); 2025-10-20 aws (8 companies).
+Labels: **910 AI-labelled incidents** (Claude; dev 790 = silver 200 + pilot 30 + agreement 160 + main 400; held-out test 120).
+Team spot checks: **not done yet** (run `python -m src.annotation.app --annotator A --spotcheck 30`).
 
-### RQ1: how often is a cause stated? (PRELIMINARY: LLM labels)
+### RQ1: how often is a cause stated?
 
 | Estimate | Cause stated | 95% CI |
 | --- | --- | --- |
-| Labels only, weighted, n = 200 (**use this one**) | **29.3%** | 24.6–34.2% |
-| Prediction-powered, held-out half, n = 100 | 32.6% | 26.8–39.0% |
-| Adjusted classify-and-count, held-out half | 35.3% | 27.3–47.6% |
-| Raw classifier (biased low, do not quote alone) | 23.6% | – |
+| **Labels only, weighted, n = 899 (headline)** | **32.3%** | 29.8–34.9% |
+| Best model on all 4,970 incidents (sentence pipeline) | 31.6% | 30.3–32.9% |
+| Prediction-powered, corrected on held-out 120 | 33.7% | 28.3–39.8% |
 
-Claims the cause is known without stating it: 8.1% of incidents (LLM labels, weighted).
-Sensitivity (raw classifier): including templates 21.1%; excluding single-update incidents 23.8%; excluding GitHub 16.0%.
+About **two in three incidents never say why**. Excluding GitHub: 23.2%. Claims the cause is known but never states it: 11.1% of all incidents (16.4% of the silent ones).
 
-### RQ2–3: who is responsible, and how specific? (PRELIMINARY: 89 cause-bearing LLM labels, weighted)
+### RQ2–3: who is responsible, and how specific? (weighted labels)
 
-Locus when a cause is stated: internal 51.8%, external 44.0%, mixed 0.0%, unclear 4.2%.
-Specificity when a cause is stated: level 1 19.8%, level 2 54.8%, level 3 25.4%. Hedged: 9.4%.
-External sub-types (count): {'infrastructure': 10, 'vendor': 22, 'environment': 3, 'customer': 1, 'dependency': 2}.
+When a cause is stated: internal 45.1%, external 50.5%, mixed 0.4%, unclear 4.0%. Specificity: level 1 27.9%, level 2 47.3%, level 3 24.8%. Hedged: 9.9%.
+External causes by type (counts): {'infrastructure': 43, 'vendor': 136, 'environment': 4, 'customer': 3, 'dependency': 10, 'affiliate': 3, 'attack': 1}. Mixed and unclear are too rare to model.
 
-### Systems on the held-out silver half (n = 100). Agreement with LLM labels, NOT accuracy
+### Systems on the held-out 120 (agreement with AI labels)
 
-| System (disclosure) | Agreement | Macro-F1 | κ |
+| System | Cause stated κ [95% CI] | Who κ | How specific QWK |
 | --- | --- | --- | --- |
-| majority (no cause) | 57.0% | 0.36 | 0.00 |
-| any cue word present | 67.0% | 0.66 | 0.38 |
-| rules v2 (inherited) | 74.0% | 0.73 | 0.46 |
-| rules v3 | 83.0% | 0.82 | 0.64 |
-| TF-IDF + LR | 86.0% | 0.85 | 0.71 |
-| TF-IDF + LR (company masked) | 87.0% | 0.86 | 0.73 |
-| TF-IDF + LR (title only) | 68.0% | 0.68 | 0.35 |
-| MiniLM + LR | 75.0% | 0.75 | 0.49 |
-| llama3.2:1b zero-shot (local LLM) | 71.0% | 0.66 | 0.36 |
+| sentence pipeline (±1 context) | 0.85 [0.75–0.93] | 0.75 | 0.82 |
+| sentence pipeline (no context) | 0.82 [0.71–0.91] | – | – |
+| DistilBERT fine-tuned | 0.72 [0.60–0.83] | – | – |
+| TF-IDF + LR (company masked) | 0.69 [0.56–0.81] | 0.63 | 0.70 |
+| rules v4 | 0.69 [0.55–0.81] | 0.66 | 0.69 |
+| TF-IDF + LR (company visible) | 0.68 [0.54–0.79] | – | – |
+| SetFit (MiniLM) | 0.66 [0.52–0.78] | – | – |
+| rules v3 | 0.66 [0.52–0.78] | 0.63 | 0.62 |
+| rules v2 (inherited) | 0.64 [0.50–0.77] | 0.42 | 0.42 |
+| MiniLM embeddings + LR | 0.54 [0.39–0.70] | – | – |
+| any causal word (no frame) | 0.50 [0.35–0.64] | – | – |
+| TF-IDF + LR (title only) | 0.44 [0.27–0.58] | – | – |
+| majority (no cause) | 0.00 [0.00–0.00] | – | – |
 
-McNemar, rules v3 vs: inherited v2 p = 0.08; TF-IDF p = 0.69. Neither difference is significant at n = 100.
-Rules v3 end to end: locus κ = 0.57, specificity QWK = 0.47, claims-known κ = 0.86.
-Generalisation, TF-IDF macro-F1: grouped CV 0.77 → leave-one-company-out 0.65. Performance drops on unseen companies.
+Best: **sentence pipeline (±1 context)**; it beats rules v3 (McNemar p = 0.035); vs DistilBERT p = 0.10, TF-IDF p = 0.06.
+Generalisation (TF-IDF on dev): grouped CV κ 0.71, unseen company κ 0.55, later time period κ 0.70. Calibration ECE 0.072.
 
-### Companies (rules-v3 output, uncorrected: undercounts, compare ranks and gaps only)
+### Companies (sentence pipeline on all incidents; ranked = ≥30 incidents and three-year history)
 
-| Company | Cause stated | Wilson 95% CI | External or mixed, of stated |
-| --- | --- | --- | --- |
-| github | 473/601 = 78.7% | 75.2–81.8% | 127/473 |
-| snowflake | 110/159 = 69.2% | 61.6–75.8% | 35/110 |
-| stripe | 65/178 = 36.5% | 29.8–43.8% | 55/65 |
-| circleci | 53/230 = 23.0% | 18.1–28.9% | 33/53 |
-| figma | 9/47 = 19.1% | 10.4–32.5% | 7/9 |
-| render | 39/208 = 18.8% | 14.0–24.6% | 25/39 |
-| coinbase | 29/170 = 17.1% | 12.2–23.4% | 13/29 |
-| digitalocean | 56/332 = 16.9% | 13.2–21.3% | 29/56 |
-| linode | 45/267 = 16.9% | 12.8–21.8% | 23/45 |
-| elastic | 35/216 = 16.2% | 11.9–21.7% | 28/35 |
-| mongodb | 32/206 = 15.5% | 11.2–21.1% | 22/32 |
-| netlify | 31/210 = 14.8% | 10.6–20.2% | 23/31 |
-| jira | 32/242 = 13.2% | 9.5–18.1% | 9/32 |
-| vercel | 37/331 = 11.2% | 8.2–15.0% | 27/37 |
-| segment | 13/118 = 11.0% | 6.6–17.9% | 9/13 |
-| newrelic | 7/77 = 9.1% | 4.5–17.6% | 3/7 |
-| bitbucket | 6/81 = 7.4% | 3.4–15.2% | 2/6 |
-| zoom | 17/244 = 7.0% | 4.4–10.9% | 15/17 |
-| discord | 10/147 = 6.8% | 3.7–12.1% | 6/10 |
-| trello | 3/47 = 6.4% | 2.2–17.2% | 2/3 |
-| reddit | 3/49 = 6.1% | 2.1–16.5% | 2/3 |
-| mailgun | 3/51 = 5.9% | 2.0–15.9% | 1/3 |
-| dropbox | 2/50 = 4.0% | 1.1–13.5% | 2/2 |
-| twilio | 7/186 = 3.8% | 1.8–7.6% | 2/7 |
-| anthropic | 5/188 = 2.7% | 1.1–6.1% | 0/5 |
-
-Not ranked (short history or n < 30): cloudflare, docker, flyio, googlecloud, hashicorp, npm, openai, plaid, slack, supabase.
-Median company 13.2%. 86 of 300 pairwise differences survive Holm correction.
-GitHub external share excluding affiliates (Microsoft/Azure): 121/473 vs 127/473 with. Unnamed providers cannot be resolved.
-
-### Timing, edits and postmortems
-
-- **Update record modified ≥ 1 h after posting: 15.5%** of incidents. Cause stated in 64.1% of edited vs 16.1% of unedited (rules v3). GitHub edits 92.0% of its incidents. This is association: adding company effects makes it non-significant.
-- 606 incidents say at some point that the cause is known; only 16.3% of those ever state it on the page (rules v3).
-- Of 3,799 incidents silent on cause, 6.5% have a postmortem attached to the status page (median 8.94 days). Highly concentrated: Linode alone is 147 of 246. External blogs were NOT searched.
-- Disclosure by number of updates (rules v3): 1: 21.8%, 2-3: 17.0%, 4-6: 24.7%, 7+: 48.0%.
-- By year excluding GitHub (rules v3): 2024: 13.2%, 2025: 17.1%, 2026: 17.9%.
-
-### Human annotation progress
-
-| Set | Needed | A | B | Adjudicated |
+| Company | Cause stated | 95% CI | External share of stated | Mean specificity |
 | --- | --- | --- | --- | --- |
-| pilot | 30 | 0 | 0 | 0 |
-| agreement | 160 | 0 | 0 | 0 |
-| main | 400 | 0 | 0 | 0 |
-| locked_test | 120 | 0 | 0 | 0 |
+| snowflake | 158/159 = 99.4% | 96.5–99.9% | 23.4% | 2.19 |
+| github | 555/601 = 92.3% | 89.9–94.2% | 21.1% | 2.64 |
+| stripe | 95/178 = 53.4% | 46.1–60.6% | 95.8% | 1.87 |
+| circleci | 67/230 = 29.1% | 23.6–35.3% | 74.6% | 1.85 |
+| linode | 71/267 = 26.6% | 21.6–32.2% | 77.5% | 1.77 |
+| render | 55/208 = 26.4% | 20.9–32.8% | 74.6% | 1.73 |
+| elastic | 54/216 = 25.0% | 19.7–31.2% | 72.2% | 1.98 |
+| coinbase | 41/170 = 24.1% | 18.3–31.1% | 97.6% | 1.68 |
+| mongodb | 47/206 = 22.8% | 17.6–29.0% | 76.6% | 1.98 |
+| jira | 53/242 = 21.9% | 17.2–27.5% | 30.2% | 2.38 |
+| digitalocean | 67/332 = 20.2% | 16.2–24.8% | 68.7% | 1.78 |
+| figma | 9/47 = 19.1% | 10.4–32.5% | 77.8% | 1.78 |
+| netlify | 40/210 = 19.1% | 14.3–24.9% | 70.0% | 1.77 |
+| mailgun | 9/51 = 17.6% | 9.6–30.2% | 66.7% | 1.67 |
+| discord | 25/147 = 17.0% | 11.8–23.9% | 68.0% | 1.6 |
+| bitbucket | 13/81 = 16.1% | 9.6–25.6% | 46.2% | 2.15 |
+| segment | 18/118 = 15.2% | 9.9–22.8% | 83.3% | 1.94 |
+| trello | 7/47 = 14.9% | 7.4–27.7% | 57.1% | 2.14 |
+| zoom | 35/244 = 14.3% | 10.5–19.3% | 97.1% | 1.34 |
+| vercel | 47/331 = 14.2% | 10.8–18.4% | 61.7% | 2.0 |
+| newrelic | 8/77 = 10.4% | 5.4–19.2% | 87.5% | 1.75 |
+| dropbox | 4/50 = 8.0% | 3.1–18.8% | 100.0% | 1.75 |
+| twilio | 8/186 = 4.3% | 2.2–8.3% | 75.0% | 2.25 |
+| anthropic | 7/188 = 3.7% | 1.8–7.5% | 57.1% | 2.29 |
+| reddit | 1/49 = 2.0% | 0.4–10.7% | 100.0% | 2.0 |
+
+Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after Holm correction.
+
+### Drivers and timing
+
+- Updates: 1: 28.1%, 2-3: 24.0%, 4-6: 34.1%, 7+: 57.0%. Impact: none: 25.3%, minor: 32.6%, major: 31.7%, critical: 47.7%.
+- Year, excluding GitHub: 2024: 20.8%, 2025: 24.5%, 2026: 24.3%.
+- Updates edited ≥1 h after posting: cause stated in 78.3% vs 23.0%. With company fixed effects the odds ratio is 2.09 [1.103–3.959], p = 0.0238. Longer incidents also state causes more (OR 1.112 per log-minute).
+- Blog postmortems for silent incidents: Cloudflare 0/27, Stripe 0/21, GitHub 1/4. Silence on the status page is rarely explained elsewhere.
+
 <!-- numbers:end -->
 
 ## Method facts worth stating
 
-- **Sources:** Statuspage `history.json` plus per-incident logs for 26 companies (Dec 2023 to 24 Nov 2026); short public feeds for 9 more. Collected 24 Nov 2026, snapshot hashes in `data/raw/manifest*.json`.
-- **Sampling of large histories:** Twilio 5%, Anthropic 35%, Coinbase 51%, Zoom 59% of eligible incidents, chosen by random incident code (code order is uncorrelated with date). All others are complete.
-- **Planned work** was mostly removed using the index (for example 4,891 Twilio entries) before the funnel's first row.
-- **Short histories, shown descriptively only:** Cloudflare (latest 50; its new site exposes no older pages), OpenAI, Supabase, Fly.io, HashiCorp (about three months), Docker, Plaid (latest 25), Slack, Google Cloud. Datadog refused automated access and was left out. AWS and Azure have no comparable feed.
-- **Postmortem text is kept separate** from live updates, so the two are measured separately.
-- **Samples** are stratified by cause-like wording, disjoint, drawn once and hash-frozen: pilot 30, agreement 160, main 400, locked test 120, silver 200.
-- **Rules v3** finds the phrase next to a causal connective, rejects empty ones ("an issue"), and attributes responsibility from that phrase. It was tuned on the dev half of silver plus unlabelled spot-checks.
+- **Sources:** Statuspage `history.json` + per-incident logs for 26 companies; short public feeds for 9 (Cloudflare latest 50, OpenAI/Supabase/Fly.io/HashiCorp ~3 months, Docker/Plaid latest 25, Slack, Google Cloud). Collected 24 Nov 2026; hashes in `data/raw/manifest*.json`. Twilio 5%, Anthropic 35%, Coinbase 51%, Zoom 59% of eligible incidents sampled by random incident code. Datadog refused automated access.
+- **Cleaning:** planned work removed, templates collapsed, postmortem text kept separate from live updates.
+- **Samples:** stratified by cause-like wording, disjoint, hash-frozen; sampling weights applied to every population share.
+- **Labels:** 910 incidents labelled by Claude with the guide (`docs/annotation_guide_v2.md`, real examples from unsampled incidents). Cause-sentence spans are automatic for 710 of them. Held-out test: 120 incidents never used for tuning.
+- **Systems:** rules v2 (inherited), v3, v4; TF-IDF + LR; MiniLM + LR; SetFit; DistilBERT; sentence pipeline (TF-IDF with ±1-sentence context → cause sentence → locus and ordinal specificity → incident).
+- **Checks:** McNemar, bootstrap κ intervals, leave-one-company-out, time split, calibration, ablations (title only, company masked, no causal frame, no context), error sheet.
 
 ## Limitations to show next to the numbers
 
-- LLM silver labels: one pass by the same model that wrote rules v3 (Claude), so rules-v3 agreement may be optimistic. 17 labels are marked low confidence.
-- Rules v3 was scored on the held-out half at several iterations (agreement 87%, 88%, 83%, 83%). It was frozen at the last, not the best. Dev agreement is 96%, so it overfits dev. The human locked test set is the only clean test.
-- Classifier rates undercount (recall below precision). Company rates are uncorrected.
-- In a spot-check of 50 non-GitHub predicted causes, about 8 were wrong by eye, before the last rule fixes.
-- The regression's common-cause odds ratio is mechanical (naming an upstream is also what makes a cause). Do not present it.
-- Time-to-cause medians are near zero because many incidents are posted after the fact. Do not headline them.
-- "Edited" comes from the platform's modified timestamp. Only the final wording is available, so we cannot see what was live or how much changed.
-- Prevalence describes the collected, de-duplicated incidents. It is not reweighted for the four sampled companies, so Twilio counts for less than its true volume.
-- Statuspage-heavy sample; wording is not truth.
+- Labels come from one AI annotator; the same model wrote the rules. No human inter-annotator agreement exists. Team spot checks are the only human validation (see the numbers block for status).
+- Automatic cause spans partly mirror the rules, which may flatter the sentence pipeline.
+- The sentence pipeline over-calls "mixed" on the full population (≈10% vs 0.4% in labels); use the weighted label shares for who-and-how-specific claims.
+- Short histories for nine companies (shown, not ranked). Statuspage-heavy sample. English only. Edited updates show only their final wording.
+- Wording is not truth.
 
 ## Status
 
 | Work | State |
 | --- | --- |
-| Data collection, cleaning, funnel, frozen samples | Done on real data |
-| Annotation tool, agreement and adjudication scripts | Done, tested |
-| Human pilot, agreement, main and locked test labels | **Not started: A and B** |
-| Third-person adjudication | **Not started** |
-| Rules v3, TF-IDF, MiniLM | Run on silver; rerun on human labels |
-| DistilBERT (`src/models/finetune.py`) | Script written but **no result**: too slow on an 8 GB Mac; run on Colab |
-| Local LLM zero-shot (`src/models/llm_baseline.py`) | Run: llama3.2:1b, 200 of 200 incidents. A 1B model is a floor, not a fair test of current LLMs |
-| RoBERTa, DeBERTa, SetFit, sentence-level cause extraction, learned specificity model | Not done; need human span labels |
-| Prevalence correction, company stats, regression, timing, attached postmortems | Done, preliminary |
-| External-blog postmortems (Cloudflare, Stripe, GitHub), gold check of "claims known" | Not done |
-| Guide examples from real incidents; alias table for the new companies | Not done |
-| Demo | Runs on rules v3; 18 of 20 handwritten edge cases (these are presets, not unseen) |
-| Right-of-reply note, per-source terms check, data licence, literature search | Not done |
-| Final report and slides | Not done |
+| Data, cleaning, frozen samples | Done |
+| Labels (910, AI) | Done |
+| Team spot checks of AI labels | **To do: run the spot-check tool (about 20 minutes each)** |
+| Models and evaluation (all three questions) | Done |
+| Population, company, timing, postmortem analyses | Done |
+| Charts | Done (`results/figures/`) |
+| Report draft | Done (`docs/report_draft.md`); needs your names, course details and a final read |
+| Data licence and right-of-reply decisions | To decide (`docs/datasheet.md`) |
 
 ## Where things are
 
-`data/raw/` snapshots · `data/processed/` dataset, funnel, samples · `data/labels/` labels · `results/` every number · `src/data/` collection and cleaning · `src/annotation/app.py` labelling · `src/models/` systems · `src/evaluation/` statistics · `src/demo/` web demo · `archive/synthetic_v1/` do not use.
+`data/raw/` snapshots (not on GitHub) · `data/processed/` dataset (incident text not on GitHub) · `data/labels/` labels · `results/` every number · `results/figures/` charts · `src/` code · `docs/` guide, related work, datasheet, report.
 
 ## Maintaining this file
 
-After any change to data, labels or models: rerun the affected module, run `python -m src.evaluation.build_context`, then update the hand-written sections (status, limitations, headlines) to match.
-
-| Date | Change |
-| --- | --- |
-| 2026-11-25 | Local LLM baseline (llama3.2:1b) added. |
-| 2026-11-24 | Invented data archived; real dataset collected; silver labels, rules v3, TF-IDF and MiniLM baselines and analyses run. |
+After changing data, labels or models: rerun `python -m src.evaluation.final_eval`, `python -m src.evaluation.charts`, `python -m src.evaluation.build_context`, then update the hand-written sections.

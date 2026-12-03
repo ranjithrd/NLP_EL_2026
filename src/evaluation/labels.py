@@ -50,8 +50,31 @@ def human():
     return out
 
 
+def ai(sets=("pilot", "agreement", "main")):
+    """AI labels (Claude) for the sampled sets, plus the 200 silver labels. Spot checks in spotcheck_*.json."""
+    out = {}
+    for s in sets:
+        p = DATA_DIR / "labels" / f"{s}_ai.json"
+        if p.exists():
+            out.update(json.loads(p.read_text(encoding="utf-8"))["labels"])
+    from src.evaluation.spotcheck import corrections
+    for i, fix in corrections().items():  # team corrections override the AI label
+        if i in out:
+            out[i] = {**out[i], **fix, "corrected_by_team": True}
+    return out
+
+
+def ai_dev():
+    """Everything AI-labelled except the locked test set: silver + pilot + agreement + main."""
+    return {**silver(), **ai()}
+
+
+def ai_test():
+    return ai(("locked_test",))
+
+
 def get_labels(source):
-    lab = silver() if source == "silver" else human()
+    lab = silver() if source == "silver" else ai_dev() if source == "ai" else human()
     if not lab:
         raise SystemExit("No human labels yet: run src.annotation.app first, or use --labels silver.")
     return lab

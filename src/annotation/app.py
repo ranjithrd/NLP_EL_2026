@@ -2,6 +2,7 @@
 
     python -m src.annotation.app --annotator A --set pilot
     python -m src.annotation.app --annotator C --set agreement --adjudicate
+    python -m src.annotation.app --annotator A --spotcheck 30     # review AI labels
 
 Labels save to data/labels/<set>_<annotator>.json after every incident. No model output
 or other annotator's label is ever sent to the page, except in --adjudicate mode, which
@@ -66,7 +67,7 @@ $("save").onclick=async()=>{const x=items[i];if(!x)return;const y={incident_id:x
  F.forEach(f=>y[f]=$(f).value);y.cause_stated=y.cause_stated===""?null:y.cause_stated==="true";y.claims_known_unstated=y.claims_known_unstated==="true";y.specificity=+y.specificity;B.forEach(b=>y[b]=$(b).checked);
  const w=check(y);$("warn").textContent=w;if(w)return;const r=await fetch("/save",{method:"POST",body:JSON.stringify(y)});if(!r.ok){$("warn").textContent="Save failed";return}labels[x.incident_id]=y;i++;show()};
 $("back").onclick=()=>{if(i)i--;show()};addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.ctrlKey||e.metaKey))$("save").click()});
-fetch("/data").then(r=>r.json()).then(d=>{items=d.items;labels=d.labels;i=items.findIndex(x=>!labels[x.incident_id]);if(i<0)i=items.length;show()})
+fetch("/data").then(r=>r.json()).then(d=>{items=d.items;labels=d.labels;const done=new Set(d.done);i=items.findIndex(x=>!done.has(x.incident_id));if(i<0)i=items.length;show()})
 </script>"""
 
 
@@ -86,6 +87,28 @@ def read_labels(set_name, who):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+def spotcheck_items(annotator, n):
+    """Random AI-labelled incidents across all sets (fixed seed per annotator), with the AI label prefilled."""
+    import random
+    pool = {}
+    for s in SETS:
+        p = LABELS / f"{s}_ai.json"
+        if p.exists():
+            pool.update({i: {**y, "set": s} for i, y in json.loads(p.read_text(encoding="utf-8"))["labels"].items()})
+    ids = sorted(pool)
+    random.Random(f"spot-{annotator}").shuffle(ids)
+    ids = ids[:n]
+    inc = {}
+    with open(DATA_DIR / "processed" / "incidents.jsonl", encoding="utf-8") as f:
+        for line in f:
+            x = json.loads(line)
+            if x["incident_id"] in ids:
+                inc[x["incident_id"]] = x
+    keep = ("incident_id", "company_id", "created_at", "impact", "title", "updates")
+    items = [{**{k: inc[i][k] for k in keep}, "disagreement": "Prefilled with the AI label. Change anything you disagree with, then save."} for i in ids]
+    return items, {i: pool[i] for i in ids}
+
+
 def disagreements(items, set_name):
     a, b = read_labels(set_name, "A"), read_labels(set_name, "B")
     out = []
@@ -100,19 +123,27 @@ def disagreements(items, set_name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--annotator", required=True)
-    ap.add_argument("--set", required=True, choices=SETS)
+    ap.add_argument("--set", choices=SETS)
     ap.add_argument("--adjudicate", action="store_true")
+    ap.add_argument("--spotcheck", type=int, metavar="N", help="review N AI labels (random, fixed seed per annotator); prefilled, agree or correct")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
     if not a.annotator.isalnum():
         ap.error("--annotator must be letters/digits only")
     LABELS.mkdir(parents=True, exist_ok=True)
-    items = load_items(a.set)
-    if a.adjudicate:
-        items = disagreements(items, a.set)
-    out = LABELS / f"{a.set}_{'adjudicated' if a.adjudicate else a.annotator}.json"
+    if a.spotcheck:
+        items, prefill = spotcheck_items(a.annotator, a.spotcheck)
+        out = LABELS / f"spotcheck_{a.annotator}.json"
+    else:
+        if not a.set:
+            ap.error("--set is required unless --spotcheck is used")
+        items, prefill = load_items(a.set), {}
+        if a.adjudicate:
+            items = disagreements(items, a.set)
+        out = LABELS / f"{a.set}_{'adjudicated' if a.adjudicate else a.annotator}.json"
     labels = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    shown = {**prefill, **labels}
     ids = {x["incident_id"] for x in items}
 
     class H(BaseHTTPRequestHandler):
@@ -126,7 +157,7 @@ def main():
 
         def do_GET(self):
             if self.path == "/data":
-                self._send(json.dumps({"items": items, "labels": labels}))
+                self._send(json.dumps({"items": items, "labels": shown, "done": list(labels)}))
             else:
                 self._send(PAGE, "text/html")
 
@@ -135,7 +166,12 @@ def main():
             if y.get("incident_id") not in ids:
                 return self._send("{}", code=400)
             y.update(annotator=a.annotator, saved_at=datetime.now(timezone.utc).isoformat())
+            if a.spotcheck:
+                ai = prefill[y["incident_id"]]
+                y["ai_label"] = {f: ai[f] for f in CORE}
+                y["agrees_with_ai"] = all(y[f] == ai[f] for f in CORE)
             labels[y["incident_id"]] = y
+            shown[y["incident_id"]] = y
             tmp = out.with_suffix(".tmp")
             tmp.write_text(json.dumps(labels, indent=1, ensure_ascii=False), encoding="utf-8")
             tmp.replace(out)
