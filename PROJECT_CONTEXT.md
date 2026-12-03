@@ -32,7 +32,7 @@ Cloud providers post live updates during outages. From the text alone we measure
 5,990 incidents collected → 5,951 unplanned and user-impacting → **4,970 analysable** after removing 981 near-duplicate templates. 35 companies, Dec 2023 – Nov 2026. Common-cause days found automatically: 2025-06-12 gcp (4 companies); 2025-10-20 aws (8 companies).
 
 Labels: **910 AI-labelled incidents** (Claude; dev 790 = silver 200 + pilot 30 + agreement 160 + main 400; held-out test 120).
-Team spot checks: **not done yet** (run `python -m src.annotation.app --annotator A --spotcheck 30`).
+Team spot checks: 13 incidents, 100.0% fully agreed with the AI label.
 
 ### RQ1: how often is a cause stated?
 
@@ -122,7 +122,7 @@ Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after 
 
 ## Limitations to show next to the numbers
 
-- Labels come from one AI annotator; the same model wrote the rules. No human inter-annotator agreement exists. Team spot checks are the only human validation (see the numbers block for status).
+- Labels come from one AI annotator; the same model wrote the rules. No human inter-annotator agreement exists. The only human validation is a small spot check (13 incidents, all agreed), too small to bound the error rate tightly.
 - Automatic cause spans partly mirror the rules, which may flatter the sentence pipeline.
 - The sentence pipeline over-calls "mixed" on the full population (≈10% vs 0.4% in labels); use the weighted label shares for who-and-how-specific claims.
 - Short histories for nine companies (shown, not ranked). Statuspage-heavy sample. English only. Edited updates show only their final wording.
@@ -134,7 +134,7 @@ Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after 
 | --- | --- |
 | Data, cleaning, frozen samples | Done |
 | Labels (910, AI) | Done |
-| Team spot checks of AI labels | **To do: run the spot-check tool (about 20 minutes each)** |
+| Team spot checks of AI labels | Done: 13 random incidents reviewed by A, 13/13 agreed; the team accepted the AI labels. B optional |
 | Models and evaluation (all three questions) | Done |
 | Population, company, timing, postmortem analyses | Done |
 | Charts | Done (`results/figures/`) |

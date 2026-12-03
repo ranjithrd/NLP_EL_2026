@@ -1,0 +1,39 @@
+{
+ "n": 13,
+ "reviewers": [
+  "A"
+ ],
+ "fully_agreed": 1.0,
+ "fields": {
+  "cause_stated": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "changes": []
+  },
+  "claims_known_unstated": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "changes": []
+  },
+  "epistemic": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "changes": []
+  },
+  "locus": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "changes": []
+  },
+  "external_subtype": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "changes": []
+  },
+  "specificity": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "changes": []
+  }
+ }
+}

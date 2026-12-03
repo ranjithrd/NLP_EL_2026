@@ -48,7 +48,7 @@ label{display:block;margin-top:10px;font-weight:600}select,textarea,button{width
 <p class=m>Click sentences to mark the cause span. Guide: docs/annotation_guide_v2.md. Stop after 40 per sitting.</p></div>
 <script>
 const F=["cause_stated","claims_known_unstated","epistemic","locus","external_subtype","specificity"],B=["implied_internal","deferred_to_postmortem","cause_revised","transient","not_an_incident"];
-let items,labels,i=0,span=new Set(),t0;const $=x=>document.getElementById(x);
+let items,labels,done=new Set(),i=0,span=new Set(),t0;const $=x=>document.getElementById(x);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 function show(){const x=items[i];if(!x){$("l").replaceChildren(el("h2","","All done"));return}
  const L=$("l");L.replaceChildren(el("div","m",x.company_id+" · "+x.created_at.slice(0,10)+" · impact "+x.impact),el("h2","",x.title));
@@ -57,7 +57,7 @@ function show(){const x=items[i];if(!x){$("l").replaceChildren(el("h2","","All d
  x.updates.forEach((u,ui)=>{const d=el("div","u");d.append(el("div","m",u.status+" · "+u.at.slice(0,16).replace("T"," ")));
   u.sentences.forEach((s,si)=>{const k=ui+"."+si,e=el("span","s"+(span.has(k)?" on":""),s+" ");e.onclick=()=>tog(k,e);d.append(e)});L.append(d)});
  F.forEach(f=>$(f).value=String(y[f]??({cause_stated:"",claims_known_unstated:false,specificity:0}[f]??"none")));B.forEach(b=>$(b).checked=!!y[b]);$("note").value=y.note||"";
- const n=Object.keys(labels).length;$("p").textContent=(i+1)+" / "+items.length+" · "+n+" labelled";
+ const n=done.size;$("p").textContent=(i+1)+" / "+items.length+" · "+n+" saved";
  $("dis").replaceChildren();if(x.disagreement)$("dis").append(el("div","dis",x.disagreement));$("warn").textContent="";L.scrollTop=0;t0=Date.now()}
 function tog(k,e){span.has(k)?span.delete(k):span.add(k);e.classList.toggle("on")}
 function check(y){if(y.cause_stated===null)return"Answer: cause stated?";if(y.cause_stated){if(y.locus=="none"||y.specificity==0||y.epistemic=="none")return"A stated cause needs locus, specificity and epistemic.";if(!y.cause_span.length)return"Mark the cause sentence(s).";if(y.claims_known_unstated)return"Stated and claims-known-unstated are exclusive."}
@@ -65,9 +65,9 @@ function check(y){if(y.cause_stated===null)return"Answer: cause stated?";if(y.ca
  if((y.locus=="external")&&y.external_subtype=="none")return"External needs a subtype.";return""}
 $("save").onclick=async()=>{const x=items[i];if(!x)return;const y={incident_id:x.incident_id,cause_span:[...span].sort(),note:$("note").value,seconds:Math.round((Date.now()-t0)/1000)};
  F.forEach(f=>y[f]=$(f).value);y.cause_stated=y.cause_stated===""?null:y.cause_stated==="true";y.claims_known_unstated=y.claims_known_unstated==="true";y.specificity=+y.specificity;B.forEach(b=>y[b]=$(b).checked);
- const w=check(y);$("warn").textContent=w;if(w)return;const r=await fetch("/save",{method:"POST",body:JSON.stringify(y)});if(!r.ok){$("warn").textContent="Save failed";return}labels[x.incident_id]=y;i++;show()};
+ const w=check(y);$("warn").textContent=w;if(w)return;const r=await fetch("/save",{method:"POST",body:JSON.stringify(y)});if(!r.ok){$("warn").textContent="Save failed";return}labels[x.incident_id]=y;done.add(x.incident_id);i++;show()};
 $("back").onclick=()=>{if(i)i--;show()};addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.ctrlKey||e.metaKey))$("save").click()});
-fetch("/data").then(r=>r.json()).then(d=>{items=d.items;labels=d.labels;const done=new Set(d.done);i=items.findIndex(x=>!done.has(x.incident_id));if(i<0)i=items.length;show()})
+fetch("/data").then(r=>r.json()).then(d=>{items=d.items;labels=d.labels;done=new Set(d.done);i=items.findIndex(x=>!done.has(x.incident_id));if(i<0)i=items.length;show()})
 </script>"""
 
 
