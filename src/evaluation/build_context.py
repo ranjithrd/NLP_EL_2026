@@ -39,6 +39,9 @@ def main():
         a = alias.get(n)
         o.append(f"| {n} | {v['kappa']:.2f} [{v['kappa_ci95'][0]:.2f}–{v['kappa_ci95'][1]:.2f}] | {loc[a[0]]['kappa']:.2f} | {spe[a[1]]['qwk']:.2f} |" if a else f"| {n} | {v['kappa']:.2f} [{v['kappa_ci95'][0]:.2f}–{v['kappa_ci95'][1]:.2f}] | – | – |")
     g = f["generalisation_tfidf_dev"]
+    cvv = f.get("cv_all_910_sentence_pipeline")
+    if cvv:
+        o += ["", f"**Cross-validated over all 910 labels (preferred figures):** sentence pipeline κ {cvv['disclosure']['kappa']:.2f} [{cvv['disclosure']['kappa_ci95'][0]:.2f}–{cvv['disclosure']['kappa_ci95'][1]:.2f}] cause stated, κ {cvv['locus']['kappa']:.2f} who, weighted κ {cvv['specificity']['qwk']:.2f} specificity."]
     o += ["", f"Best: **{f['best_disclosure_system']}**; it beats rules v3 (McNemar p = {f['mcnemar_vs_best']['rules v3']['p_exact']:.3f}); vs DistilBERT p = {f['mcnemar_vs_best']['DistilBERT fine-tuned']['p_exact']:.2f}, TF-IDF p = {f['mcnemar_vs_best']['TF-IDF + LR (company masked)']['p_exact']:.2f}.",
           f"Generalisation (TF-IDF on dev): grouped CV κ {g['grouped_5fold']['kappa']:.2f}, unseen company κ {g['leave_one_company_out']['kappa']:.2f}, later time period κ {g['time_split']['kappa']:.2f}. Calibration ECE {f['calibration_tfidf_test']['ece']:.3f}.", "",
           "### Companies (sentence pipeline on all incidents; ranked = ≥30 incidents and three-year history)", "", "| Company | Cause stated | 95% CI | External share of stated | Mean specificity |", "| --- | --- | --- | --- | --- |"]

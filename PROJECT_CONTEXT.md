@@ -22,7 +22,8 @@ Cloud providers post live updates during outages. From the text alone we measure
 4. **"We've identified the root cause" is often all you get**: about one incident in nine claims the cause is known and never says what it is.
 5. **Disclosure often arrives late**: incidents whose updates were edited an hour or more after posting state a cause far more often (≈78% vs 23%), mostly retrospective summaries.
 6. **Status-page silence is rarely explained elsewhere**: of sampled silent incidents, almost none had a later blog postmortem (Cloudflare 0/27, Stripe 0/21).
-7. **Method**: a sentence-level pipeline (find the cause sentence, then classify it) beats rules, TF-IDF, MiniLM, SetFit and fine-tuned DistilBERT on all three questions; performance drops on companies the model has not seen.
+7. **Method**: a sentence-level pipeline (find the cause sentence, then classify it) beats rules, TF-IDF, MiniLM, SetFit and fine-tuned DistilBERT on all three questions. Quote the cross-validated figures over all 910 labels: κ 0.77 (disclosure), 0.71 (who), weighted κ 0.74 (specificity). Performance drops on companies the model has not seen.
+8. **Explorer**: an interactive page where you pick your stack and see what each status page usually tells you (`webapp/index.html`; private link https://claude.ai/artifact/6BRPrEQtsnTBgTDChMjCQv, share it from its Share menu).
 
 ## Numbers
 
@@ -66,6 +67,8 @@ External causes by type (counts): {'infrastructure': 43, 'vendor': 136, 'environ
 | any causal word (no frame) | 0.50 [0.35–0.64] | – | – |
 | TF-IDF + LR (title only) | 0.44 [0.27–0.58] | – | – |
 | majority (no cause) | 0.00 [0.00–0.00] | – | – |
+
+**Cross-validated over all 910 labels (preferred figures):** sentence pipeline κ 0.77 [0.72–0.81] cause stated, κ 0.71 who, weighted κ 0.74 specificity.
 
 Best: **sentence pipeline (±1 context)**; it beats rules v3 (McNemar p = 0.035); vs DistilBERT p = 0.10, TF-IDF p = 0.06.
 Generalisation (TF-IDF on dev): grouped CV κ 0.71, unseen company κ 0.55, later time period κ 0.70. Calibration ECE 0.072.
@@ -139,6 +142,8 @@ Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after 
 | Population, company, timing, postmortem analyses | Done |
 | Charts | Done (`results/figures/`) |
 | Report draft | Done (`docs/report_draft.md`); needs your names, course details and a final read |
+| Results explorer web app | Done (`webapp/index.html`, rebuild with `python -m src.webapp.build`) |
+| Labelling the remaining ~4,000 incidents | In progress (last step; optional) |
 | Data licence and right-of-reply decisions | To decide (`docs/datasheet.md`) |
 
 ## Where things are

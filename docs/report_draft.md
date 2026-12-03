@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Cloud and SaaS providers publish live status-page updates during outages. We ask how often these updates say *why* an outage happened, whom they hold responsible, and how specific the explanation is. We collected 5,990 incidents from 35 public status pages (December 2023 – November 2026) and, after removing planned work and templated duplicates, analysed 4,970. Using 910 labelled incidents and sampling weights, we estimate that a cause is stated in **32.3%** of incidents (95% CI 29.8–34.9%). When a cause is given it is external about half the time (50.5%), and only 24.8% of stated causes describe both mechanism and trigger. A further 11.1% of incidents announce that the root cause is known without ever stating it. Disclosure varies widely between companies (2.0% to 99.4%). A sentence-level pipeline that first finds the cause sentence and then classifies it outperforms hand-written rules, TF-IDF, sentence embeddings, SetFit and fine-tuned DistilBERT on all three tasks (κ 0.85 for disclosure, 0.75 for responsibility, quadratic-weighted κ 0.82 for specificity on a held-out set).
+Cloud and SaaS providers publish live status-page updates during outages. We ask how often these updates say *why* an outage happened, whom they hold responsible, and how specific the explanation is. We collected 5,990 incidents from 35 public status pages (December 2023 – November 2026) and, after removing planned work and templated duplicates, analysed 4,970. Using 910 labelled incidents and sampling weights, we estimate that a cause is stated in **32.3%** of incidents (95% CI 29.8–34.9%). When a cause is given it is external about half the time (50.5%), and only 24.8% of stated causes describe both mechanism and trigger. A further 11.1% of incidents announce that the root cause is known without ever stating it. Disclosure varies widely between companies (2.0% to 99.4%). A sentence-level pipeline that first finds the cause sentence and then classifies it outperforms hand-written rules, TF-IDF, sentence embeddings, SetFit and fine-tuned DistilBERT on all three tasks (cross-validated over all 910 labels: κ 0.77 for disclosure, 0.71 for responsibility and quadratic-weighted κ 0.74 for specificity; on a held-out set: κ 0.85 for disclosure, 0.75 for responsibility, quadratic-weighted κ 0.82 for specificity on a held-out set).
 
 ## 1. Introduction
 
@@ -32,7 +32,9 @@ Status pages are the public record of outages. Incident-response practice often 
 
 ## 4. Results
 
-### 4.1 How well can each question be automated? (held-out 120)
+### 4.1 How well can each question be automated?
+
+Cross-validated over all 910 labelled incidents (5 folds, every incident tested once), the sentence pipeline reaches κ 0.77 [0.72–0.81] for disclosure, κ 0.71 for responsibility and quadratic-weighted κ 0.74 for specificity. These are the more reliable figures; the single 120-incident test (κ 0.85, 0.75, 0.82) was on the high side. The tables below are the held-out 120, where every system was compared on the same incidents.
 
 | Disclosure system | Accuracy | Macro-F1 | κ [95% CI] |
 | --- | --- | --- | --- |
@@ -90,9 +92,13 @@ When a cause is stated: internal 45.1%, external 50.5%, unclear 4.0%, mixed 0.4%
 
 Most incidents do not explain themselves on the status page, and the silence is rarely filled elsewhere. Where explanations exist, they are concentrated in a few companies with a written-summary practice and in long, severe, or retrospectively edited incidents. External attribution is common, and most of it points at vendors, carriers and cloud hosts. The "we have identified the root cause" formula deserves attention: it signals knowledge without sharing it. Methodologically, locating the cause sentence first is more reliable than classifying the whole incident, and it gives an interpretable output (the highlighted sentence), which the demo exposes.
 
-## 6. Limitations and ethics
+## 6. Results explorer
 
-Labels come from one AI annotator, the same model that wrote the rules; there is no human inter-annotator agreement, only team spot checks. Automatic cause spans partly mirror the rules. The sentence pipeline over-calls "mixed" on the full population, so responsibility shares are reported from labels. Nine companies have short histories, four large histories are sampled, the sample is Statuspage-heavy and English-only, and edited updates show only their final wording. We measure wording, not truth or intent, and do not judge any company as evasive. Status-page text belongs to the companies; we do not redistribute it (docs/datasheet.md).
+An interactive explorer (webapp/index.html, built by `python -m src.webapp.build`) lets a reader choose the services they use, or a preset stack, and see each company's disclosure rate with its interval, who its stated causes point at, how specific they are, a plain-language reading, and short example excerpts, alongside the ranked league, drivers and model comparison.
+
+## 7. Limitations and ethics
+
+Labels come from one AI annotator, the same model that wrote the rules; there is no human inter-annotator agreement, only a team spot check (13 random incidents, all agreed), which is too small to bound the error rate tightly. Automatic cause spans partly mirror the rules. The sentence pipeline over-calls "mixed" on the full population, so responsibility shares are reported from labels. Nine companies have short histories, four large histories are sampled, the sample is Statuspage-heavy and English-only, and edited updates show only their final wording. We measure wording, not truth or intent, and do not judge any company as evasive. Status-page text belongs to the companies; we do not redistribute it (docs/datasheet.md).
 
 ## References
 
