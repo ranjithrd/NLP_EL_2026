@@ -2550,6 +2550,199 @@
    }
   }
  },
+ "cv_all_910_sentence_pipeline": {
+  "disclosure": {
+   "n": 910,
+   "accuracy": 0.8846,
+   "macro_f1": 0.8837,
+   "kappa": 0.7675,
+   "per_class": {
+    "False": {
+     "precision": 0.898,
+     "recall": 0.889,
+     "f1": 0.894,
+     "support": 497
+    },
+    "True": {
+     "precision": 0.868,
+     "recall": 0.879,
+     "f1": 0.874,
+     "support": 413
+    }
+   },
+   "confusion": {
+    "labels": [
+     "False",
+     "True"
+    ],
+    "matrix": [
+     [
+      442,
+      55
+     ],
+     [
+      50,
+      363
+     ]
+    ]
+   },
+   "kappa_ci95": [
+    0.723,
+    0.81
+   ]
+  },
+  "locus": {
+   "n": 910,
+   "accuracy": 0.822,
+   "macro_f1": 0.508,
+   "kappa": 0.7121,
+   "per_class": {
+    "external": {
+     "precision": 0.875,
+     "recall": 0.77,
+     "f1": 0.819,
+     "support": 200
+    },
+    "internal": {
+     "precision": 0.812,
+     "recall": 0.774,
+     "f1": 0.793,
+     "support": 195
+    },
+    "mixed": {
+     "precision": 0.018,
+     "recall": 0.5,
+     "f1": 0.034,
+     "support": 2
+    },
+    "none": {
+     "precision": 0.898,
+     "recall": 0.889,
+     "f1": 0.894,
+     "support": 497
+    },
+    "unclear": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "support": 16
+    }
+   },
+   "confusion": {
+    "labels": [
+     "external",
+     "internal",
+     "mixed",
+     "none",
+     "unclear"
+    ],
+    "matrix": [
+     [
+      154,
+      7,
+      16,
+      23,
+      0
+     ],
+     [
+      4,
+      151,
+      16,
+      24,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      16,
+      20,
+      19,
+      442,
+      0
+     ],
+     [
+      2,
+      7,
+      4,
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  "specificity": {
+   "n": 910,
+   "accuracy": 0.7374,
+   "macro_f1": 0.6474,
+   "kappa": 0.5855,
+   "qwk": 0.7395,
+   "per_class": {
+    "0": {
+     "precision": 0.898,
+     "recall": 0.889,
+     "f1": 0.894,
+     "support": 497
+    },
+    "1": {
+     "precision": 0.68,
+     "recall": 0.537,
+     "f1": 0.6,
+     "support": 123
+    },
+    "2": {
+     "precision": 0.455,
+     "recall": 0.425,
+     "f1": 0.439,
+     "support": 179
+    },
+    "3": {
+     "precision": 0.565,
+     "recall": 0.784,
+     "f1": 0.657,
+     "support": 111
+    }
+   },
+   "confusion": {
+    "labels": [
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "matrix": [
+     [
+      442,
+      9,
+      35,
+      11
+     ],
+     [
+      8,
+      66,
+      41,
+      8
+     ],
+     [
+      35,
+      20,
+      76,
+      48
+     ],
+     [
+      7,
+      2,
+      15,
+      87
+     ]
+    ]
+   }
+  }
+ },
  "companies_labelled": {
   "anthropic": {
    "labelled_n": 26,

@@ -44,7 +44,7 @@ def sentence_fit_predict(inc, dev, test, context=True):
     for i in test:
         hit = [k for k in by[i] if prob[k] >= .5]
         if not hit:
-            out[i] = {"cause_stated": False, "locus": "none", "specificity": 0, "p": float(prob[by[i]].max())}
+            out[i] = {"cause_stated": False, "locus": "none", "specificity": 0, "p": float(prob[by[i]].max()), "cause_keys": []}
             continue
         w = defaultdict(float)
         for k in hit:
@@ -52,7 +52,9 @@ def sentence_fit_predict(inc, dev, test, context=True):
                 w[l] += prob[k] * v
         t = sum(w.values())
         loc = "mixed" if w["internal"] / t > MIXED_SHARE and w["external"] / t > MIXED_SHARE else max(w, key=w.get)
-        out[i] = {"cause_stated": True, "locus": loc, "specificity": int(max(sp[k] for k in hit)), "p": float(prob[by[i]].max())}
+        top = max(hit, key=lambda k: prob[k])
+        out[i] = {"cause_stated": True, "locus": loc, "specificity": int(max(sp[k] for k in hit)), "p": float(prob[by[i]].max()),
+                  "cause_keys": [T[k]["key"] for k in sorted(hit, key=lambda k: -prob[k])], "top_key": T[top]["key"]}
     return out
 
 
@@ -243,6 +245,21 @@ def main():
     out["prevalence"]["sentence pipeline trained on dev, corrected on locked test only"] = prevalence(
         inc, test, {i: sent_dev_pop[i]["cause_stated"] for i in reps}, {i: sent[i]["cause_stated"] for i in T})
     out["population"] = population(inc, reps, pop)
+    with open(RESULTS / "population_predictions.jsonl", "w", encoding="utf-8", newline="\n") as fh:
+        for i in reps:
+            fh.write(json.dumps({"incident_id": i, **pop[i]}) + "\n")
+    # cross-validation over all 910 labels: every labelled incident is tested exactly once
+    ids = list(allab)
+    gr = [inc[i]["cluster"] for i in ids]
+    yy = [bool(allab[i]["cause_stated"]) for i in ids]
+    cvp = {}
+    for a, b in StratifiedGroupKFold(5, shuffle=True, random_state=0).split(ids, yy, gr):
+        tr_, te_ = {ids[k]: allab[ids[k]] for k in a}, {ids[k]: allab[ids[k]] for k in b}
+        cvp.update(sentence_fit_predict(inc, tr_, te_))
+    out["cv_all_910_sentence_pipeline"] = {
+        "disclosure": {**score(yy, [cvp[i]["cause_stated"] for i in ids]), "kappa_ci95": boot_ci(cohen_kappa, yy, [cvp[i]["cause_stated"] for i in ids])},
+        "locus": score([allab[i]["locus"] for i in ids], [cvp[i]["locus"] for i in ids]),
+        "specificity": score([int(allab[i]["specificity"]) for i in ids], [cvp[i]["specificity"] for i in ids], True)}
     by = defaultdict(list)
     for i in L:
         by[inc[i]["company_id"]].append(i)

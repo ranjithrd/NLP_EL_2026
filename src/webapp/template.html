@@ -1,0 +1,313 @@
+<title>We've Identified the Issue</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a status page turned inside out. Timeline masthead, stat strip, then the reader's own "components" (their stack) with measured candour per service. */
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #141820; --ink-2: #4d5664; --muted: #7a8391; --line: #dde1e7; --line-2: #eceef2;
+  --internal: #2a78d6; --external: #eb6834; --other: #1a9e6f; --accent: #2a78d6; --accent-ink: #ffffff; --chip: #eef3fb; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1218; --surface: #171b23; --ink: #eef0f4; --ink-2: #b7bfcb; --muted: #8a93a1; --line: #2a303b; --line-2: #222731;
+  --internal: #4a92ea; --external: #e8743f; --other: #2bb383; --accent: #4a92ea; --accent-ink: #0b0e13; --chip: #1d2735; --warn-bg: #2e2412; --warn-ink: #f2c46b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #171b23; --ink: #eef0f4; --ink-2: #b7bfcb; --muted: #8a93a1; --line: #2a303b; --line-2: #222731;
+  --internal: #4a92ea; --external: #e8743f; --other: #2bb383; --accent: #4a92ea; --accent-ink: #0b0e13; --chip: #1d2735; --warn-bg: #2e2412; --warn-ink: #f2c46b; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+section { padding-block: 40px 8px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 5.4vw, 3.6rem); font-weight: 800; line-height: 1.03; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 1.08rem; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); }
+.stack { display: grid; gap: 14px; }
+
+/* masthead */
+.mast { padding-block: 44px 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.mast .wrap { display: grid; gap: 18px; }
+.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 760px; }
+.step { padding: 10px 14px; border-right: 1px solid var(--line); min-width: 0; }
+.step:last-child { border-right: 0; }
+@media (max-width: 640px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step:nth-child(2) { border-right: 0; } .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.step b { display: block; font-family: var(--mono); font-size: 0.78rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.step span { font-size: 0.92rem; color: var(--ink-2); }
+.step.hot { background: var(--warn-bg); }
+.step.hot b, .step.hot span { color: var(--warn-ink); }
+
+/* stat strip */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.stat { background: var(--surface); padding: 18px 18px 16px; display: grid; gap: 4px; align-content: start; }
+.stat .big { font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1; }
+.stat .cap { color: var(--ink-2); font-size: 0.92rem; }
+.stat .src { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* picker */
+.presets, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; cursor: pointer; }
+.preset { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; }
+.preset:hover { border-color: var(--accent); }
+.cat { display: grid; gap: 6px; }
+.cat .eyebrow { margin-top: 4px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 8px; padding: 5px 11px; font-size: 0.9rem; display: inline-flex; gap: 6px; align-items: center; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.chip[aria-pressed="true"] .dot { background: var(--accent-ink); }
+button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 22px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.linkbtn { background: none; border: 0; color: var(--accent); padding: 0; font-size: 0.9rem; }
+
+/* summary + cards */
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; }
+.summary .big { font-family: var(--display); font-weight: 800; font-size: 1.7rem; }
+.cards { display: grid; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); } }
+.card .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+.tag { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+.tag.warn { color: var(--warn-ink); background: var(--warn-bg); border-color: transparent; }
+.meter { position: relative; height: 12px; background: var(--line-2); border-radius: 6px; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 6px; }
+.meter .ci { position: absolute; top: -3px; height: 18px; border-left: 2px solid var(--ink-2); border-right: 2px solid var(--ink-2); opacity: 0.5; }
+.row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.4rem; gap: 10px; align-items: center; font-size: 0.9rem; }
+.row .lab { color: var(--ink-2); }
+.row .val { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.85rem; }
+.split { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line-2); gap: 2px; }
+.split i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: -1px; }
+.read { color: var(--ink-2); font-size: 0.93rem; }
+details { border-top: 1px solid var(--line-2); padding-top: 8px; grid-column: 1 / -1; }
+summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+.ex { display: grid; gap: 10px; margin-top: 10px; }
+.quote { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; display: grid; gap: 2px; }
+.quote.stated { border-color: var(--accent); }
+.quote .meta { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }
+.quote .t { font-weight: 600; font-size: 0.9rem; }
+.quote q { color: var(--ink-2); font-size: 0.92rem; quotes: "\201C" "\201D"; }
+.empty { color: var(--muted); padding: 18px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+
+/* league table */
+.league { display: grid; gap: 6px; }
+.league button { all: unset; cursor: pointer; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 3.4rem; gap: 10px; align-items: center; font-size: 0.9rem; padding: 2px 4px; border-radius: 6px; }
+.league button:hover, .league button:focus-visible { background: var(--chip); }
+.league button[aria-pressed="true"] .nm { font-weight: 600; color: var(--accent); }
+
+/* drivers + systems */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-2); vertical-align: middle; }
+th { font-family: var(--mono); font-weight: 500; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td.k { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kbar { display: inline-block; height: 8px; background: var(--accent); border-radius: 4px; vertical-align: middle; margin-right: 8px; }
+tr.best td { font-weight: 600; }
+dl { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 8px 18px; margin: 0; }
+dt { font-weight: 600; }
+dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dd { margin-bottom: 6px; } .row { grid-template-columns: 7rem minmax(0, 1fr) 3rem; } }
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: no-preference) { .meter .fill, .split i { transition: width 0.35s ease; } }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow num" id="scope"></div>
+    <h1>We’ve identified the issue.</h1>
+    <p class="lede">But what was it? We read 4,970 outage reports from 35 public status pages to measure how often companies say why something broke, who they hold responsible, and how specific they are. Pick the services you rely on to see what their status pages usually tell you.</p>
+    <div class="timeline" aria-label="The four stages of a typical status-page incident">
+      <div class="step"><b>Investigating</b><span>“We are looking into elevated errors.”</span></div>
+      <div class="step hot"><b>Identified</b><span>“The issue has been identified.” Often nothing more.</span></div>
+      <div class="step"><b>Monitoring</b><span>“A fix has been implemented.”</span></div>
+      <div class="step"><b>Resolved</b><span>“This incident has been resolved.”</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="wrap stack" id="stack" aria-labelledby="stack-h">
+    <div class="toolbar">
+      <div class="stack" style="gap:4px"><h2 id="stack-h">Your stack</h2><p class="lede">Choose a preset or tap the services you use.</p></div>
+      <button class="linkbtn" id="clear" type="button">Clear selection</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="picker" id="picker"></div>
+    <div id="summary"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="wrap stack" aria-labelledby="all-h">
+    <h2 id="all-h">Every company, ranked</h2>
+    <p class="read">Share of incidents whose updates state a cause, with a 95% interval. Companies with short or sampled histories are marked. Tap a company to add it to your stack.</p>
+    <div class="panel"><div class="league" id="league"></div></div>
+  </section>
+
+  <section class="wrap stack" aria-labelledby="drv-h">
+    <h2 id="drv-h">When causes get stated</h2>
+    <div class="grid2" id="drivers"></div>
+  </section>
+
+  <section class="wrap stack" aria-labelledby="sys-h">
+    <h2 id="sys-h">How well can a model read these updates?</h2>
+    <p class="read" id="sysnote"></p>
+    <div class="panel tablewrap"><table id="systems"></table></div>
+  </section>
+
+  <section class="wrap stack" aria-labelledby="how-h">
+    <h2 id="how-h">How to read these numbers</h2>
+    <div class="panel">
+      <dl>
+        <dt>Cause stated</dt><dd>An update says why the incident happened. Describing impact (“elevated errors”), fixes (“we rolled back a change”) or saying “the issue has been identified” does not count.</dd>
+        <dt>Internal / external</dt><dd>Who the stated cause points at: the company’s own systems and changes, or a third party such as a cloud host, carrier, payment partner, customer, attacker, power or fibre. Causes that name both are counted as external here, so external shares per company run a few points high.</dd>
+        <dt>Specificity</dt><dd>1 names only a category (“an upstream provider”). 2 names a component or party (“our Redis cluster”, “an AWS outage”). 3 gives mechanism and trigger (“a migration exhausted the connection pool”).</dd>
+        <dt>Claims known</dt><dd>The incident says the root cause is identified but never says what it is.</dd>
+        <dt>What this is not</dt><dd>A measure of honesty or reliability. Not explaining a cause during an incident is often good practice, and some companies explain later in postmortems. We measure what the status page says.</dd>
+        <dt>Where the numbers come from</dt><dd>Company figures come from a sentence-level model applied to every incident. 910 incidents were labelled by an AI annotator (Claude) following a written guide and spot-checked by the team; the model was tested on 120 of them it never saw.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+
+<script>
+const D = /*__DATA__*/null;
+const C = D.companies;
+const pct = (x, d = 0) => x == null ? "–" : (100 * x).toFixed(d) + "%";
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) e.append(k); return e; };
+const store = { get() { try { return JSON.parse(localStorage.getItem("stack") || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem("stack", JSON.stringify(v)); } catch (e) {} } };
+let picked = new Set(store.get() || D.presets["Typical SaaS startup"]);
+
+function band(r) { return r >= 0.7 ? "almost always says what caused an outage" : r >= 0.4 ? "often says what caused an outage" : r >= 0.2 ? "sometimes says what caused an outage" : "rarely says what caused an outage"; }
+function read(c) {
+  const s = [`${c.name} ${band(c.rate)} (${pct(c.rate)} of ${c.n} incidents).`];
+  if (c.stated >= 5 && c.external != null) s.push(c.external >= 0.6 ? "When it does, it usually points at a third party such as a provider, carrier or partner." : c.external <= 0.35 ? "When it does, it usually owns the cause." : "When it does, causes are split between its own systems and third parties.");
+  if (c.spec && c.stated >= 5) { if (c.spec["3"] >= 0.35) s.push("Explanations often include the mechanism and what triggered it."); else if (c.spec["1"] >= 0.4) s.push("Explanations are often only a category, such as “an upstream issue”."); }
+  if (c.known_unstated >= 0.1) s.push(`In ${pct(c.known_unstated)} of incidents it says the root cause is known without saying what it is.`);
+  if (c.edited_late >= 0.5) s.push("Most incidents are updated afterwards with a written summary, so check back after it resolves.");
+  if (c.rate < 0.2) s.push("Expect to learn little from the status page itself; ask your account contact or watch for a postmortem.");
+  return s.join(" ");
+}
+
+function stats() {
+  const h = D.headline, box = document.getElementById("stats");
+  const tiles = [[pct(h.rate), "of incidents state a cause", `95% interval ${pct(h.ci[0])}–${pct(h.ci[1])}`],
+                 [pct(h.external), "of stated causes point at a third party", `internal: ${pct(h.internal)}`],
+                 [pct(h.spec3), "of stated causes give mechanism and trigger", `category only: ${pct(h.spec1)}`],
+                 [pct(h.known_unstated), "say the cause is known but never say it", "“We have identified the root cause.”"]];
+  for (const [b, c, s] of tiles) box.append(el("div", { class: "stat" }, el("div", { class: "big num" }, b), el("div", { class: "cap" }, c), el("div", { class: "src" }, s)));
+  document.getElementById("scope").textContent = `${D.companies_total} status pages · Dec 2023 – Nov 2026 · ${D.generated.analysable.toLocaleString()} incidents`;
+}
+
+function picker() {
+  const pre = document.getElementById("presets");
+  for (const [name, ids] of Object.entries(D.presets)) { const b = el("button", { class: "preset", type: "button" }, name); b.onclick = () => { picked = new Set(ids); update(); }; pre.append(b); }
+  const cats = {};
+  for (const [id, c] of Object.entries(C)) (cats[c.category] ||= []).push(id);
+  const box = document.getElementById("picker");
+  for (const cat of Object.keys(cats).sort()) {
+    const chips = el("div", { class: "chips" });
+    for (const id of cats[cat].sort((a, b) => C[a].name.localeCompare(C[b].name))) {
+      const b = el("button", { class: "chip", type: "button", "data-id": id, "aria-pressed": "false" }, el("i", { class: "dot", "aria-hidden": "true" }), C[id].name);
+      b.onclick = () => { picked.has(id) ? picked.delete(id) : picked.add(id); update(); };
+      chips.append(b);
+    }
+    box.append(el("div", { class: "cat" }, el("div", { class: "eyebrow" }, cat), chips));
+  }
+  document.getElementById("clear").onclick = () => { picked = new Set(); update(); };
+}
+
+function meterRow(label, v, ci) {
+  const m = el("div", { class: "meter", role: "img", "aria-label": `${label} ${pct(v)}` }, el("div", { class: "fill", style: `width:${100 * v}%` }));
+  if (ci) m.append(el("div", { class: "ci", style: `left:${100 * ci[0]}%;width:${100 * (ci[1] - ci[0])}%` }));
+  return el("div", { class: "row" }, el("span", { class: "lab" }, label), m, el("span", { class: "val" }, pct(v)));
+}
+
+function card(id) {
+  const c = C[id];
+  const head = el("div", { class: "head" }, el("h3", {}, c.name), el("span", { class: "tag num" }, `${c.n} incidents`));
+  if (c.short) head.append(el("span", { class: "tag warn" }, c.short));
+  if (c.sampled) head.append(el("span", { class: "tag" }, `${pct(c.sampled)} sample of history`));
+  const left = el("div", { class: "stack", style: "gap:10px" }, head, el("p", { class: "read" }, read(c)));
+  const right = el("div", { class: "stack", style: "gap:9px;align-content:start" }, meterRow("Cause stated", c.rate, c.ci));
+  if (c.stated >= 3) {
+    const sp = el("div", { class: "split", role: "img", "aria-label": `internal ${pct(c.internal)}, external ${pct(c.external)}` },
+      el("i", { style: `width:${100 * c.internal}%;background:var(--internal)` }), el("i", { style: `width:${100 * c.external}%;background:var(--external)` }), el("i", { style: `flex:1;background:var(--other)` }));
+    right.append(el("div", { class: "row" }, el("span", { class: "lab" }, "Who is responsible"), sp, el("span", { class: "val" }, "")),
+      el("div", { class: "legend" }, el("span", { style: "--c:var(--internal)" }, `Internal ${pct(c.internal)}`), el("span", { style: "--c:var(--external)" }, `External ${pct(c.external)}`), el("span", { style: "--c:var(--other)" }, `Unclear ${pct(Math.max(0, 1 - c.internal - c.external))}`)),
+      meterRow("Mechanism + trigger", c.spec["3"]));
+  } else right.append(el("p", { class: "read" }, "Too few stated causes to describe who is responsible."));
+  const ex = el("div", { class: "ex" });
+  for (const e of c.examples) ex.append(el("div", { class: "quote" + (e.stated ? " stated" : "") }, el("div", { class: "meta" }, `${e.date} · ${e.stated ? "cause stated" : "no cause stated"}`), el("div", { class: "t" }, e.title), el("q", {}, e.quote)));
+  return el("article", { class: "card" }, left, right, el("details", {}, el("summary", {}, "Example updates"), ex));
+}
+
+function update() {
+  store.set([...picked]);
+  for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", picked.has(b.dataset.id));
+  for (const b of document.querySelectorAll(".league button")) b.setAttribute("aria-pressed", picked.has(b.dataset.id));
+  const ids = [...picked].filter(id => C[id]).sort((a, b) => C[b].rate - C[a].rate);
+  const sum = document.getElementById("summary"), cards = document.getElementById("cards");
+  sum.replaceChildren(); cards.replaceChildren();
+  if (!ids.length) { sum.append(el("div", { class: "empty" }, "Pick a preset or some services above to see what their status pages usually tell you.")); return; }
+  const avg = ids.reduce((s, id) => s + C[id].rate, 0) / ids.length;
+  const best = C[ids[0]], worst = C[ids[ids.length - 1]];
+  const lines = [el("div", { class: "eyebrow" }, `${ids.length} service${ids.length > 1 ? "s" : ""} selected`),
+    el("div", { class: "big" }, `About ${Math.round(avg * 10)} in 10 of their incidents say why.`)];
+  if (ids.length > 1) lines.push(el("p", { class: "read" }, `${best.name} explains most often (${pct(best.rate)}); ${worst.name} least often (${pct(worst.rate)}). The average across all ${D.companies_total} pages is ${pct(D.headline.rate)}.`));
+  sum.append(el("div", { class: "summary" }, ...lines));
+  for (const id of ids) cards.append(card(id));
+}
+
+function league() {
+  const box = document.getElementById("league");
+  const ids = Object.keys(C).sort((a, b) => C[b].rate - C[a].rate);
+  for (const id of ids) {
+    const c = C[id];
+    const m = el("div", { class: "meter" }, el("div", { class: "fill", style: `width:${100 * c.rate}%` }), el("div", { class: "ci", style: `left:${100 * c.ci[0]}%;width:${100 * (c.ci[1] - c.ci[0])}%` }));
+    const nm = el("span", { class: "nm" }, c.name + (c.short || c.n < 30 ? " *" : ""));
+    const b = el("button", { type: "button", "data-id": id, "aria-pressed": "false", "aria-label": `${c.name}: ${pct(c.rate)} state a cause. Toggle in your stack.` }, nm, m, el("span", { class: "val mono num", style: "text-align:right;font-size:.85rem" }, pct(c.rate)));
+    b.onclick = () => { picked.has(id) ? picked.delete(id) : picked.add(id); update(); };
+    box.append(b);
+  }
+  box.append(el("p", { class: "read", style: "margin-top:6px;font-size:.82rem" }, "* Short history or fewer than 30 incidents: shown for completeness, not comparable."));
+}
+
+function drivers() {
+  const box = document.getElementById("drivers"), d = D.drivers;
+  const panel = (title, rows, note) => { const p = el("div", { class: "panel" }, el("h3", {}, title)); for (const [k, v] of rows) p.append(meterRow(k, v)); if (note) p.append(el("p", { class: "read", style: "font-size:.85rem" }, note)); return p; };
+  box.append(panel("By number of updates", Object.entries(d.updates).map(([k, v]) => [k === "1" ? "1 update" : `${k} updates`, v]), "Long, closely followed incidents explain more often."),
+             panel("By declared impact", Object.entries(d.impact).map(([k, v]) => [k[0].toUpperCase() + k.slice(1), v]), "Critical incidents explain most often, though company habits matter more."),
+             panel("Edited after the fact", [["Edited ≥ 1 hour later", d.edited], ["Not edited", d.not_edited]], "Many explanations arrive in a summary added after the incident resolved."));
+}
+
+function systems() {
+  const t = document.getElementById("systems");
+  t.append(el("thead", {}, el("tr", {}, el("th", {}, "System"), el("th", {}, "Cause stated (κ)"), el("th", {}, "Who (κ)"), el("th", {}, "How specific (weighted κ)"))));
+  const tb = el("tbody");
+  D.systems.forEach((s, i) => {
+    const cell = v => el("td", { class: "k" }, v == null ? "–" : (() => { const f = el("span"); f.append(el("span", { class: "kbar", style: `width:${Math.max(0, v) * 90}px` }), v.toFixed(2)); return f; })());
+    tb.append(el("tr", { class: i === 0 ? "best" : "" }, el("td", {}, s.name), cell(s.disclosure), cell(s.locus), cell(s.spec)));
+  });
+  t.append(tb);
+  const cv = D.cv || {};
+  document.getElementById("sysnote").textContent = `Agreement with ${D.test_n} held-out labelled incidents (κ: 1 is perfect, 0 is chance). Models were trained on ${D.dev_n} others.` +
+    (cv.disclosure ? ` Testing the best model on all 910 labelled incidents in turn gives κ ${cv.disclosure.toFixed(2)} for cause stated, ${cv.locus.toFixed(2)} for who, and weighted κ ${D.cv_spec_qwk.toFixed(2)} for specificity.` : "");
+}
+
+stats(); picker(); league(); drivers(); systems(); update();
+document.getElementById("foot").textContent = "Data: public status pages, collected 24 November 2026. Labels: AI-generated (Claude) under a written guide, spot-checked by the team. Measures wording, not honesty. Short excerpts only; each incident belongs to its company.";
+</script>
