@@ -73,6 +73,17 @@ def ai_test():
     return ai(("locked_test",))
 
 
+def ai_rest():
+    """AI labels for the 4,060 analysable incidents outside the sampled sets (data/labels/rest_ai.json)."""
+    p = DATA_DIR / "labels" / "rest_ai.json"
+    return json.loads(p.read_text(encoding="utf-8"))["labels"] if p.exists() else {}
+
+
+def ai_all():
+    """Every AI label: the 910 sampled/silver labels plus the rest of the dataset."""
+    return {**ai_rest(), **ai_dev(), **ai_test()}
+
+
 def get_labels(source):
     lab = silver() if source == "silver" else ai_dev() if source == "ai" else human()
     if not lab:

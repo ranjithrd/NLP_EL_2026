@@ -65,7 +65,7 @@ def main():
         st = [i for i in ids if pop[i]["cause_stated"]]
         k, n = len(st), len(ids)
         lo, hi = wilson(k, n)
-        known = sum(v3.classify_incident(inc[i])["claims_known_unstated"] for i in ids if not pop[i]["cause_stated"])
+        known = sum((pop[i]["claims_known_unstated"] if "claims_known_unstated" in pop[i] else v3.classify_incident(inc[i])["claims_known_unstated"]) for i in ids if not pop[i]["cause_stated"])
         years = {}
         for y in (2024, 2025, 2026):
             yi = [i for i in ids if inc[i]["year"] == y]
@@ -73,9 +73,9 @@ def main():
                 years[str(y)] = round(sum(pop[i]["cause_stated"] for i in yi) / len(yi), 3)
         loc = Counter(pop[i]["locus"] for i in st)
         spec = Counter(pop[i]["specificity"] for i in st)
-        # examples: up to 3 with a cause (most confident, most recent first), 1 without
+        # examples: up to 3 labelled as stating a cause where the model also found the cause sentence (most recent first), 1 without
         ex = []
-        for i in sorted(st, key=lambda i: inc[i]["created_at"], reverse=True)[:3]:
+        for i in sorted((i for i in st if pop[i].get("top_key")), key=lambda i: inc[i]["created_at"], reverse=True)[:3]:
             x = inc[i]
             ex.append({"date": x["created_at"][:10], "title": clip(x["title"], 110), "quote": clip(sentence(x, pop[i]["top_key"])), "stated": True,
                        "locus": pop[i]["locus"], "spec": pop[i]["specificity"]})

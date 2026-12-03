@@ -1,7 +1,7 @@
 # Project context: "We've Identified the Issue"
 
 > Living handoff for anyone (or any agent) working on this project, including the presentation.
-> **Numbers regenerated: 2026-12-03** by `python -m src.evaluation.build_context`. Do not hand-edit the numbers block.
+> **Numbers regenerated: 2026-12-04** by `python -m src.evaluation.build_context`. Do not hand-edit the numbers block.
 > Full write-up: [docs/report_draft.md](docs/report_draft.md). Charts: `results/figures/`.
 
 ## Read this first
@@ -32,21 +32,24 @@ Cloud providers post live updates during outages. From the text alone we measure
 
 5,990 incidents collected → 5,951 unplanned and user-impacting → **4,970 analysable** after removing 981 near-duplicate templates. 35 companies, Dec 2023 – Nov 2026. Common-cause days found automatically: 2025-06-12 gcp (4 companies); 2025-10-20 aws (8 companies).
 
-Labels: **910 AI-labelled incidents** (Claude; dev 790 = silver 200 + pilot 30 + agreement 160 + main 400; held-out test 120).
+Labels: **all 4,970 analysable incidents are AI-labelled** (Claude). 910 of them form the model-building sample (dev 790 = silver 200 + pilot 30 + agreement 160 + main 400; held-out test 120); the other 4,060 were labelled afterwards and are used for population figures and an out-of-sample check.
 Team spot checks: 13 incidents, 100.0% fully agreed with the AI label.
 
 ### RQ1: how often is a cause stated?
 
 | Estimate | Cause stated | 95% CI |
 | --- | --- | --- |
-| **Labels only, weighted, n = 899 (headline)** | **32.3%** | 29.8–34.9% |
-| Best model on all 4,970 incidents (sentence pipeline) | 31.6% | 30.3–32.9% |
+| Weighted sample of 899 labels | 32.3% | 29.8–34.9% |
+| **All 4,970 incidents, AI labels (headline)** | **31.8%** | 30.5–33.1% |
+| Best model on all incidents (sentence pipeline) | 31.6% | 30.3–32.9% |
 | Prediction-powered, corrected on held-out 120 | 33.7% | 28.3–39.8% |
 
-About **two in three incidents never say why**. Excluding GitHub: 23.2%. Claims the cause is known but never states it: 11.1% of all incidents (16.4% of the silent ones).
+About **two in three incidents never say why**. Excluding GitHub: 23.1%. Claims the cause is known but never states it: 11.1% of all incidents (16.4% of the silent ones).
 
-### RQ2–3: who is responsible, and how specific? (weighted labels)
+### RQ2–3: who is responsible, and how specific? (all AI labels)
 
+When a cause is stated: internal 48.9%, external 45.1%, mixed 0.3%, unclear 5.7%. Specificity: level 1 34.4%, level 2 49.5%, level 3 16.2%.
+Weighted 910-label sample, for comparison:
 When a cause is stated: internal 45.1%, external 50.5%, mixed 0.4%, unclear 4.0%. Specificity: level 1 27.9%, level 2 47.3%, level 3 24.8%. Hedged: 9.9%.
 External causes by type (counts): {'infrastructure': 43, 'vendor': 136, 'environment': 4, 'customer': 3, 'dependency': 10, 'affiliate': 3, 'attack': 1}. Mixed and unclear are too rare to model.
 
@@ -70,46 +73,48 @@ External causes by type (counts): {'infrastructure': 43, 'vendor': 136, 'environ
 
 **Cross-validated over all 910 labels (preferred figures):** sentence pipeline κ 0.77 [0.72–0.81] cause stated, κ 0.71 who, weighted κ 0.74 specificity.
 
+**Out-of-sample check on the 4,060 later-labelled incidents** (pipeline trained only on the 910): κ 0.76 [0.73–0.78] cause stated, κ 0.69 who, weighted κ 0.72 specificity; cause rate 28.7% by labels vs 28.4% by the pipeline.
+
 Best: **sentence pipeline (±1 context)**; it beats rules v3 (McNemar p = 0.035); vs DistilBERT p = 0.10, TF-IDF p = 0.06.
 Generalisation (TF-IDF on dev): grouped CV κ 0.71, unseen company κ 0.55, later time period κ 0.70. Calibration ECE 0.072.
 
-### Companies (sentence pipeline on all incidents; ranked = ≥30 incidents and three-year history)
+### Companies (AI labels on every incident; ranked = ≥30 incidents and three-year history)
 
 | Company | Cause stated | 95% CI | External share of stated | Mean specificity |
 | --- | --- | --- | --- | --- |
-| snowflake | 158/159 = 99.4% | 96.5–99.9% | 23.4% | 2.19 |
-| github | 555/601 = 92.3% | 89.9–94.2% | 21.1% | 2.64 |
-| stripe | 95/178 = 53.4% | 46.1–60.6% | 95.8% | 1.87 |
-| circleci | 67/230 = 29.1% | 23.6–35.3% | 74.6% | 1.85 |
-| linode | 71/267 = 26.6% | 21.6–32.2% | 77.5% | 1.77 |
-| render | 55/208 = 26.4% | 20.9–32.8% | 74.6% | 1.73 |
-| elastic | 54/216 = 25.0% | 19.7–31.2% | 72.2% | 1.98 |
-| coinbase | 41/170 = 24.1% | 18.3–31.1% | 97.6% | 1.68 |
-| mongodb | 47/206 = 22.8% | 17.6–29.0% | 76.6% | 1.98 |
-| jira | 53/242 = 21.9% | 17.2–27.5% | 30.2% | 2.38 |
-| digitalocean | 67/332 = 20.2% | 16.2–24.8% | 68.7% | 1.78 |
-| figma | 9/47 = 19.1% | 10.4–32.5% | 77.8% | 1.78 |
-| netlify | 40/210 = 19.1% | 14.3–24.9% | 70.0% | 1.77 |
-| mailgun | 9/51 = 17.6% | 9.6–30.2% | 66.7% | 1.67 |
-| discord | 25/147 = 17.0% | 11.8–23.9% | 68.0% | 1.6 |
-| bitbucket | 13/81 = 16.1% | 9.6–25.6% | 46.2% | 2.15 |
-| segment | 18/118 = 15.2% | 9.9–22.8% | 83.3% | 1.94 |
-| trello | 7/47 = 14.9% | 7.4–27.7% | 57.1% | 2.14 |
-| zoom | 35/244 = 14.3% | 10.5–19.3% | 97.1% | 1.34 |
-| vercel | 47/331 = 14.2% | 10.8–18.4% | 61.7% | 2.0 |
-| newrelic | 8/77 = 10.4% | 5.4–19.2% | 87.5% | 1.75 |
-| dropbox | 4/50 = 8.0% | 3.1–18.8% | 100.0% | 1.75 |
-| twilio | 8/186 = 4.3% | 2.2–8.3% | 75.0% | 2.25 |
-| anthropic | 7/188 = 3.7% | 1.8–7.5% | 57.1% | 2.29 |
-| reddit | 1/49 = 2.0% | 0.4–10.7% | 100.0% | 2.0 |
+| github | 569/601 = 94.7% | 92.6–96.2% | 19.3% | 2.19 |
+| snowflake | 145/159 = 91.2% | 85.8–94.7% | 22.8% | 1.74 |
+| stripe | 98/178 = 55.1% | 47.7–62.2% | 99.0% | 1.55 |
+| mongodb | 69/206 = 33.5% | 27.4–40.2% | 72.5% | 1.74 |
+| circleci | 71/230 = 30.9% | 25.2–37.1% | 57.8% | 1.52 |
+| elastic | 57/216 = 26.4% | 21.0–32.6% | 66.7% | 1.81 |
+| render | 54/208 = 26.0% | 20.5–32.3% | 66.7% | 1.44 |
+| mailgun | 12/51 = 23.5% | 14.0–36.8% | 58.3% | 1.83 |
+| linode | 58/267 = 21.7% | 17.2–27.1% | 51.7% | 1.5 |
+| figma | 10/47 = 21.3% | 12.0–34.9% | 80.0% | 1.6 |
+| segment | 25/118 = 21.2% | 14.8–29.4% | 76.0% | 1.8 |
+| coinbase | 35/170 = 20.6% | 15.2–27.3% | 97.1% | 1.51 |
+| discord | 30/147 = 20.4% | 14.7–27.6% | 43.3% | 1.5 |
+| digitalocean | 62/332 = 18.7% | 14.8–23.2% | 51.6% | 1.55 |
+| netlify | 38/210 = 18.1% | 13.5–23.9% | 63.2% | 1.45 |
+| bitbucket | 14/81 = 17.3% | 10.6–27.0% | 28.6% | 1.57 |
+| jira | 41/242 = 16.9% | 12.7–22.2% | 34.2% | 1.76 |
+| vercel | 49/331 = 14.8% | 11.4–19.0% | 69.4% | 1.65 |
+| newrelic | 9/77 = 11.7% | 6.3–20.8% | 88.9% | 1.22 |
+| zoom | 27/244 = 11.1% | 7.7–15.6% | 96.3% | 1.22 |
+| trello | 4/47 = 8.5% | 3.4–19.9% | 50.0% | 1.75 |
+| dropbox | 4/50 = 8.0% | 3.1–18.8% | 75.0% | 2.0 |
+| twilio | 9/186 = 4.8% | 2.6–8.9% | 66.7% | 1.67 |
+| reddit | 2/49 = 4.1% | 1.1–13.7% | 50.0% | 2.0 |
+| anthropic | 6/188 = 3.2% | 1.5–6.8% | 16.7% | 1.5 |
 
-Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after Holm correction.
+Median company 20.4% (range 3.2%–94.7%). 108 of 300 company pairs differ after Holm correction.
 
 ### Drivers and timing
 
-- Updates: 1: 28.1%, 2-3: 24.0%, 4-6: 34.1%, 7+: 57.0%. Impact: none: 25.3%, minor: 32.6%, major: 31.7%, critical: 47.7%.
-- Year, excluding GitHub: 2024: 20.8%, 2025: 24.5%, 2026: 24.3%.
-- Updates edited ≥1 h after posting: cause stated in 78.3% vs 23.0%. With company fixed effects the odds ratio is 2.09 [1.103–3.959], p = 0.0238. Longer incidents also state causes more (OR 1.112 per log-minute).
+- Updates: 1: 28.5%, 2-3: 25.2%, 4-6: 33.7%, 7+: 54.5%. Impact: none: 25.7%, minor: 33.2%, major: 31.7%, critical: 42.7%.
+- Year, excluding GitHub: 2024: 19.6%, 2025: 24.2%, 2026: 25.6%.
+- Updates edited ≥1 h after posting: cause stated in 78.2% vs 23.2%. With company fixed effects the odds ratio is 1.559 [0.788–3.084], p = 0.2021. Longer incidents also state causes more (OR 1.117 per log-minute).
 - Blog postmortems for silent incidents: Cloudflare 0/27, Stripe 0/21, GitHub 1/4. Silence on the status page is rarely explained elsewhere.
 
 <!-- numbers:end -->
@@ -127,7 +132,8 @@ Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after 
 
 - Labels come from one AI annotator; the same model wrote the rules. No human inter-annotator agreement exists. The only human validation is a small spot check (13 incidents, all agreed), too small to bound the error rate tightly.
 - Automatic cause spans partly mirror the rules, which may flatter the sentence pipeline.
-- The sentence pipeline over-calls "mixed" on the full population (≈10% vs 0.4% in labels); use the weighted label shares for who-and-how-specific claims.
+- All population figures now come from AI labels on every incident, not from the model. The sentence pipeline over-calls "mixed" (≈10% vs 0.3% in labels), so its who-is-responsible shares are not used.
+- Every label is AI-generated (Claude); the team spot-checked 13 and agreed with all. Treat agreement figures as agreement with the AI annotator.
 - Short histories for nine companies (shown, not ranked). Statuspage-heavy sample. English only. Edited updates show only their final wording.
 - Wording is not truth.
 
@@ -143,7 +149,7 @@ Median company 19.1% (range 2.0%–99.4%). 98 of 300 company pairs differ after 
 | Charts | Done (`results/figures/`) |
 | Report draft | Done (`docs/report_draft.md`); needs your names, course details and a final read |
 | Results explorer web app | Done (`webapp/index.html`, rebuild with `python -m src.webapp.build`) |
-| Labelling the remaining ~4,000 incidents | In progress (last step; optional) |
+| Labelling the remaining 4,060 incidents | Done: all 4,970 AI-labelled; out-of-sample check κ 0.76 |
 | Data licence and right-of-reply decisions | To decide (`docs/datasheet.md`) |
 
 ## Where things are

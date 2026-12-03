@@ -45,7 +45,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     f = json.loads((R / "final_eval.json").read_text())
     pop, ws = f["population"], f["weighted_shares"]
-    note = "Labels: AI-generated (Claude), team spot-checked. Population figures: sentence pipeline on 4,970 incidents."
+    note = "Labels: AI-generated (Claude), team spot-checked. Population figures: AI labels on all 4,970 incidents."
 
     # 1 companies
     C = sorted(((c, v) for c, v in pop["companies"].items() if v["ranked"]), key=lambda z: z[1]["rate"])[::-1]
@@ -70,7 +70,7 @@ def main():
 
     # 3 who and how specific
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 3.4))
-    lg = ws["locus_given_cause"]
+    lg = pop["locus_given_cause"]
     parts = [("Internal", lg["internal"], BLUE), ("External", lg["external"], ORANGE), ("Unclear or mixed", lg["unclear"] + lg["mixed"], AQUA)]
     left = 0
     for name, v, col in parts:
@@ -82,14 +82,14 @@ def main():
         left += v
     a1.set_xlim(0, 1.22); a1.set_yticks([]); a1.set_xticks([]); a1.spines["left"].set_visible(False); a1.spines["bottom"].set_visible(False)
     a1.set_title("When a cause is stated, who is responsible?", loc="left", fontsize=11, color=INK)
-    sg = ws["specificity_given_cause"]
+    sg = pop["specificity_given_cause"]
     lab = ["1\ncategory only", "2\nnamed component", "3\nmechanism + trigger"]
     a2.bar(lab, [sg["1"], sg["2"], sg["3"]], color=SEQ, edgecolor=SURF, linewidth=2, width=0.6)
     for k, v in enumerate([sg["1"], sg["2"], sg["3"]]):
         a2.text(k, v + 0.01, f"{v:.0%}", ha="center", fontsize=9, color=INK)
     a2.set_ylim(0, 0.62); a2.set_yticks([]); a2.spines["left"].set_visible(False)
     a2.set_title("How specific are stated causes?", loc="left", fontsize=11, color=INK)
-    save(fig, "who_and_how_specific.png", "Weighted shares from 910 AI-labelled incidents (sampling weights applied).")
+    save(fig, "who_and_how_specific.png", "Shares across all 4,970 AI-labelled incidents (Claude, team spot-checked).")
 
     # 4 drivers
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.4))

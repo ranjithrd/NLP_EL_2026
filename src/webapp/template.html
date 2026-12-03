@@ -175,7 +175,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
         <dt>Specificity</dt><dd>1 names only a category (“an upstream provider”). 2 names a component or party (“our Redis cluster”, “an AWS outage”). 3 gives mechanism and trigger (“a migration exhausted the connection pool”).</dd>
         <dt>Claims known</dt><dd>The incident says the root cause is identified but never says what it is.</dd>
         <dt>What this is not</dt><dd>A measure of honesty or reliability. Not explaining a cause during an incident is often good practice, and some companies explain later in postmortems. We measure what the status page says.</dd>
-        <dt>Where the numbers come from</dt><dd>Company figures come from a sentence-level model applied to every incident. 910 incidents were labelled by an AI annotator (Claude) following a written guide and spot-checked by the team; the model was tested on 120 of them it never saw.</dd>
+        <dt>Where the numbers come from</dt><dd>Every one of the 4,970 incidents was labelled by an AI annotator (Claude) following a written guide; the team spot-checked a sample and agreed with all of it. Company figures count those labels directly. A sentence-level model built from 910 of the labels agrees with the other 4,060 at κ 0.76, so the labels and the model tell the same story.</dd>
       </dl>
     </div>
   </section>

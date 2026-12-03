@@ -1,7 +1,7 @@
 # "We've Identified the Issue"
 
 Measuring cause disclosure and responsibility attribution in cloud status-page incidents.
-Status, results and caveats: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Report draft: [docs/report_draft.md](docs/report_draft.md). Label rules: [docs/annotation_guide_v2.md](docs/annotation_guide_v2.md).
+All 4,970 analysable incidents carry AI labels (Claude, team spot-checked): 910 sampled for model building in `data/labels/*_ai.json` and `silver_llm.json`, the other 4,060 in `data/labels/rest_ai.json`. Status, results and caveats: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Report draft: [docs/report_draft.md](docs/report_draft.md). Label rules: [docs/annotation_guide_v2.md](docs/annotation_guide_v2.md).
 
 ## Setup (macOS, Linux or Windows)
 

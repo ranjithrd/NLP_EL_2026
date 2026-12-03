@@ -20,15 +20,18 @@ def main():
     F, P, W = fn["funnel"], f["population"], f["weighted_shares"]
     o = ["### Dataset", "", f"{F['raw']:,} incidents collected → {F['unplanned_user_impacting']:,} unplanned and user-impacting → **{F['analysable']:,} analysable** after removing {F['drop_templated_near_duplicates']} near-duplicate templates. "
          f"{fn['companies']} companies, Dec 2023 – Nov 2026. Common-cause days found automatically: " + "; ".join(fn["common_cause_days"]) + ".", "",
-         f"Labels: **910 AI-labelled incidents** (Claude; dev {f['dev_n']} = silver 200 + pilot 30 + agreement 160 + main 400; held-out test {f['test_n']}).",
+         f"Labels: **all {F['analysable']:,} analysable incidents are AI-labelled** (Claude). 910 of them form the model-building sample (dev {f['dev_n']} = silver 200 + pilot 30 + agreement 160 + main 400; held-out test {f['test_n']}); the other {f['pipeline_vs_rest_labels']['n']:,} were labelled afterwards and are used for population figures and an out-of-sample check.",
          (f"Team spot checks: {sc['n']} incidents, {pc(sc['fully_agreed'])} fully agreed with the AI label." if sc else "Team spot checks: **not done yet** (run `python -m src.annotation.app --annotator A --spotcheck 30`)."), ""]
     pv = f["prevalence"]
     o += ["### RQ1: how often is a cause stated?", "", "| Estimate | Cause stated | 95% CI |", "| --- | --- | --- |",
-          f"| **Labels only, weighted, n = {pv['rules v3, all 910 labels']['n_labelled']} (headline)** | **{pc(pv['rules v3, all 910 labels']['labels_only']['est'])}** | {ci(pv['rules v3, all 910 labels']['labels_only']['ci95'])} |",
-          f"| Best model on all 4,970 incidents (sentence pipeline) | {pc(P['overall']['rate'])} | {ci(P['overall']['ci95'])} |",
+          f"| Weighted sample of {pv['rules v3, all 910 labels']['n_labelled']} labels | {pc(pv['rules v3, all 910 labels']['labels_only']['est'])} | {ci(pv['rules v3, all 910 labels']['labels_only']['ci95'])} |",
+          f"| **All {P['overall']['n']:,} incidents, AI labels (headline)** | **{pc(P['overall']['rate'])}** | {ci(P['overall']['ci95'])} |",
+          f"| Best model on all incidents (sentence pipeline) | {pc(f['population_pipeline']['overall']['rate'])} | {ci(f['population_pipeline']['overall']['ci95'])} |",
           f"| Prediction-powered, corrected on held-out 120 | {pc(pv['sentence pipeline trained on dev, corrected on locked test only']['prediction_powered']['est'])} | {ci(pv['sentence pipeline trained on dev, corrected on locked test only']['prediction_powered']['ci95'])} |", "",
           f"About **two in three incidents never say why**. Excluding GitHub: {pc(P['excluding_github']['rate'])}. Claims the cause is known but never states it: {pc(W['claims_known_unstated'])} of all incidents ({pc(W['claims_known_among_no_cause'])} of the silent ones).", "",
-          "### RQ2–3: who is responsible, and how specific? (weighted labels)", "",
+          "### RQ2–3: who is responsible, and how specific? (all AI labels)", "",
+          "When a cause is stated: " + ", ".join(f"{k} {pc(v)}" for k, v in P["locus_given_cause"].items()) + ". Specificity: " + ", ".join(f"level {k} {pc(v)}" for k, v in P["specificity_given_cause"].items()) + ".",
+          "Weighted 910-label sample, for comparison:",
           "When a cause is stated: " + ", ".join(f"{k} {pc(v)}" for k, v in W["locus_given_cause"].items()) + ". Specificity: " + ", ".join(f"level {k} {pc(v)}" for k, v in W["specificity_given_cause"].items()) + f". Hedged: {pc(W['hedged_given_cause'])}.",
           f"External causes by type (counts): {W['external_subtypes']}. Mixed and unclear are too rare to model.", "",
           "### Systems on the held-out 120 (agreement with AI labels)", "", "| System | Cause stated κ [95% CI] | Who κ | How specific QWK |", "| --- | --- | --- | --- |"]
@@ -42,9 +45,11 @@ def main():
     cvv = f.get("cv_all_910_sentence_pipeline")
     if cvv:
         o += ["", f"**Cross-validated over all 910 labels (preferred figures):** sentence pipeline κ {cvv['disclosure']['kappa']:.2f} [{cvv['disclosure']['kappa_ci95'][0]:.2f}–{cvv['disclosure']['kappa_ci95'][1]:.2f}] cause stated, κ {cvv['locus']['kappa']:.2f} who, weighted κ {cvv['specificity']['qwk']:.2f} specificity."]
+    pr = f["pipeline_vs_rest_labels"]
+    o += ["", f"**Out-of-sample check on the {pr['n']:,} later-labelled incidents** (pipeline trained only on the 910): κ {pr['disclosure']['kappa']:.2f} [{pr['disclosure']['kappa_ci95'][0]:.2f}–{pr['disclosure']['kappa_ci95'][1]:.2f}] cause stated, κ {pr['locus']['kappa']:.2f} who, weighted κ {pr['specificity']['qwk']:.2f} specificity; cause rate {pc(pr['label_rate'])} by labels vs {pc(pr['pipeline_rate'])} by the pipeline."]
     o += ["", f"Best: **{f['best_disclosure_system']}**; it beats rules v3 (McNemar p = {f['mcnemar_vs_best']['rules v3']['p_exact']:.3f}); vs DistilBERT p = {f['mcnemar_vs_best']['DistilBERT fine-tuned']['p_exact']:.2f}, TF-IDF p = {f['mcnemar_vs_best']['TF-IDF + LR (company masked)']['p_exact']:.2f}.",
           f"Generalisation (TF-IDF on dev): grouped CV κ {g['grouped_5fold']['kappa']:.2f}, unseen company κ {g['leave_one_company_out']['kappa']:.2f}, later time period κ {g['time_split']['kappa']:.2f}. Calibration ECE {f['calibration_tfidf_test']['ece']:.3f}.", "",
-          "### Companies (sentence pipeline on all incidents; ranked = ≥30 incidents and three-year history)", "", "| Company | Cause stated | 95% CI | External share of stated | Mean specificity |", "| --- | --- | --- | --- | --- |"]
+          "### Companies (AI labels on every incident; ranked = ≥30 incidents and three-year history)", "", "| Company | Cause stated | 95% CI | External share of stated | Mean specificity |", "| --- | --- | --- | --- | --- |"]
     for c, v in sorted(P["companies"].items(), key=lambda z: -z[1]["rate"]):
         if v["ranked"]:
             o.append(f"| {c} | {v['k']}/{v['n']} = {pc(v['rate'])} | {ci(v['ci95'])} | {pc(v['external_share_of_stated']) if v['external_share_of_stated'] is not None else '–'} | {v['mean_specificity_of_stated']} |")

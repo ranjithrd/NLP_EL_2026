@@ -83,12 +83,12 @@ def prevalence(inc, lab, pop_pred, lab_pred):
 SHORT = {"cloudflare", "docker", "plaid", "openai", "supabase", "flyio", "hashicorp", "slack", "googlecloud"}
 
 
-def population(inc, reps, pop):
+def population(inc, reps, pop, system="sentence pipeline trained on all 910 AI labels"):
     """Disclosure, responsibility and specificity across all analysable incidents, by company, year and more."""
     from scipy.stats import fisher_exact
     from src.evaluation.company_stats import holm
     rate = lambda ids: (lambda k, n: {"k": k, "n": n, "rate": round(k / n, 4) if n else None, "ci95": [round(v, 4) for v in wilson(k, n)] if n else None})(sum(pop[i]["cause_stated"] for i in ids), len(ids))
-    out = {"system": "sentence pipeline trained on all 910 AI labels", "overall": rate(reps)}
+    out = {"system": system, "overall": rate(reps)}
     stated = [i for i in reps if pop[i]["cause_stated"]]
     out["locus_given_cause"] = {l: round(sum(pop[i]["locus"] == l for i in stated) / len(stated), 4) for l in LOCI}
     out["specificity_given_cause"] = {str(k): round(sum(pop[i]["specificity"] == k for i in stated) / len(stated), 4) for k in (1, 2, 3)}
@@ -244,10 +244,26 @@ def main():
     sent_dev_pop = sentence_fit_predict(inc, dev, {i: {"cause_stated": False, "locus": "none", "specificity": 0} for i in reps})
     out["prevalence"]["sentence pipeline trained on dev, corrected on locked test only"] = prevalence(
         inc, test, {i: sent_dev_pop[i]["cause_stated"] for i in reps}, {i: sent[i]["cause_stated"] for i in T})
-    out["population"] = population(inc, reps, pop)
+    out["population_pipeline"] = population(inc, reps, pop)
+    # every analysable incident is AI-labelled: describe the population from the labels themselves
+    from src.evaluation.labels import ai_rest
+    rest = ai_rest()
+    full_lab = {**rest, **allab}
+    poplab = {i: {"cause_stated": bool(full_lab[i]["cause_stated"]), "locus": full_lab[i]["locus"], "specificity": int(full_lab[i]["specificity"]),
+                  "claims_known_unstated": bool(full_lab[i].get("claims_known_unstated")), "source": "ai_label", "top_key": pop[i].get("top_key")} if i in full_lab else {**pop[i], "source": "pipeline"} for i in reps}
+    out["population"] = population(inc, reps, poplab, "AI labels (Claude) for every analysable incident")
+    out["population"]["label_coverage"] = round(sum(i in full_lab for i in reps) / len(reps), 4)
+    # out-of-sample check: the pipeline trained on the 910 sampled labels, scored against the 4,060 labels it never saw
+    R_ = [i for i in reps if i in rest]
+    yR = [bool(rest[i]["cause_stated"]) for i in R_]
+    out["pipeline_vs_rest_labels"] = {"n": len(R_),
+        "disclosure": {**score(yR, [pop[i]["cause_stated"] for i in R_]), "kappa_ci95": boot_ci(cohen_kappa, yR, [pop[i]["cause_stated"] for i in R_])},
+        "locus": score([rest[i]["locus"] for i in R_], [pop[i]["locus"] for i in R_]),
+        "specificity": score([int(rest[i]["specificity"]) for i in R_], [pop[i]["specificity"] for i in R_], True),
+        "label_rate": round(float(np.mean(yR)), 4), "pipeline_rate": round(float(np.mean([pop[i]["cause_stated"] for i in R_])), 4)}
     with open(RESULTS / "population_predictions.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for i in reps:
-            fh.write(json.dumps({"incident_id": i, **pop[i]}) + "\n")
+            fh.write(json.dumps({"incident_id": i, **poplab[i]}) + "\n")
     # cross-validation over all 910 labels: every labelled incident is tested exactly once
     ids = list(allab)
     gr = [inc[i]["cluster"] for i in ids]
