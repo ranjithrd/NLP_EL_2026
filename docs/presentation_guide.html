@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presentation guide: We've Identified the Issue</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm;
+  @bottom-left { content: "We’ve Identified the Issue · presentation guide"; font: 8pt "Helvetica Neue", Arial, sans-serif; color: #8a93a1; }
+  @bottom-right { content: counter(page); font: 8pt "Helvetica Neue", Arial, sans-serif; color: #8a93a1; } }
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --ink: #141820; --ink2: #4d5664; --muted: #7a8391; --line: #dde1e7; --soft: #f3f5f8; --blue: #2a78d6; --orange: #eb6834; --green: #1a9e6f; --warn: #fff3dc; --warnink: #7a4b00; }
+* { box-sizing: border-box; }
+body { font: 9.4pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); margin: 0; }
+h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 8pt; letter-spacing: -0.5pt; }
+h2 { font-size: 16pt; margin: 0 0 6pt; padding-top: 2pt; letter-spacing: -0.2pt; }
+h3 { font-size: 11pt; margin: 10pt 0 3pt; }
+h4 { font-size: 10pt; margin: 10pt 0 3pt; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.6pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 15pt; }
+li { margin-bottom: 2pt; }
+a { color: var(--blue); text-decoration: none; }
+code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.6pt; }
+.page { page-break-before: always; }
+.eyebrow { font: 8pt "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: 1pt; color: var(--muted); margin-bottom: 4pt; }
+.lede { font-size: 12pt; color: var(--ink2); max-width: 150mm; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .band { border-top: 6pt solid var(--blue); padding-top: 18pt; }
+.timeline { display: flex; border: 1px solid var(--line); border-radius: 6pt; overflow: hidden; margin: 14pt 0; }
+.timeline div { flex: 1; padding: 7pt 9pt; border-right: 1px solid var(--line); font-size: 8.8pt; color: var(--ink2); }
+.timeline div:last-child { border-right: 0; }
+.timeline b { display: block; font: 7.5pt "SF Mono", Menlo, monospace; text-transform: uppercase; color: var(--muted); }
+.timeline .hot { background: var(--warn); color: var(--warnink); }
+.timeline .hot b { color: var(--warnink); }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9pt; page-break-inside: avoid; }
+th, td { text-align: left; padding: 4.5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 7.5pt "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: 0.5pt; color: var(--muted); border-bottom: 1.5px solid var(--ink2); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.best td { font-weight: bold; background: #eef4fc; }
+.say { border-left: 3pt solid var(--blue); background: #f2f7fd; padding: 6pt 10pt; margin: 6pt 0 8pt; font-style: italic; color: #1d3a5f; page-break-inside: avoid; }
+.say::before { content: "Say: "; font-style: normal; font-weight: bold; }
+.show { border-left: 3pt solid var(--green); background: #effaf5; padding: 6pt 10pt; margin: 6pt 0 8pt; page-break-inside: avoid; }
+.show::before { content: "Show: "; font-weight: bold; color: #0f6b4a; }
+.warnbox { border-left: 3pt solid var(--orange); background: var(--warn); padding: 6pt 10pt; margin: 6pt 0 8pt; color: var(--warnink); page-break-inside: avoid; }
+.grid2 { display: flex; gap: 10pt; }
+.grid2 > div { flex: 1; min-width: 0; }
+.stat { border: 1px solid var(--line); border-radius: 6pt; padding: 8pt 10pt; }
+.stat b { display: block; font-size: 20pt; line-height: 1.1; }
+.stat span { color: var(--ink2); font-size: 8.8pt; }
+.stats { display: flex; gap: 8pt; margin: 8pt 0; }
+.stats .stat { flex: 1; }
+.step { display: flex; gap: 10pt; margin: 5pt 0; page-break-inside: avoid; }
+.step .no { flex: 0 0 20pt; height: 20pt; border-radius: 50%; background: var(--blue); color: white; font-weight: bold; text-align: center; line-height: 20pt; font-size: 10pt; }
+.step.r .no { background: var(--orange); }
+.step > div:last-child { flex: 1; min-width: 0; }
+.step h3 { margin: 1pt 0 3pt; }
+.sent { font-size: 8.8pt; }
+.sent td { padding: 3pt 6pt; }
+.hit td { background: #eef4fc; font-weight: bold; }
+.bar { display: inline-block; height: 7pt; background: var(--blue); border-radius: 2pt; vertical-align: middle; margin-right: 4pt; }
+figure { margin: 6pt 0 10pt; page-break-inside: avoid; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 4pt; }
+figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 3pt; }
+.small { font-size: 8.6pt; color: var(--ink2); }
+.qa dt { font-weight: bold; margin-top: 7pt; }
+.qa dd { margin: 2pt 0 0 0; color: var(--ink2); }
+.toc td { border: 0; padding: 2.5pt 6pt; }
+.chip { display: inline-block; border: 1px solid var(--line); border-radius: 3pt; padding: 0 4pt; font: 7.8pt "SF Mono", Menlo, monospace; color: var(--ink2); }
+svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
+.avoid { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="band">
+    <div class="eyebrow">Presentation guide and methodology handout</div>
+    <h1>“We’ve Identified the Issue”</h1>
+    <p class="lede">Measuring cause disclosure and responsibility attribution in cloud status-page incidents. 4,970 real incidents, 35 public status pages, December 2023 to November 2026.</p>
+    <div class="timeline">
+      <div><b>Investigating</b>“We are looking into elevated errors.”</div>
+      <div class="hot"><b>Identified</b>“The issue has been identified.” Often nothing more.</div>
+      <div><b>Monitoring</b>“A fix has been implemented.”</div>
+      <div><b>Resolved</b>“This incident has been resolved.”</div>
+    </div>
+  </div>
+  <div>
+    <h3>How to use this guide</h3>
+    <p class="small">Part A is the running order: what to say, what to open, and in what order. Part B is the methodology handout. It walks through the data, the labels, every system we tried, and step by step through the best pipeline (the sentence pipeline) and the best rule system (rules v4), using one example incident traced through each with real model outputs. Part C is the demo script for the web app and likely questions.</p>
+    <table class="toc">
+      <tr><td><b>A</b></td><td>Running order and speaker notes</td><td class="n">2</td></tr>
+      <tr><td><b>B1</b></td><td>Problem and research questions</td><td class="n">3</td></tr>
+      <tr><td><b>B2</b></td><td>Data: where it comes from and what it looks like</td><td class="n">4</td></tr>
+      <tr><td><b>B3</b></td><td>Labels: the three questions and who answered them</td><td class="n">5</td></tr>
+      <tr><td><b>B4</b></td><td>Systems we tried</td><td class="n">6</td></tr>
+      <tr><td><b>B5</b></td><td>The best pipeline, step by step (sentence pipeline)</td><td class="n">7</td></tr>
+      <tr><td><b>B6</b></td><td>The best rule system, step by step (rules v4)</td><td class="n">10</td></tr>
+      <tr><td><b>B7</b></td><td>How we know it works</td><td class="n">12</td></tr>
+      <tr><td><b>B8</b></td><td>Results</td><td class="n">13</td></tr>
+      <tr><td><b>C</b></td><td>Web app demo script, limitations, likely questions</td><td class="n">15</td></tr>
+    </table>
+    <p class="small" style="margin-top:10pt">Every label in this project is AI-generated (Claude, following a written guide) and spot-checked by the team. Say so whenever results are on screen. We measure wording, not honesty.</p>
+  </div>
+</section>
+
+<!-- PART A -->
+<section class="page">
+  <div class="eyebrow">Part A</div>
+  <h2>Running order (about 15–18 minutes plus questions)</h2>
+  <p class="small">Timings are a guide. If short on time, compress B4 and B7 to one sentence each; never skip the demo.</p>
+  <table>
+    <tr><th>#</th><th>Segment</th><th class="n">Min</th><th>What is on screen</th><th>The one line to land</th></tr>
+    <tr><td>1</td><td>Problem</td><td class="n">2</td><td>A real status page (GitHub, then Twilio)</td><td>“The ‘Identified’ stage often tells you nothing about what was identified.”</td></tr>
+    <tr><td>2</td><td>Research questions</td><td class="n">1</td><td>Three questions (page 3)</td><td>Does it say why, who is blamed, how specific.</td></tr>
+    <tr><td>3</td><td>Data</td><td class="n">2</td><td><code>history.json</code> in the browser; funnel (page 4)</td><td>5,990 incidents collected, 4,970 analysable, 35 companies, three years.</td></tr>
+    <tr><td>4</td><td>Labels</td><td class="n">1.5</td><td>Label examples (page 5)</td><td>AI labels from a written guide; team spot check 13/13.</td></tr>
+    <tr><td>5</td><td>Systems tried</td><td class="n">1.5</td><td>Systems table (page 6)</td><td>Rules, word counts, neural models, and a sentence pipeline.</td></tr>
+    <tr><td>6</td><td>Pipeline walk-through</td><td class="n">3</td><td>Pages 7–9</td><td>“Find the one sentence that says why, then judge only that sentence.”</td></tr>
+    <tr><td>7</td><td>Does it work?</td><td class="n">1</td><td>Page 10</td><td>κ 0.76 on 4,060 incidents the model never saw.</td></tr>
+    <tr><td>8</td><td>Results</td><td class="n">2.5</td><td>Web app stat strip and league table</td><td>Two in three incidents never say why; GitHub 95%, Anthropic 3%.</td></tr>
+    <tr><td>9</td><td>Demo</td><td class="n">3</td><td>Web app (page 13)</td><td>Pick your stack, see what you will be told, switch method.</td></tr>
+    <tr><td>10</td><td>Limits and close</td><td class="n">1</td><td>Page 14</td><td>Wording, not honesty; AI labels; short histories.</td></tr>
+  </table>
+
+  <h3>Tabs to have open before you start</h3>
+  <ol>
+    <li><b>Web app</b>: the shared artifact link (private by default: share it from its Share menu first), or open <code>webapp/index.html</code> locally. Set the method switch to <b>AI labels</b> and pick the preset <b>Typical SaaS startup</b>.</li>
+    <li><b>A forthcoming status page</b>: <a href="https://www.githubstatus.com/history">githubstatus.com/history</a>. Open any recent incident.</li>
+    <li><b>A quiet status page</b>: <a href="https://status.twilio.com/history">status.twilio.com/history</a> or <a href="https://status.claude.com/history">status.claude.com/history</a>.</li>
+    <li><b>The raw data</b>: <a href="https://www.githubstatus.com/history.json">githubstatus.com/history.json</a> (the index we crawled) and one incident’s JSON, <code>https://www.githubstatus.com/incidents/&lt;code&gt;.json</code>, using the code from the URL in tab 2.</li>
+    <li>This PDF, for the pipeline pages.</li>
+  </ol>
+
+  <h3>Three things never to say</h3>
+  <ul>
+    <li>“Human-annotated” or “gold labels”. Say <b>AI labels (Claude), spot-checked by the team</b>.</li>
+    <li>“Company X is dishonest / hides things”. Say <b>“X rarely states a cause on its status page”</b>. Not stating a cause mid-incident is often good practice.</li>
+    <li>Any number from <code>archive/synthetic_v1/</code> (κ = 1.0, 749 incidents, 74%). That was invented data from an early version.</li>
+  </ul>
+</section>
+
+<!-- B1 -->
+<section class="page">
+  <div class="eyebrow">Part B1 · 2–3 minutes</div>
+  <h2>The problem</h2>
+  <p>When a cloud service breaks, the company posts live updates on a public status page. Most use the same four stages: <i>Investigating, Identified, Monitoring, Resolved</i>. Customers, engineers and journalists read these pages to decide what to do: wait, fail over, or tell their own users.</p>
+  <p>The <b>Identified</b> stage is the interesting one. It is meant to say the cause is known, but often it literally says only “The issue has been identified.” Nothing tells us how often status pages explain an outage, who they blame when they do, or how much detail they give.</p>
+  <div class="show">Tab 2: a GitHub incident (usually explains: “This was caused by…”). Then tab 3: a Twilio or Claude incident (often: identified → fix → resolved, no reason).</div>
+  <div class="say">Every status page has an “Identified” stage. We wanted to know what actually gets identified, so we read about five thousand of them.</div>
+
+  <h3>Research questions</h3>
+  <table>
+    <tr><th>RQ</th><th>Question</th><th>What we measure per incident</th></tr>
+    <tr><td><b>RQ1</b></td><td>How often do status pages state a cause?</td><td><b>Cause stated</b>: yes / no. Impact (“elevated errors”), fixes (“we rolled back”) and “we identified the issue” do not count.</td></tr>
+    <tr><td><b>RQ2</b></td><td>When a cause is stated, who is it attributed to?</td><td><b>Locus</b>: internal (their own systems or changes), external (cloud host, vendor, carrier, customer, attacker, power), mixed, unclear.</td></tr>
+    <tr><td><b>RQ3</b></td><td>How specific is the explanation?</td><td><b>Specificity</b> 1–3: 1 only a category (“an upstream provider”), 2 names a component or party (“our Redis cluster”, “an AWS outage”), 3 mechanism plus trigger (“a migration exhausted the connection pool”).</td></tr>
+    <tr><td>RQ4</td><td>Can a model do this automatically, and what predicts disclosure?</td><td>Agreement with labels (κ); company, impact, number of updates, duration, late edits.</td></tr>
+  </table>
+  <p>Also tracked: <b>claims known but unstated</b>, an incident that says “we have identified the root cause” and never says what it is.</p>
+
+  <h3>Why it matters</h3>
+  <ul>
+    <li><b>For customers</b>: whether an outage is the provider’s own or a shared upstream (AWS, GCP) changes what you do next.</li>
+    <li><b>For accountability</b>: attributing a failure to a third party moves responsibility; it is worth knowing how often that happens.</li>
+    <li><b>For research</b>: earlier work studies postmortems and news reports of big outages. To our knowledge no one has measured disclosure across many companies’ live status pages.</li>
+  </ul>
+  <div class="warnbox">This is a measure of wording, not honesty. Holding back a cause until it is confirmed is recommended incident practice. Some companies explain later in postmortems (we checked: rarely).</div>
+</section>
+
+<!-- B2 -->
+<section class="page">
+  <div class="eyebrow">Part B2 · 2 minutes</div>
+  <h2>The data: where it comes from and what it looks like</h2>
+  <p>Most companies host their status page on Atlassian Statuspage, which exposes the full history as public JSON. For <b>26 companies</b> we walked <code>&lt;host&gt;/history.json</code> page by page (three months per page, three years back), then fetched every incident’s full update log from <code>&lt;host&gt;/incidents/&lt;code&gt;.json</code>. For <b>9 more</b> we used the shorter public feeds they offer (for example Cloudflare’s latest 50, about three months for OpenAI). Collected 24 November 2026; every raw file is hashed.</p>
+  <div class="show">Tab 4: <code>githubstatus.com/history.json</code>, then one incident’s JSON. Point at <code>name</code> (the title), <code>impact</code>, and the <code>incident_updates</code> list, each with a <code>status</code> (investigating, identified…) and a free-text <code>body</code>. That body text is everything we analyse.</div>
+
+  <h3>One incident, as we store it</h3>
+  <table class="sent">
+    <tr><th>Field</th><th>Example</th></tr>
+    <tr><td>company, title, impact</td><td>github · “Incident with Actions” · minor</td></tr>
+    <tr><td>created, resolved, duration</td><td>timestamps; minutes from first to last update</td></tr>
+    <tr><td>updates (oldest first)</td><td>investigating: “We are investigating reports of degraded performance…”<br>identified: “We have identified the issue and are deploying a fix.”<br>resolved: “This incident has been resolved.”</td></tr>
+    <tr><td>derived</td><td>sentences per update, number of updates, edited ≥ 1 hour after posting, postmortem text (kept separate)</td></tr>
+  </table>
+
+  <h3>From 5,990 incidents to 4,970</h3>
+  <svg viewBox="0 0 640 120" width="100%" role="img" aria-label="Data funnel">
+    <rect x="0" y="20" width="150" height="60" rx="6" fill="#eef4fc" stroke="#2a78d6"/><text x="75" y="46" text-anchor="middle" font-size="18" font-weight="bold">5,990</text><text x="75" y="66" text-anchor="middle" font-size="10" fill="#4d5664">incidents collected</text>
+    <text x="172" y="54" font-size="20" fill="#7a8391">→</text>
+    <rect x="195" y="20" width="185" height="60" rx="6" fill="#eef4fc" stroke="#2a78d6"/><text x="287" y="46" text-anchor="middle" font-size="18" font-weight="bold">5,951</text><text x="287" y="66" text-anchor="middle" font-size="10" fill="#4d5664">unplanned, user-impacting</text>
+    <text x="400" y="54" font-size="20" fill="#7a8391">→</text>
+    <rect x="423" y="20" width="200" height="60" rx="6" fill="#2a78d6"/><text x="523" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">4,970</text><text x="523" y="66" text-anchor="middle" font-size="10" fill="#fff">analysable incidents</text>
+    <text x="287" y="100" text-anchor="middle" font-size="9.5" fill="#7a8391">−24 planned maintenance · −4 non-English · −11 no user impact</text>
+    <text x="523" y="100" text-anchor="middle" font-size="9.5" fill="#7a8391">−981 near-duplicate templates</text>
+  </svg>
+  <ul>
+    <li><b>Near-duplicate templates</b>: some companies post the same boilerplate for every incident (“We are investigating an issue with X”). We grouped them into template clusters and kept one per cluster, so no company is counted dozens of times for the same text.</li>
+    <li><b>Sampling of very large histories</b>: Twilio 5%, Anthropic 35%, Coinbase 51%, Zoom 59% of incidents, chosen uniformly by random incident code.</li>
+    <li><b>Short histories</b>: nine companies (Cloudflare, Docker, Plaid, OpenAI, Supabase, Fly.io, HashiCorp, Slack, Google Cloud) are shown but not ranked.</li>
+    <li><b>Years</b>: 2023: 98 · 2024: 1,422 · 2025: 1,596 · 2026: 1,854. Two automatically found common-cause days: 12 June 2025 (GCP, 4 companies) and 20 October 2025 (AWS, 8 companies).</li>
+    <li><b>Excluded</b>: Datadog refused automated access; SendGrid shares Twilio’s page.</li>
+  </ul>
+  <div class="say">Everything is public: the same JSON any status-page widget reads. We kept only short excerpts in our outputs; the raw text stays off GitHub.</div>
+</section>
+
+<!-- B3 -->
+<section class="page">
+  <div class="eyebrow">Part B3 · 1.5 minutes</div>
+  <h2>Labels: the three questions, and who answered them</h2>
+  <p>Every incident gets four labels, following a written annotation guide (<code>docs/annotation_guide_v2.md</code>) with real examples:</p>
+  <table>
+    <tr><th>Update text (shortened)</th><th>Cause stated</th><th>Locus</th><th class="n">Spec.</th></tr>
+    <tr><td>“We have identified the issue and are working on a fix.”</td><td>no <span class="chip">claims known</span></td><td>–</td><td class="n">0</td></tr>
+    <tr><td>“We rolled back a recent change and errors have recovered.”</td><td>no (a fix, not a cause)</td><td>–</td><td class="n">0</td></tr>
+    <tr><td>“Delays are due to an issue with an upstream provider.”</td><td>yes</td><td>external</td><td class="n">1</td></tr>
+    <tr><td>“Caused by an outage at AWS in us-east-1.”</td><td>yes</td><td>external</td><td class="n">2</td></tr>
+    <tr><td>“A configuration change exhausted the database connection pool.”</td><td>yes</td><td>internal</td><td class="n">3</td></tr>
+  </table>
+  <p>The labels also mark <b>which sentences</b> carry the cause. That detail is what makes the sentence pipeline possible.</p>
+
+  <h3>Who labelled</h3>
+  <ul>
+    <li><b>Claude</b> labelled every incident with the guide. That is all 4,970.</li>
+    <li><b>Model-building sample (910)</b>: drawn first, stratified by wording (incidents with “identified” words, with cause words, other) so rare cases are represented, then reweighted. Split into <b>790 development</b> and <b>120 locked test</b> incidents, frozen by hash before any model was built.</li>
+    <li><b>The other 4,060</b> were labelled afterwards. They give the population figures and a large test set no model ever saw.</li>
+    <li><b>Team spot check</b>: 13 random incidents reviewed by a team member; 13 of 13 agreed with the AI label.</li>
+  </ul>
+  <div class="say">The labels are AI-generated, by Claude following our written guide, and we spot-checked them. All agreement figures mean agreement with that annotator.</div>
+  <div class="warnbox">No human inter-annotator agreement exists, and 13 spot checks cannot bound the error rate tightly. Say this if asked; it is the main limitation.</div>
+</section>
+
+<!-- B4 -->
+<section class="page">
+  <div class="eyebrow">Part B4 · 1.5 minutes</div>
+  <h2>Systems we tried</h2>
+  <p>All systems were built on the 790 development incidents and tested once on the 120 locked incidents. κ (Cohen’s kappa) is agreement corrected for chance: 1 is perfect, 0 is no better than guessing. For specificity we use weighted κ, which gives partial credit for being one level off.</p>
+  <table>
+    <tr><th>Family</th><th>System</th><th class="n">Cause stated κ</th><th class="n">Who κ</th><th class="n">Specificity wκ</th></tr>
+    <tr class="best"><td>Sentence-level</td><td>Sentence pipeline (±1 sentence context)</td><td class="n">0.85</td><td class="n">0.75</td><td class="n">0.82</td></tr>
+    <tr><td>Sentence-level</td><td>Sentence pipeline, no context</td><td class="n">0.82</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Neural</td><td>DistilBERT, fine-tuned</td><td class="n">0.72</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Word counts</td><td>TF-IDF + logistic regression (company name masked)</td><td class="n">0.69</td><td class="n">0.63</td><td class="n">0.70</td></tr>
+    <tr><td>Rules</td><td><b>Rules v4</b> (best hand-written system)</td><td class="n">0.69</td><td class="n">0.66</td><td class="n">0.69</td></tr>
+    <tr><td>Neural</td><td>SetFit (MiniLM)</td><td class="n">0.66</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Rules</td><td>Rules v3</td><td class="n">0.66</td><td class="n">0.63</td><td class="n">0.62</td></tr>
+    <tr><td>Rules</td><td>Rules v2 (inherited starting point)</td><td class="n">0.64</td><td class="n">0.42</td><td class="n">0.42</td></tr>
+    <tr><td>Neural</td><td>MiniLM sentence embeddings + logistic regression</td><td class="n">0.54</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Baseline</td><td>Any causal word (“due to”, “caused”…)</td><td class="n">0.50</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Baseline</td><td>TF-IDF on the title only</td><td class="n">0.44</td><td class="n">–</td><td class="n">–</td></tr>
+    <tr><td>Baseline</td><td>Always “no cause”</td><td class="n">0.00</td><td class="n">–</td><td class="n">–</td></tr>
+  </table>
+  <figure><img src="../results/figures/systems_comparison.png" alt="Systems comparison chart"><figcaption>Agreement with the AI labels on the 120 locked test incidents, with 95% bootstrap intervals.</figcaption></figure>
+  <div class="say">Neural models did worse than a well-built word model. With about 800 training incidents, they don’t have enough data. And the signal sits in a few telling phrases, like “caused by” or “due to an upstream provider”.</div>
+  <p class="small">Statistical test: the sentence pipeline beats rules v3 (McNemar p = 0.035). Against DistilBERT (p = 0.10) and TF-IDF (p = 0.06) the 120-incident test set is too small to be sure, which is why the 4,060-incident check on page 10 matters.</p>
+</section>
+
+<!-- B5 -->
+<section class="page">
+  <div class="eyebrow">Part B5 · the best pipeline</div>
+  <h2>The sentence pipeline, step by step</h2>
+  <p><b>Key idea.</b> An incident has around ten sentences and usually only one says why it broke. A model that reads the whole incident as one block has that sentence drowned out by “investigating”, “monitoring” and “resolved”. So we <b>find the cause sentence first</b>, then decide who and how specific <b>from that sentence alone</b>.</p>
+  <svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Sentence pipeline flow">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7a8391"/></marker></defs>
+    <g font-size="10">
+      <rect x="0" y="40" width="92" height="56" rx="6" fill="#f3f5f8" stroke="#dde1e7"/><text x="46" y="64" text-anchor="middle" font-weight="bold">Incident</text><text x="46" y="79" text-anchor="middle" fill="#4d5664">title + updates</text>
+      <line x1="94" y1="68" x2="112" y2="68" stroke="#7a8391" marker-end="url(#a)"/>
+      <rect x="114" y="40" width="92" height="56" rx="6" fill="#eef4fc" stroke="#2a78d6"/><text x="160" y="58" text-anchor="middle" font-weight="bold">1 · Split</text><text x="160" y="73" text-anchor="middle" fill="#4d5664">one row per</text><text x="160" y="86" text-anchor="middle" fill="#4d5664">sentence</text>
+      <line x1="208" y1="68" x2="226" y2="68" stroke="#7a8391" marker-end="url(#a)"/>
+      <rect x="228" y="40" width="98" height="56" rx="6" fill="#eef4fc" stroke="#2a78d6"/><text x="277" y="58" text-anchor="middle" font-weight="bold">2 · Features</text><text x="277" y="73" text-anchor="middle" fill="#4d5664">sentence words</text><text x="277" y="86" text-anchor="middle" fill="#4d5664">+ neighbours ×0.4</text>
+      <line x1="328" y1="68" x2="346" y2="68" stroke="#7a8391" marker-end="url(#a)"/>
+      <rect x="348" y="40" width="98" height="56" rx="6" fill="#2a78d6"/><text x="397" y="58" text-anchor="middle" font-weight="bold" fill="#fff">3 · Cause?</text><text x="397" y="73" text-anchor="middle" fill="#fff">P(cause)</text><text x="397" y="86" text-anchor="middle" fill="#fff">per sentence</text>
+      <line x1="448" y1="68" x2="466" y2="68" stroke="#7a8391" marker-end="url(#a)"/>
+      <rect x="468" y="40" width="80" height="56" rx="6" fill="#eef4fc" stroke="#2a78d6"/><text x="508" y="58" text-anchor="middle" font-weight="bold">4 · Any</text><text x="508" y="73" text-anchor="middle" fill="#4d5664">sentence</text><text x="508" y="86" text-anchor="middle" fill="#4d5664">≥ 0.5?</text>
+      <line x1="550" y1="56" x2="566" y2="30" stroke="#7a8391" marker-end="url(#a)"/>
+      <line x1="550" y1="82" x2="566" y2="112" stroke="#7a8391" marker-end="url(#a)"/>
+      <rect x="568" y="6" width="72" height="44" rx="6" fill="#effaf5" stroke="#1a9e6f"/><text x="604" y="24" text-anchor="middle" font-weight="bold">yes →</text><text x="604" y="39" text-anchor="middle" fill="#4d5664">steps 5–6</text>
+      <rect x="568" y="92" width="72" height="44" rx="6" fill="#f3f5f8" stroke="#dde1e7"/><text x="604" y="110" text-anchor="middle" font-weight="bold">no →</text><text x="604" y="125" text-anchor="middle" fill="#4d5664">no cause</text>
+    </g>
+    <text x="300" y="162" text-anchor="middle" font-size="9.5" fill="#7a8391">Step 5: who (internal / external / unclear) on the cause sentences · Step 6: specificity 1–3 on the cause sentences</text>
+  </svg>
+
+  <h3>The example incident we trace</h3>
+  <p class="small">A made-up incident written in the style of real ones (no company’s text is reproduced). All numbers below are the real outputs of the pipeline trained on all 910 labelled incidents (11,681 sentences, 797 of them cause sentences).</p>
+  <table class="sent">
+    <tr><th>Key</th><th>Sentence</th><th class="n">Step 3: P(cause)</th></tr>
+    <tr><td>title</td><td>Elevated API errors</td><td class="n">0.01</td></tr>
+    <tr><td>0.0</td><td>We are investigating elevated error rates on the API.</td><td class="n">0.00</td></tr>
+    <tr><td>1.0</td><td>We have identified the issue.</td><td class="n">0.11</td></tr>
+    <tr class="hit"><td>1.1</td><td>The issue was caused by a configuration change that exhausted the database connection pool.</td><td class="n"><span class="bar" style="width:40pt"></span>0.99</td></tr>
+    <tr><td>2.0</td><td>A fix has been implemented and we are monitoring the results.</td><td class="n">0.01</td></tr>
+    <tr><td>3.0</td><td>This incident has been resolved.</td><td class="n">0.00</td></tr>
+  </table>
+
+  <div class="step"><div class="no">1</div><div><h3>Split into sentences</h3><p>The title plus every sentence of every update, each with a key (update.sentence). In training, each sentence is labelled 1 if it is one of the cause sentences in the AI label, else 0.</p></div></div>
+  <div class="step"><div class="no">2</div><div><h3>Turn each sentence into numbers (TF-IDF)</h3><p>Count the words and two-word phrases in the sentence, weighting distinctive ones (“caused by”, “upstream”) up and common ones (“the”) down. A second, lighter set of counts (weight 0.4) covers the sentence before and after, because causes are often split: “We deployed a change.” then “This caused errors.” Adding the neighbours lifts κ from 0.82 to 0.85.</p></div></div>
+</section>
+
+<section style="margin-top:10pt">
+  <div class="step"><div class="no">3</div><div><h3>Score every sentence: does it state a cause?</h3><p>A logistic regression (a weighted sum of word scores, squashed to a probability) learned from the training sentences which words push towards “cause”. The words it weights most:</p>
+    <div class="grid2"><div><h4>Pushes towards cause</h4><p class="small">provider · due to · upstream · bug · caused · resulted in · caused by · regression · vendor · outage · partner · led to · because · root cause · external</p></div>
+    <div><h4>Pushes away from cause</h4><p class="small">working with · investigating · are working · to investigate · working to · provide · delay · team is · the incident · cause of (as in “investigating the cause of”) · “identified” in a <i>neighbouring</i> sentence</p></div></div>
+    <p>That is why “We have identified the issue.” scores only 0.11: saying you found the problem is not saying what it is. The strict rule from the guide is learned, not hand-coded.</p></div></div>
+  <div class="step"><div class="no">4</div><div><h3>Decide for the incident</h3><p>If any sentence scores ≥ 0.5, the incident states a cause. Here sentence 1.1 (0.99) does, so <b>cause stated = yes</b>. If none does, the answer is “no cause”, locus “none”, specificity 0, and we stop.</p></div></div>
+  <div class="step"><div class="no">5</div><div><h3>Who is responsible?</h3><p>A second logistic regression, trained only on cause sentences, gives each one a probability for internal, external, mixed and unclear. If several sentences passed step 4, their votes are added up, each weighted by its step-3 probability. The largest total wins. If internal and external each hold more than 35%, the incident is <b>mixed</b>.</p>
+    <table class="sent" style="width:70%"><tr><th>Sentence 1.1</th><th class="n">internal</th><th class="n">external</th><th class="n">mixed</th><th class="n">unclear</th></tr><tr class="hit"><td>probability</td><td class="n">0.94</td><td class="n">0.04</td><td class="n">0.01</td><td class="n">0.01</td></tr></table>
+    <p>Words like “configuration change”, “our” and “database” point internal; “provider”, “upstream” and named vendors point external. Result: <b>internal</b>.</p></div></div>
+  <div class="step"><div class="no">6</div><div><h3>How specific? (an ordinal model)</h3><p>Specificity is ordered (3 &gt; 2 &gt; 1), so instead of one three-way guess we ask two yes/no questions, each its own logistic regression, and count the yeses:</p>
+    <table class="sent" style="width:80%"><tr><th>Question</th><th class="n">P(yes)</th><th>Answer</th></tr>
+    <tr><td>More than a bare category (above level 1)?</td><td class="n">0.92</td><td>yes</td></tr>
+    <tr><td>Mechanism <i>and</i> trigger (above level 2)?</td><td class="n">0.67</td><td>yes</td></tr></table>
+    <p>1 + 2 yeses = <b>specificity 3</b>: “configuration change” is the trigger, “exhausted the connection pool” the mechanism. With several cause sentences, the incident takes the highest level.</p></div></div>
+  <div class="step"><div class="no">✓</div><div><h3>Output</h3><p><code>cause_stated: yes · locus: internal · specificity: 3 · cause sentence: 1.1</code>. The cause sentence is also what the web app shows as the example quote on each company card.</p></div></div>
+
+  <h3>A second example: external, and a “claims known”</h3>
+  <table class="sent">
+    <tr><th>Sentence</th><th class="n">P(cause)</th><th>Who</th><th>Spec.</th></tr>
+    <tr class="hit"><td>Some webhooks are delayed due to an outage at our upstream cloud provider.</td><td class="n">1.00</td><td>external 0.98</td><td>1 (P&gt;1 = 0.31)</td></tr>
+    <tr><td>We have identified the root cause and are working on a fix.</td><td class="n">0.16</td><td>–</td><td>–</td></tr>
+  </table>
+  <p class="small">Specificity 1 is right here: “an upstream cloud provider” names only a category, not which provider. Rules v4 gives this one a 2 (next page).</p>
+  <div class="warnbox"><b>Where it fails.</b> Rewrite the cause as “A configuration change deployed at 14:02 caused connection pool exhaustion on our database tier.” and P(cause) drops to 0.37, so the incident is missed. The word model has not seen “connection pool exhaustion” phrased that way often enough. Unusual wording is its main weakness, and it explains most of its errors on the 4,060 check (208 missed, 198 false alarms).</div>
+</section>
+
+<!-- B6 -->
+<section class="page">
+  <div class="eyebrow">Part B6 · the best rule system</div>
+  <h2>Rules v4, step by step</h2>
+  <p>Rules v4 uses no training data, only hand-written patterns. Every decision leaves a trace (which rule fired, on which phrase), which makes it fully explainable. It was the starting point (v2 was inherited) and the comparison point. v3 extracts the cause phrase instead of firing on any causal word; v4 adds recall fixes from an audit of incidents v3 wrongly called silent.</p>
+
+  <div class="step r"><div class="no">1</div><div><h3>Go through sentences one at a time</h3><p>The title and every update sentence, in order. Each sentence is classified on its own.</p></div></div>
+  <div class="step r"><div class="no">2</div><div><h3>Reject sentences that only look causal</h3><ul class="small">
+    <li><b>Apologies</b>: “We apologise for the inconvenience caused.”</li>
+    <li><b>Negations</b>: “This was <i>not</i> caused by a security incident.”</li>
+    <li><b>Still searching</b>: “We are investigating the root cause”, “once we identify the cause”, “an RCA will be shared”.</li></ul></div></div>
+  <div class="step r"><div class="no">3</div><div><h3>Find a causal frame and pull out the cause phrase</h3><p>Two frame types: <b>effect → connective → CAUSE</b> (“due to”, “caused by”, “because of”, “root cause was”, “traced to”…) and <b>CAUSE → verb → effect</b> (“a deploy <i>caused</i>…”, “…<i>led to</i>…”). The words after or before the connective become the <b>cause phrase</b>.</p></div></div>
+  <div class="step r"><div class="no">4</div><div><h3>Check the phrase actually names a reason</h3><p>Throw it away if it is empty (“due to <i>an issue</i>”, “caused by <i>the earlier incident</i>”), is not a cause (“due to <i>the fix</i>”, “related to <i>this incident</i>”), or contains nothing that could be a cause: no internal component, external party, load or failure mechanism.</p></div></div>
+  <div class="step r"><div class="no">5</div><div><h3>Fallback patterns if no frame matched</h3><p>“Identified <i>as</i> a bug in…”, “was hitting a limit”, “a misconfigured X”, “an issue with our upstream provider”, “external to our systems”, named outages (“the ongoing AWS incident”). If nothing fires but the sentence says “root cause identified”, it is flagged <b>claims known</b>.</p></div></div>
+  <div class="step r"><div class="no">6</div><div><h3>Who is responsible?</h3><p>The phrase is checked against a list of named companies (AWS, Azure, Cloudflare, Stripe…, minus the company’s own names and parent; GitHub naming Azure counts as an affiliate). Then come provider words (“upstream”, “vendor”, “carrier”), attacks, power and fibre cuts, and customers. If one matches, the cause is <b>external</b>. If it also names its own fault (“a bug in our failover <i>combined with</i> an AWS outage”), it is <b>mixed</b>. Load alone is <b>unclear</b>. Otherwise, internal words (“our”, deploy, config, database…) make it <b>internal</b>.</p></div></div>
+  <div class="step r"><div class="no">7</div><div><h3>How specific?</h3><p><b>3</b> if the phrase has a mechanism word (exhausted, expired, deadlock, misconfigured, overloaded…) <i>and</i> a trigger word (deploy, change, migration, spike…) and at least five words. <b>2</b> if it names a company, a component (database, DNS, cache, “X provider”…) or a mechanism. Otherwise <b>1</b>.</p></div></div>
+  <div class="step r"><div class="no">8</div><div><h3>Combine into the incident</h3><p>Cause stated if any sentence fired. Locus comes from the <i>last</i> update that stated a cause (the final explanation wins). Specificity is the highest of any cause sentence.</p></div></div>
+
+  <h3>Same two examples, real rules v4 output</h3>
+  <table class="sent">
+    <tr><th>Sentence</th><th>Rule fired</th><th>Cause phrase extracted</th><th>Who</th><th class="n">Spec.</th></tr>
+    <tr class="hit"><td>The issue was caused by a configuration change that exhausted…</td><td><code>frame: caused by</code></td><td>“a configuration change that exhausted the database connection pool”</td><td>internal</td><td class="n">3</td></tr>
+    <tr><td>We have identified the issue.</td><td><code>none</code></td><td>–</td><td>–</td><td class="n">–</td></tr>
+    <tr class="hit"><td>Some webhooks are delayed due to an outage at our upstream cloud provider.</td><td><code>frame: due to</code></td><td>“an outage at our upstream cloud provider”</td><td>external (infrastructure)</td><td class="n">2</td></tr>
+    <tr><td>We have identified the root cause and are working on a fix.</td><td><code>claims_known</code></td><td>–</td><td>–</td><td class="n">–</td></tr>
+  </table>
+  <p class="small"><b>Why it loses to the pipeline.</b> Rules are precise, but they miss every phrasing nobody wrote a pattern for. On the 4,060 unseen incidents they find a cause in 22% where the labels say 29%. The specificity rule is also coarse: “cloud provider” matches the component list, so it scores 2 where the guide says 1.</p>
+</section>
+
+<!-- B7 -->
+<section class="page">
+  <div class="eyebrow">Part B7 · 1 minute</div>
+  <h2>How we know it works</h2>
+  <p>Three increasingly strict checks, all against the AI labels:</p>
+  <table>
+    <tr><th>Check</th><th class="n">Incidents</th><th class="n">Cause stated κ</th><th class="n">Who κ</th><th class="n">Spec. wκ</th></tr>
+    <tr><td>Locked test set (trained on 790, tested once)</td><td class="n">120</td><td class="n">0.85 [0.75–0.93]</td><td class="n">0.75</td><td class="n">0.82</td></tr>
+    <tr><td>5-fold cross-validation over all 910 (each tested once, template clusters kept together)</td><td class="n">910</td><td class="n">0.77 [0.72–0.81]</td><td class="n">0.71</td><td class="n">0.74</td></tr>
+    <tr class="best"><td>Out of sample: trained on the 910, tested on the 4,060 labelled later</td><td class="n">4,060</td><td class="n">0.76 [0.73–0.78]</td><td class="n">0.69</td><td class="n">0.72</td></tr>
+  </table>
+  <div class="grid2">
+    <div>
+      <h4>Out-of-sample confusion (4,060)</h4>
+      <table class="sent"><tr><th></th><th class="n">Model: no</th><th class="n">Model: yes</th></tr>
+      <tr><td><b>Label: no</b></td><td class="n">2,697</td><td class="n">198</td></tr>
+      <tr><td><b>Label: yes</b></td><td class="n">208</td><td class="n">957</td></tr></table>
+      <p class="small">Errors are balanced (198 vs 208), so the overall rate is unbiased: labels 28.7%, model 28.4%.</p>
+    </div>
+    <div>
+      <h4>All automatic methods on the 4,060</h4>
+      <table class="sent"><tr><th>Method</th><th class="n">κ</th><th class="n">Rate</th></tr>
+      <tr class="hit"><td>Sentence pipeline</td><td class="n">0.76</td><td class="n">28.4%</td></tr>
+      <tr><td>TF-IDF two-stage</td><td class="n">0.73</td><td class="n">27.4%</td></tr>
+      <tr><td>Rules v4</td><td class="n">0.72</td><td class="n">22.3%</td></tr>
+      <tr><td><i>AI labels</i></td><td class="n">–</td><td class="n">28.7%</td></tr></table>
+    </div>
+  </div>
+  <h3>Other checks (one line each if asked)</h3>
+  <ul class="small">
+    <li><b>Unseen company</b> (leave one company out, TF-IDF): κ drops to 0.55. Companies phrase things differently; this is the honest generalisation limit.</li>
+    <li><b>Later time period</b>: κ 0.70, so wording has not drifted much.</li>
+    <li><b>Calibration</b>: expected calibration error 0.07, so probabilities roughly mean what they say.</li>
+    <li><b>Ablations</b>: title only 0.44; no causal frame (any causal word) 0.50; company name visible vs masked made no gain (the model is not just memorising companies).</li>
+    <li><b>Population estimate three ways</b>: weighted 910-sample 32.3%, all labels 31.8%, pipeline on everything 31.6%. All agree.</li>
+  </ul>
+  <div class="say">The pipeline was built from 910 incidents. On 4,060 incidents it had never seen, it agrees with the labels about as well as on its own test set, and it gets the overall rate right to within half a point.</div>
+</section>
+
+<!-- B8 -->
+<section class="page">
+  <div class="eyebrow">Part B8 · 2.5 minutes (show these in the web app)</div>
+  <h2>Results</h2>
+  <div class="stats">
+    <div class="stat"><b>31.8%</b><span>of incidents state a cause (95% CI 30.5–33.1%). Two in three never say why.</span></div>
+    <div class="stat"><b>45%</b><span>of stated causes point at a third party; 49% internal.</span></div>
+    <div class="stat"><b>16%</b><span>of stated causes give mechanism and trigger; 34% only a category.</span></div>
+    <div class="stat"><b>8.7%</b><span>of incidents say the cause is known but never say what it is.</span></div>
+  </div>
+  <p class="small">All from AI labels on all 4,970 incidents. Excluding GitHub, which explains almost everything, the rate is 23.1%.</p>
+
+  <h3>1 · Companies differ enormously</h3>
+  <p>Among the 25 ranked companies, the median is 20%. GitHub 94.7% and Snowflake 91.2% at the top; Stripe 55%; most between 10% and 35%; Twilio 4.8%, Reddit 4.1% and Anthropic 3.2% at the bottom. 108 of the 300 company pairs differ significantly after Holm correction.</p>
+  <figure><img src="../results/figures/companies_disclosure.png" alt="Cause stated by company"><figcaption>Share of incidents stating a cause, by company, with 95% Wilson intervals.</figcaption></figure>
+</section>
+
+<section style="margin-top:10pt">
+  <h3>2 · When a cause is given, who gets it</h3>
+  <p>Overall it is close to an even split: internal 48.9%, external 45.1%. But companies differ: Stripe (99% external of stated) and Coinbase (97%) almost always point at partners, banks and networks, while GitHub (19%) and Anthropic (17%) mostly own the cause. Explanations usually name a component (level 2, 49%) rather than a mechanism (level 3, 16%).</p>
+  <figure><img src="../results/figures/who_and_how_specific.png" alt="Who and how specific"><figcaption>Locus and specificity of stated causes.</figcaption></figure>
+  <h3>3 · What goes with stating a cause</h3>
+  <ul>
+    <li><b>Longer, closely followed incidents</b>: 7+ updates 54.5% vs 1 update 28.5%. Duration is significant with company fixed effects (odds ratio 1.12 per log-minute, p = 0.001).</li>
+    <li><b>Critical impact</b>: 42.7% vs 25–33% for the others.</li>
+    <li><b>Edited after the fact</b>: incidents updated an hour or more later state a cause 78% vs 23%. Once company is controlled for this is not significant (it is mostly a company habit, retrospective summaries).</li>
+    <li><b>Over time</b> (excluding GitHub): 19.6% in 2024 → 24.2% in 2025 → 25.6% in 2026.</li>
+    <li><b>Postmortems rarely fill the gap</b>: of sampled silent incidents, Cloudflare 0/27 and Stripe 0/21 had a later blog postmortem.</li>
+  </ul>
+  <figure><img src="../results/figures/disclosure_drivers.png" alt="Disclosure drivers"><figcaption>Cause-stated rate by number of updates, impact and late editing.</figcaption></figure>
+</section>
+
+<!-- C -->
+<section class="page">
+  <div class="eyebrow">Part C · 3 minutes</div>
+  <h2>Web app demo script</h2>
+  <p>The web app turns the results around. Instead of “here is our dataset”, it asks “<b>which services do you depend on?</b>” and tells you what their status pages will probably tell you during the next outage. Everything runs in the browser from precomputed results; no incident text beyond one short excerpt per example is included.</p>
+
+  <div class="step"><div class="no">1</div><div><h3>Masthead and stat strip</h3><p>Point at the four-stage timeline (Identified is highlighted) and the four headline numbers.</p><div class="say">Roughly one in three incidents says why. When they do, it’s about half the time someone else’s fault.</div></div></div>
+  <div class="step"><div class="no">2</div><div><h3>Method switch (“Figures measured by”)</h3><p>Click <b>AI labels → Sentence pipeline → TF-IDF two-stage → Rules v4</b>. Every number on the page recomputes: stat strip, cards, ranking, drivers. The note under the switch says how each method works and how well it agrees with the labels on the 4,060 unseen incidents.</p><div class="say">The labels and our pipeline give nearly the same picture, 32% against 32%. The rules undercount at 25%, because they miss phrasings nobody wrote a pattern for. That’s why we built the pipeline.</div><p>Switch back to <b>AI labels</b> before continuing.</p></div></div>
+  <div class="step"><div class="no">3</div><div><h3>Your stack: presets</h3><p>Click <b>Typical SaaS startup</b> (GitHub, Vercel, Stripe, Slack, MongoDB, Twilio), then <b>AI product</b> (OpenAI, Anthropic, Supabase, Vercel, GitHub). The summary line gives the average for the chosen stack and names the most and least forthcoming service.</p></div></div>
+  <div class="step"><div class="no">4</div><div><h3>Company cards</h3><p>Each selected service gets a card: a plain-English reading (“rarely says what caused an outage… ask your account contact or watch for a postmortem”), the cause-stated rate with its 95% interval, the internal/external split, the share with mechanism and trigger, warning tags for short or sampled histories, and <b>Example updates</b>, real excerpts showing a stated cause (the sentence the pipeline picked) and a silent one.</p><div class="say">Compare GitHub and Twilio. GitHub explains 95% of incidents and mostly owns the cause. Twilio explains 5%.</div></div></div>
+  <div class="step"><div class="no">5</div><div><h3>Build your own stack</h3><p>Tap services in the category chips (Developer tools, Collaboration, Hosting, Data, Payments, Messaging, AI…) or click a row in <b>Every company, ranked</b>. The selection is remembered on reload. <b>Clear selection</b> resets it. Invite someone in the audience to name a service.</p></div></div>
+  <div class="step"><div class="no">6</div><div><h3>Ranking, drivers, systems, glossary</h3><p>Scroll through the ranking (asterisks mark short histories, shown but not comparable), <b>When causes get stated</b> (updates, impact, late edits), <b>How well can a model read these updates?</b> (the systems table) and <b>How to read these numbers</b> (definitions, and “what this is not”).</p></div></div>
+
+  <h3>What the app lets a user do, in one sentence</h3>
+  <div class="say">Pick the services you rely on and see how often their status pages explain an outage, who they tend to blame, and how specific they are. Read real examples, compare against every other company, and check the numbers hold up under four different measurement methods.</div>
+</section>
+
+<section style="margin-top:10pt">
+  <h2>Limitations (say these before someone asks)</h2>
+  <ul>
+    <li><b>AI labels.</b> One AI annotator (Claude), which also helped write the rules. No human inter-annotator agreement; only a 13-incident spot check (all agreed). All κ figures mean agreement with that annotator.</li>
+    <li><b>Cause spans partly mirror the rules</b>, which may flatter the sentence pipeline slightly.</li>
+    <li><b>Coverage.</b> Mostly Atlassian Statuspage sites, English only, nine companies with short histories, four large histories sampled.</li>
+    <li><b>Edited updates</b> show only their final wording, so we cannot see what was said live if it was later rewritten.</li>
+    <li><b>Wording is not truth.</b> We measure what was said, not whether it was correct or complete.</li>
+    <li>The pipeline over-calls “mixed” (about 10% against 0.3% in the labels), which is why the headline locus shares come from the labels.</li>
+  </ul>
+
+  <h2 style="margin-top:14pt">Likely questions</h2>
+  <dl class="qa">
+    <dt>Why not just use an LLM for everything?</dt><dd>We did use one to label. The pipeline is the cheap, transparent, reproducible measuring tool. It runs on 5,000 incidents in seconds, with no API cost, and agrees with the LLM at κ 0.76. It can also be rerun on next year’s data.</dd>
+    <dt>How do you know the AI labels are right?</dt><dd>A written guide with examples, a team spot check (13/13), and stable rates across three independent estimates. But we have no large human-labelled set, and we say so.</dd>
+    <dt>Why did DistilBERT lose to a word-count model?</dt><dd>About 800 training incidents is little data for a neural model. The decisive cues are a few phrases (“caused by”, “due to an upstream provider”), which word counts capture directly. And working at sentence level matters more than model size: the same word model applied to whole incidents scores 0.69.</dd>
+    <dt>Isn’t GitHub skewing everything?</dt><dd>Yes, somewhat. It has the most incidents and explains 95%. Excluding it, the rate is 23.1%. Both figures are reported.</dd>
+    <dt>Does silence mean they’re hiding something?</dt><dd>No. Holding back an unconfirmed cause is recommended practice. We only say what the page tells you, and that silence is rarely filled in later by a postmortem.</dd>
+    <dt>What does κ 0.76 mean in plain words?</dt><dd>On the 4,060 unseen incidents the model and the labels agree on 90% of yes/no calls (3,654 of 4,060). κ discounts the agreement you would get by chance. Above 0.6 is conventionally “substantial”, above 0.8 “almost perfect”.</dd>
+    <dt>Could a company game this?</dt><dd>Adding “caused by” plus a real reason would count, and that would be a good outcome. Empty phrases (“due to an issue”) are rejected by design.</dd>
+  </dl>
+
+  <h3>Where everything is</h3>
+  <p class="small">Repository <code>ranjithrd/NLP_EL_2026</code> (branch <code>main</code>). Report draft <code>docs/report_draft.md</code> · numbers <code>results/final_eval.json</code> · per-method results <code>results/population_methods.json</code> · charts <code>results/figures/</code> · web app <code>webapp/index.html</code> · this guide <code>docs/presentation_guide.pdf</code> (source <code>docs/presentation_guide.html</code>).</p>
+</section>
+
+</body>
+</html>
