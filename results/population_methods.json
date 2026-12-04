@@ -1,0 +1,47 @@
+{
+ "methods": {
+  "labels": "AI labels",
+  "sentence": "Sentence pipeline",
+  "tfidf": "TF-IDF two-stage",
+  "rules": "Rules v4"
+ },
+ "trained_on": 910,
+ "agreement_with_unseen_labels": {
+  "sentence": {
+   "n": 4060,
+   "disclosure_kappa": 0.755,
+   "disclosure_kappa_ci95": [
+    0.732,
+    0.777
+   ],
+   "locus_kappa": 0.688,
+   "specificity_qwk": 0.722,
+   "rate_on_unseen": 0.2845,
+   "label_rate_on_unseen": 0.2869
+  },
+  "tfidf": {
+   "n": 4060,
+   "disclosure_kappa": 0.727,
+   "disclosure_kappa_ci95": [
+    0.702,
+    0.75
+   ],
+   "locus_kappa": 0.682,
+   "specificity_qwk": 0.742,
+   "rate_on_unseen": 0.2739,
+   "label_rate_on_unseen": 0.2869
+  },
+  "rules": {
+   "n": 4060,
+   "disclosure_kappa": 0.721,
+   "disclosure_kappa_ci95": [
+    0.698,
+    0.745
+   ],
+   "locus_kappa": 0.672,
+   "specificity_qwk": 0.711,
+   "rate_on_unseen": 0.2229,
+   "label_rate_on_unseen": 0.2869
+  }
+ }
+}

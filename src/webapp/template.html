@@ -65,6 +65,14 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .linkbtn { background: none; border: 0; color: var(--accent); padding: 0; font-size: 0.9rem; }
 
+/* method switch */
+.method { display: grid; gap: 10px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); width: fit-content; max-width: 100%; }
+.seg button { border: 0; border-right: 1px solid var(--line); background: none; color: var(--ink-2); padding: 7px 14px; font-size: 0.9rem; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.mnote { color: var(--ink-2); font-size: 0.9rem; max-width: 80ch; }
+
 /* summary + cards */
 .summary { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; }
 .summary .big { font-family: var(--display); font-weight: 800; font-size: 1.7rem; }
@@ -134,7 +142,12 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
 </header>
 
 <main>
-  <section class="wrap">
+  <section class="wrap stack">
+    <div class="method">
+      <div class="eyebrow" id="method-l">Figures measured by</div>
+      <div class="seg" id="methods" role="group" aria-labelledby="method-l"></div>
+      <p class="mnote" id="mnote"></p>
+    </div>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -175,7 +188,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
         <dt>Specificity</dt><dd>1 names only a category (“an upstream provider”). 2 names a component or party (“our Redis cluster”, “an AWS outage”). 3 gives mechanism and trigger (“a migration exhausted the connection pool”).</dd>
         <dt>Claims known</dt><dd>The incident says the root cause is identified but never says what it is.</dd>
         <dt>What this is not</dt><dd>A measure of honesty or reliability. Not explaining a cause during an incident is often good practice, and some companies explain later in postmortems. We measure what the status page says.</dd>
-        <dt>Where the numbers come from</dt><dd>Every one of the 4,970 incidents was labelled by an AI annotator (Claude) following a written guide; the team spot-checked a sample and agreed with all of it. Company figures count those labels directly. A sentence-level model built from 910 of the labels agrees with the other 4,060 at κ 0.76, so the labels and the model tell the same story.</dd>
+        <dt>Where the numbers come from</dt><dd>Every one of the 4,970 incidents was labelled by an AI annotator (Claude) following a written guide; the team spot-checked a sample and agreed with all of it. By default the figures count those labels directly. The switch at the top recomputes everything with one of three automatic methods built from only 910 of the labels; the best, the sentence pipeline, agrees with the other 4,060 labels at κ 0.76, so the labels and the model tell the same story.</dd>
       </dl>
     </div>
   </section>
@@ -186,6 +199,15 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
 <script>
 const D = /*__DATA__*/null;
 const C = D.companies;
+const MNOTE = {
+  labels: "Counts the AI labels (Claude) on every incident directly. This is the reference the models are checked against.",
+  sentence: "Our pipeline: scores each sentence (with its neighbours) for “states a cause”, then classifies who is responsible and how specific the cause sentences are. Trained on 910 labelled incidents only.",
+  tfidf: "One word-count model reads the whole incident to decide if a cause is stated; two more decide who and how specific. Trained on 910 labelled incidents only.",
+  rules: "Hand-written patterns: a causal phrase (“caused by”, “due to”) attached to something that could be a cause. No training data."
+};
+const mstore = { get() { try { return localStorage.getItem("method"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem("method", v); } catch (e) {} } };
+let method = D.methods[mstore.get()] ? mstore.get() : "labels";
+const S = id => ({ ...C[id], ...D.methods[method].companies[id] });
 const pct = (x, d = 0) => x == null ? "–" : (100 * x).toFixed(d) + "%";
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) e.append(k); return e; };
 const store = { get() { try { return JSON.parse(localStorage.getItem("stack") || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem("stack", JSON.stringify(v)); } catch (e) {} } };
@@ -202,12 +224,24 @@ function read(c) {
   return s.join(" ");
 }
 
+function methods() {
+  const box = document.getElementById("methods");
+  for (const [k, m] of Object.entries(D.methods)) {
+    const b = el("button", { type: "button", "data-m": k, "aria-pressed": "false" }, m.name);
+    b.onclick = () => { method = k; mstore.set(k); render(); };
+    box.append(b);
+  }
+}
+
 function stats() {
-  const h = D.headline, box = document.getElementById("stats");
+  const h = D.methods[method].headline, box = document.getElementById("stats"), a = D.methods[method].agreement;
+  for (const b of document.querySelectorAll("#methods button")) b.setAttribute("aria-pressed", b.dataset.m === method);
+  document.getElementById("mnote").textContent = MNOTE[method] + (a ? ` On the ${a.n.toLocaleString()} incidents it never saw, it agrees with the AI labels at κ ${a.disclosure_kappa.toFixed(2)} for cause stated (labels: ${pct(a.label_rate_on_unseen, 1)} state a cause; this method: ${pct(a.rate_on_unseen, 1)}).` : "");
+  box.replaceChildren();
   const tiles = [[pct(h.rate), "of incidents state a cause", `95% interval ${pct(h.ci[0])}–${pct(h.ci[1])}`],
-                 [pct(h.external), "of stated causes point at a third party", `internal: ${pct(h.internal)}`],
-                 [pct(h.spec3), "of stated causes give mechanism and trigger", `category only: ${pct(h.spec1)}`],
-                 [pct(h.known_unstated), "say the cause is known but never say it", "“We have identified the root cause.”"]];
+                 [pct(h.external_only), "of stated causes point at a third party", `internal: ${pct(h.internal)}`],
+                 [pct(h.spec["3"]), "of stated causes give mechanism and trigger", `category only: ${pct(h.spec["1"])}`],
+                 [pct(h.known_unstated), "say the cause is known but never say it", method === "labels" || method === "rules" ? "“We have identified the root cause.”" : "detected by the rules for this method"]];
   for (const [b, c, s] of tiles) box.append(el("div", { class: "stat" }, el("div", { class: "big num" }, b), el("div", { class: "cap" }, c), el("div", { class: "src" }, s)));
   document.getElementById("scope").textContent = `${D.companies_total} status pages · Dec 2023 – Nov 2026 · ${D.generated.analysable.toLocaleString()} incidents`;
 }
@@ -237,7 +271,7 @@ function meterRow(label, v, ci) {
 }
 
 function card(id) {
-  const c = C[id];
+  const c = S(id);
   const head = el("div", { class: "head" }, el("h3", {}, c.name), el("span", { class: "tag num" }, `${c.n} incidents`));
   if (c.short) head.append(el("span", { class: "tag warn" }, c.short));
   if (c.sampled) head.append(el("span", { class: "tag" }, `${pct(c.sampled)} sample of history`));
@@ -259,24 +293,25 @@ function update() {
   store.set([...picked]);
   for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", picked.has(b.dataset.id));
   for (const b of document.querySelectorAll(".league button")) b.setAttribute("aria-pressed", picked.has(b.dataset.id));
-  const ids = [...picked].filter(id => C[id]).sort((a, b) => C[b].rate - C[a].rate);
+  const ids = [...picked].filter(id => C[id]).sort((a, b) => S(b).rate - S(a).rate);
   const sum = document.getElementById("summary"), cards = document.getElementById("cards");
   sum.replaceChildren(); cards.replaceChildren();
   if (!ids.length) { sum.append(el("div", { class: "empty" }, "Pick a preset or some services above to see what their status pages usually tell you.")); return; }
-  const avg = ids.reduce((s, id) => s + C[id].rate, 0) / ids.length;
-  const best = C[ids[0]], worst = C[ids[ids.length - 1]];
+  const avg = ids.reduce((s, id) => s + S(id).rate, 0) / ids.length;
+  const best = S(ids[0]), worst = S(ids[ids.length - 1]);
   const lines = [el("div", { class: "eyebrow" }, `${ids.length} service${ids.length > 1 ? "s" : ""} selected`),
     el("div", { class: "big" }, `About ${Math.round(avg * 10)} in 10 of their incidents say why.`)];
-  if (ids.length > 1) lines.push(el("p", { class: "read" }, `${best.name} explains most often (${pct(best.rate)}); ${worst.name} least often (${pct(worst.rate)}). The average across all ${D.companies_total} pages is ${pct(D.headline.rate)}.`));
+  if (ids.length > 1) lines.push(el("p", { class: "read" }, `${best.name} explains most often (${pct(best.rate)}); ${worst.name} least often (${pct(worst.rate)}). The average across all ${D.companies_total} pages is ${pct(D.methods[method].headline.rate)}.`));
   sum.append(el("div", { class: "summary" }, ...lines));
   for (const id of ids) cards.append(card(id));
 }
 
 function league() {
   const box = document.getElementById("league");
-  const ids = Object.keys(C).sort((a, b) => C[b].rate - C[a].rate);
+  box.replaceChildren();
+  const ids = Object.keys(C).sort((a, b) => S(b).rate - S(a).rate);
   for (const id of ids) {
-    const c = C[id];
+    const c = S(id);
     const m = el("div", { class: "meter" }, el("div", { class: "fill", style: `width:${100 * c.rate}%` }), el("div", { class: "ci", style: `left:${100 * c.ci[0]}%;width:${100 * (c.ci[1] - c.ci[0])}%` }));
     const nm = el("span", { class: "nm" }, c.name + (c.short || c.n < 30 ? " *" : ""));
     const b = el("button", { type: "button", "data-id": id, "aria-pressed": "false", "aria-label": `${c.name}: ${pct(c.rate)} state a cause. Toggle in your stack.` }, nm, m, el("span", { class: "val mono num", style: "text-align:right;font-size:.85rem" }, pct(c.rate)));
@@ -287,7 +322,8 @@ function league() {
 }
 
 function drivers() {
-  const box = document.getElementById("drivers"), d = D.drivers;
+  const box = document.getElementById("drivers"), d = D.methods[method].drivers;
+  box.replaceChildren();
   const panel = (title, rows, note) => { const p = el("div", { class: "panel" }, el("h3", {}, title)); for (const [k, v] of rows) p.append(meterRow(k, v)); if (note) p.append(el("p", { class: "read", style: "font-size:.85rem" }, note)); return p; };
   box.append(panel("By number of updates", Object.entries(d.updates).map(([k, v]) => [k === "1" ? "1 update" : `${k} updates`, v]), "Long, closely followed incidents explain more often."),
              panel("By declared impact", Object.entries(d.impact).map(([k, v]) => [k[0].toUpperCase() + k.slice(1), v]), "Critical incidents explain most often, though company habits matter more."),
@@ -305,9 +341,11 @@ function systems() {
   t.append(tb);
   const cv = D.cv || {};
   document.getElementById("sysnote").textContent = `Agreement with ${D.test_n} held-out labelled incidents (κ: 1 is perfect, 0 is chance). Models were trained on ${D.dev_n} others.` +
-    (cv.disclosure ? ` Testing the best model on all 910 labelled incidents in turn gives κ ${cv.disclosure.toFixed(2)} for cause stated, ${cv.locus.toFixed(2)} for who, and weighted κ ${D.cv_spec_qwk.toFixed(2)} for specificity.` : "");
+    (cv.disclosure ? ` Testing the best model on all 910 labelled incidents in turn gives κ ${cv.disclosure.toFixed(2)} for cause stated, ${cv.locus.toFixed(2)} for who, and weighted κ ${D.cv_spec_qwk.toFixed(2)} for specificity.` : "") +
+    " On the 4,060 incidents labelled later, which no model saw: " + Object.values(D.methods).filter(m => m.agreement).map(m => `${m.name} κ ${m.agreement.disclosure_kappa.toFixed(2)}`).join(", ") + ". Use the switch at the top to see every figure under each method.";
 }
 
-stats(); picker(); league(); drivers(); systems(); update();
+function render() { stats(); league(); drivers(); update(); }
+methods(); picker(); systems(); render();
 document.getElementById("foot").textContent = "Data: public status pages, collected 24 November 2026. Labels: AI-generated (Claude) under a written guide, spot-checked by the team. Measures wording, not honesty. Short excerpts only; each incident belongs to its company.";
 </script>
