@@ -23,7 +23,7 @@ Cloud providers post live updates during outages. From the text alone we measure
 5. **Disclosure often arrives late**: incidents whose updates were edited an hour or more after posting state a cause far more often (≈78% vs 23%), mostly retrospective summaries.
 6. **Status-page silence is rarely explained elsewhere**: of sampled silent incidents, almost none had a later blog postmortem (Cloudflare 0/27, Stripe 0/21).
 7. **Method**: a sentence-level pipeline (find the cause sentence, then classify it) beats rules, TF-IDF, MiniLM, SetFit and fine-tuned DistilBERT on all three questions. Quote the cross-validated figures over all 910 labels: κ 0.77 (disclosure), 0.71 (who), weighted κ 0.74 (specificity). Performance drops on companies the model has not seen.
-8. **Explorer**: an interactive page where you pick your stack and see what each status page usually tells you. A switch at the top recomputes every figure under one of four methods: the AI labels (default), the sentence pipeline, TF-IDF two-stage or rules v4. On the 4,060 incidents no model saw, their κ for cause stated is 0.76, 0.73 and 0.72 (`webapp/index.html`; per-method results from `python -m src.evaluation.population_methods`; private link https://claude.ai/artifact/6BRPrEQtsnTBgTDChMjCQv, share it from its Share menu).
+8. **Web app** (`webapp/`, run `python3 -m http.server 8000 --directory webapp`): `index.html` lets you pick your stack and see what each status page usually tells you. Every figure there comes from the sentence pipeline run over all 4,970 incidents (cause stated 31.6%). Note that the pipeline rates specificity higher than the labels (mechanism and trigger 38.8% against 16.2%) and gives external 40.5% against 45.1%, so quote label figures in the report. `pipeline.html` runs the trained pipeline live in the browser and traces each step on example or typed incidents; its JavaScript matches scikit-learn on 800 of 800 real incidents.
 
 ## Numbers
 
@@ -148,7 +148,7 @@ Median company 20.4% (range 3.2%–94.7%). 108 of 300 company pairs differ after
 | Population, company, timing, postmortem analyses | Done |
 | Charts | Done (`results/figures/`) |
 | Report draft | Done (`docs/report_draft.md`); needs your names, course details and a final read |
-| Results explorer web app | Done (`webapp/index.html`, with a method switch; rebuild with `python -m src.evaluation.population_methods` then `python -m src.webapp.build`) |
+| Results explorer web app | Done (`webapp/index.html` + `webapp/pipeline.html`; rebuild with `python -m src.evaluation.population_methods`, `python -m src.webapp.export_model`, then `python -m src.webapp.build`) |
 | Labelling the remaining 4,060 incidents | Done: all 4,970 AI-labelled; out-of-sample check κ 0.76 |
 | Data licence and right-of-reply decisions | To decide (`docs/datasheet.md`) |
 

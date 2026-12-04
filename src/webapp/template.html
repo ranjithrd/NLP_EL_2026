@@ -29,6 +29,13 @@ p { margin: 0; max-width: 68ch; }
 .mono { font-family: var(--mono); }
 .stack { display: grid; gap: 14px; }
 
+/* top nav */
+nav.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding-block: 10px; font-size: 0.9rem; }
+nav.top b { font-family: var(--display); margin-right: auto; }
+nav.top a { text-decoration: none; color: var(--ink-2); }
+nav.top a[aria-current] { color: var(--ink); font-weight: 600; }
+
 /* masthead */
 .mast { padding-block: 44px 28px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .mast .wrap { display: grid; gap: 18px; }
@@ -65,13 +72,9 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .linkbtn { background: none; border: 0; color: var(--accent); padding: 0; font-size: 0.9rem; }
 
-/* method switch */
-.method { display: grid; gap: 10px; }
-.seg { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); width: fit-content; max-width: 100%; }
-.seg button { border: 0; border-right: 1px solid var(--line); background: none; color: var(--ink-2); padding: 7px 14px; font-size: 0.9rem; }
-.seg button:last-child { border-right: 0; }
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+/* pipeline note */
 .mnote { color: var(--ink-2); font-size: 0.9rem; max-width: 80ch; }
+.mnote a, .read a, dd a { color: var(--accent); }
 
 /* summary + cards */
 .summary { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 8px; }
@@ -127,6 +130,9 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
 @media (prefers-reduced-motion: no-preference) { .meter .fill, .split i { transition: width 0.35s ease; } }
 </style>
 
+<nav class="top" aria-label="Site">
+  <div class="wrap"><b>We’ve identified the issue</b><a href="index.html" aria-current="page">Results</a><a href="pipeline.html">How the pipeline works</a></div>
+</nav>
 <header class="mast">
   <div class="wrap">
     <div class="eyebrow num" id="scope"></div>
@@ -143,11 +149,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
 
 <main>
   <section class="wrap stack">
-    <div class="method">
-      <div class="eyebrow" id="method-l">Figures measured by</div>
-      <div class="seg" id="methods" role="group" aria-labelledby="method-l"></div>
-      <p class="mnote" id="mnote"></p>
-    </div>
+    <p class="mnote" id="mnote"></p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -174,9 +176,9 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
   </section>
 
   <section class="wrap stack" aria-labelledby="sys-h">
-    <h2 id="sys-h">How well can a model read these updates?</h2>
+    <h2 id="sys-h">How far can you trust these numbers?</h2>
     <p class="read" id="sysnote"></p>
-    <div class="panel tablewrap"><table id="systems"></table></div>
+    <div class="grid2" id="systems"></div>
   </section>
 
   <section class="wrap stack" aria-labelledby="how-h">
@@ -186,9 +188,8 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
         <dt>Cause stated</dt><dd>An update says why the incident happened. Describing impact (“elevated errors”), fixes (“we rolled back a change”) or saying “the issue has been identified” does not count.</dd>
         <dt>Internal / external</dt><dd>Who the stated cause points at: the company’s own systems and changes, or a third party such as a cloud host, carrier, payment partner, customer, attacker, power or fibre. Causes that name both are counted as external here, so external shares per company run a few points high.</dd>
         <dt>Specificity</dt><dd>1 names only a category (“an upstream provider”). 2 names a component or party (“our Redis cluster”, “an AWS outage”). 3 gives mechanism and trigger (“a migration exhausted the connection pool”).</dd>
-        <dt>Claims known</dt><dd>The incident says the root cause is identified but never says what it is.</dd>
         <dt>What this is not</dt><dd>A measure of honesty or reliability. Not explaining a cause during an incident is often good practice, and some companies explain later in postmortems. We measure what the status page says.</dd>
-        <dt>Where the numbers come from</dt><dd>Every one of the 4,970 incidents was labelled by an AI annotator (Claude) following a written guide; the team spot-checked a sample and agreed with all of it. By default the figures count those labels directly. The switch at the top recomputes everything with one of three automatic methods built from only 910 of the labels; the best, the sentence pipeline, agrees with the other 4,060 labels at κ 0.76, so the labels and the model tell the same story.</dd>
+        <dt>Where the numbers come from</dt><dd>Our sentence pipeline reads every update sentence, finds the ones that state a cause, and decides who is responsible and how specific the cause is. It was trained on 910 incidents labelled by an AI annotator (Claude) following a written guide, spot-checked by the team, and checked against 4,060 more labelled incidents it never saw. <a href="pipeline.html">See it work step by step</a>.</dd>
       </dl>
     </div>
   </section>
@@ -199,15 +200,7 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 0.85rem; }
 <script>
 const D = /*__DATA__*/null;
 const C = D.companies;
-const MNOTE = {
-  labels: "Counts the AI labels (Claude) on every incident directly. This is the reference the models are checked against.",
-  sentence: "Our pipeline: scores each sentence (with its neighbours) for “states a cause”, then classifies who is responsible and how specific the cause sentences are. Trained on 910 labelled incidents only.",
-  tfidf: "One word-count model reads the whole incident to decide if a cause is stated; two more decide who and how specific. Trained on 910 labelled incidents only.",
-  rules: "Hand-written patterns: a causal phrase (“caused by”, “due to”) attached to something that could be a cause. No training data."
-};
-const mstore = { get() { try { return localStorage.getItem("method"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem("method", v); } catch (e) {} } };
-let method = D.methods[mstore.get()] ? mstore.get() : "labels";
-const S = id => ({ ...C[id], ...D.methods[method].companies[id] });
+const S = id => C[id];
 const pct = (x, d = 0) => x == null ? "–" : (100 * x).toFixed(d) + "%";
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) e.append(k); return e; };
 const store = { get() { try { return JSON.parse(localStorage.getItem("stack") || "null"); } catch (e) { return null; } }, set(v) { try { localStorage.setItem("stack", JSON.stringify(v)); } catch (e) {} } };
@@ -218,30 +211,19 @@ function read(c) {
   const s = [`${c.name} ${band(c.rate)} (${pct(c.rate)} of ${c.n} incidents).`];
   if (c.stated >= 5 && c.external != null) s.push(c.external >= 0.6 ? "When it does, it usually points at a third party such as a provider, carrier or partner." : c.external <= 0.35 ? "When it does, it usually owns the cause." : "When it does, causes are split between its own systems and third parties.");
   if (c.spec && c.stated >= 5) { if (c.spec["3"] >= 0.35) s.push("Explanations often include the mechanism and what triggered it."); else if (c.spec["1"] >= 0.4) s.push("Explanations are often only a category, such as “an upstream issue”."); }
-  if (c.known_unstated >= 0.1) s.push(`In ${pct(c.known_unstated)} of incidents it says the root cause is known without saying what it is.`);
   if (c.edited_late >= 0.5) s.push("Most incidents are updated afterwards with a written summary, so check back after it resolves.");
   if (c.rate < 0.2) s.push("Expect to learn little from the status page itself; ask your account contact or watch for a postmortem.");
   return s.join(" ");
 }
 
-function methods() {
-  const box = document.getElementById("methods");
-  for (const [k, m] of Object.entries(D.methods)) {
-    const b = el("button", { type: "button", "data-m": k, "aria-pressed": "false" }, m.name);
-    b.onclick = () => { method = k; mstore.set(k); render(); };
-    box.append(b);
-  }
-}
-
 function stats() {
-  const h = D.methods[method].headline, box = document.getElementById("stats"), a = D.methods[method].agreement;
-  for (const b of document.querySelectorAll("#methods button")) b.setAttribute("aria-pressed", b.dataset.m === method);
-  document.getElementById("mnote").textContent = MNOTE[method] + (a ? ` On the ${a.n.toLocaleString()} incidents it never saw, it agrees with the AI labels at κ ${a.disclosure_kappa.toFixed(2)} for cause stated (labels: ${pct(a.label_rate_on_unseen, 1)} state a cause; this method: ${pct(a.rate_on_unseen, 1)}).` : "");
-  box.replaceChildren();
+  const h = D.headline, box = document.getElementById("stats"), r = D.reliability;
+  const note = document.getElementById("mnote");
+  note.append(`Every figure on this page is measured by our sentence pipeline, run over all ${D.generated.analysable.toLocaleString()} incidents. `, el("a", { href: "pipeline.html" }, "See how it works"), ".");
   const tiles = [[pct(h.rate), "of incidents state a cause", `95% interval ${pct(h.ci[0])}–${pct(h.ci[1])}`],
                  [pct(h.external_only), "of stated causes point at a third party", `internal: ${pct(h.internal)}`],
                  [pct(h.spec["3"]), "of stated causes give mechanism and trigger", `category only: ${pct(h.spec["1"])}`],
-                 [pct(h.known_unstated), "say the cause is known but never say it", method === "labels" || method === "rules" ? "“We have identified the root cause.”" : "detected by the rules for this method"]];
+                 [r.unseen_kappa.toFixed(2), "agreement with labels on incidents the pipeline never saw (κ)", `${r.unseen_n.toLocaleString()} incidents · 1 = perfect, 0 = chance`]];
   for (const [b, c, s] of tiles) box.append(el("div", { class: "stat" }, el("div", { class: "big num" }, b), el("div", { class: "cap" }, c), el("div", { class: "src" }, s)));
   document.getElementById("scope").textContent = `${D.companies_total} status pages · Dec 2023 – Nov 2026 · ${D.generated.analysable.toLocaleString()} incidents`;
 }
@@ -301,7 +283,7 @@ function update() {
   const best = S(ids[0]), worst = S(ids[ids.length - 1]);
   const lines = [el("div", { class: "eyebrow" }, `${ids.length} service${ids.length > 1 ? "s" : ""} selected`),
     el("div", { class: "big" }, `About ${Math.round(avg * 10)} in 10 of their incidents say why.`)];
-  if (ids.length > 1) lines.push(el("p", { class: "read" }, `${best.name} explains most often (${pct(best.rate)}); ${worst.name} least often (${pct(worst.rate)}). The average across all ${D.companies_total} pages is ${pct(D.methods[method].headline.rate)}.`));
+  if (ids.length > 1) lines.push(el("p", { class: "read" }, `${best.name} explains most often (${pct(best.rate)}); ${worst.name} least often (${pct(worst.rate)}). The average across all ${D.companies_total} pages is ${pct(D.headline.rate)}.`));
   sum.append(el("div", { class: "summary" }, ...lines));
   for (const id of ids) cards.append(card(id));
 }
@@ -322,7 +304,7 @@ function league() {
 }
 
 function drivers() {
-  const box = document.getElementById("drivers"), d = D.methods[method].drivers;
+  const box = document.getElementById("drivers"), d = D.drivers;
   box.replaceChildren();
   const panel = (title, rows, note) => { const p = el("div", { class: "panel" }, el("h3", {}, title)); for (const [k, v] of rows) p.append(meterRow(k, v)); if (note) p.append(el("p", { class: "read", style: "font-size:.85rem" }, note)); return p; };
   box.append(panel("By number of updates", Object.entries(d.updates).map(([k, v]) => [k === "1" ? "1 update" : `${k} updates`, v]), "Long, closely followed incidents explain more often."),
@@ -331,21 +313,14 @@ function drivers() {
 }
 
 function systems() {
-  const t = document.getElementById("systems");
-  t.append(el("thead", {}, el("tr", {}, el("th", {}, "System"), el("th", {}, "Cause stated (κ)"), el("th", {}, "Who (κ)"), el("th", {}, "How specific (weighted κ)"))));
-  const tb = el("tbody");
-  D.systems.forEach((s, i) => {
-    const cell = v => el("td", { class: "k" }, v == null ? "–" : (() => { const f = el("span"); f.append(el("span", { class: "kbar", style: `width:${Math.max(0, v) * 90}px` }), v.toFixed(2)); return f; })());
-    tb.append(el("tr", { class: i === 0 ? "best" : "" }, el("td", {}, s.name), cell(s.disclosure), cell(s.locus), cell(s.spec)));
-  });
-  t.append(tb);
-  const cv = D.cv || {};
-  document.getElementById("sysnote").textContent = `Agreement with ${D.test_n} held-out labelled incidents (κ: 1 is perfect, 0 is chance). Models were trained on ${D.dev_n} others.` +
-    (cv.disclosure ? ` Testing the best model on all 910 labelled incidents in turn gives κ ${cv.disclosure.toFixed(2)} for cause stated, ${cv.locus.toFixed(2)} for who, and weighted κ ${D.cv_spec_qwk.toFixed(2)} for specificity.` : "") +
-    " On the 4,060 incidents labelled later, which no model saw: " + Object.values(D.methods).filter(m => m.agreement).map(m => `${m.name} κ ${m.agreement.disclosure_kappa.toFixed(2)}`).join(", ") + ". Use the switch at the top to see every figure under each method.";
+  const r = D.reliability, box = document.getElementById("systems");
+  const tile = (big, cap, sub) => el("div", { class: "panel" }, el("div", { class: "eyebrow" }, sub), el("div", { style: "font-family:var(--display);font-weight:800;font-size:2rem" }, big), el("p", { class: "read" }, cap));
+  box.append(tile(`κ ${r.unseen_kappa.toFixed(2)}`, `Agreement on “cause stated” with ${r.unseen_n.toLocaleString()} labelled incidents the pipeline never saw (95% interval ${r.unseen_ci[0].toFixed(2)}–${r.unseen_ci[1].toFixed(2)}). Who: κ ${r.unseen_locus.toFixed(2)}. How specific: weighted κ ${r.unseen_spec.toFixed(2)}.`, "Out of sample"),
+             tile(`${pct(r.pipeline_rate, 1)} vs ${pct(r.label_rate, 1)}`, "Share stating a cause on those incidents, pipeline against labels. Its misses and false alarms cancel out, so totals are close to unbiased.", "Overall rate"),
+             tile(`κ ${r.test_kappa.toFixed(2)}`, `On the ${r.test_n} locked test incidents, set aside before any model was built (κ ${r.cv_kappa.toFixed(2)} when each of the ${r.trained_on} training incidents is tested in turn).`, "Locked test"));
+  document.getElementById("sysnote").append(`The pipeline was trained on ${r.trained_on} incidents labelled by an AI annotator (Claude) and checked against labels it never saw. κ is agreement corrected for chance: 1 is perfect, 0 is chance; above 0.6 is substantial. `, el("a", { href: "pipeline.html" }, "Step through the pipeline"), ".");
 }
 
-function render() { stats(); league(); drivers(); update(); }
-methods(); picker(); systems(); render();
+stats(); picker(); league(); drivers(); systems(); update();
 document.getElementById("foot").textContent = "Data: public status pages, collected 24 November 2026. Labels: AI-generated (Claude) under a written guide, spot-checked by the team. Measures wording, not honesty. Short excerpts only; each incident belongs to its company.";
 </script>

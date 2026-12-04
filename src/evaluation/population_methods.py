@@ -1,6 +1,6 @@
 """Per-incident results for every analysable incident under each measurement method, for the method picker in the web app.
 
-    python -m src.evaluation.population_methods   # -> results/population_methods.jsonl, results/population_methods.json
+    python -m src.evaluation.population_methods   # -> results/population_methods.jsonl, results/population_methods.json, results/pipeline_predictions.jsonl
 Methods: the AI labels themselves, and three automatic systems trained (or written) using only the 910 sampled labels.
 Because the other 4,060 incidents were labelled later, each system is also scored against those unseen labels.
 Only ids and labels are written, never incident text.
@@ -44,6 +44,10 @@ def main():
     with open(RESULTS / "population_methods.jsonl", "w", encoding="utf-8", newline="\n") as fh:
         for i in reps:
             fh.write(json.dumps({"incident_id": i, **{m: [int(p[i]["cause_stated"]), p[i]["locus"], p[i]["specificity"], int(p[i]["claims_known_unstated"])] for m, p in pred.items()}}) + "\n")
+    with open(RESULTS / "pipeline_predictions.jsonl", "w", encoding="utf-8", newline="\n") as fh:  # the production pipeline, used by the web app
+        for i in reps:
+            fh.write(json.dumps({"incident_id": i, "cause_stated": sent[i]["cause_stated"], "locus": sent[i]["locus"], "specificity": sent[i]["specificity"],
+                                 "p": round(sent[i]["p"], 4), "top_key": sent[i].get("top_key")}) + "\n")
     R = [i for i in reps if i in rest]
     y = [bool(rest[i]["cause_stated"]) for i in R]
     unseen = {}

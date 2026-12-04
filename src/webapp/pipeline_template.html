@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the Pipeline Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --ink: #141820; --ink-2: #4d5664; --muted: #7a8391; --line: #dde1e7; --line-2: #eceef2;
+  --internal: #2a78d6; --external: #eb6834; --other: #1a9e6f; --mixed: #8a63d2; --accent: #2a78d6; --accent-ink: #ffffff; --chip: #eef3fb;
+  --pos: #2a78d6; --pos-bg: #e3eefb; --neg: #7a8391; --neg-bg: #eef0f3; --hit: #f2f7fd; --warn-bg: #fff6e5; --warn-ink: #7a4b00;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1218; --surface: #171b23; --ink: #eef0f4; --ink-2: #b7bfcb; --muted: #8a93a1; --line: #2a303b; --line-2: #222731;
+  --internal: #4a92ea; --external: #e8743f; --other: #2bb383; --mixed: #a07ee6; --accent: #4a92ea; --accent-ink: #0b0e13; --chip: #1d2735;
+  --pos: #6aa8f0; --pos-bg: #1b2a40; --neg: #9aa3b0; --neg-bg: #232833; --hit: #18222f; --warn-bg: #2e2412; --warn-ink: #f2c46b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1218; --surface: #171b23; --ink: #eef0f4; --ink-2: #b7bfcb; --muted: #8a93a1; --line: #2a303b; --line-2: #222731;
+  --internal: #4a92ea; --external: #e8743f; --other: #2bb383; --mixed: #a07ee6; --accent: #4a92ea; --accent-ink: #0b0e13; --chip: #1d2735;
+  --pos: #6aa8f0; --pos-bg: #1b2a40; --neg: #9aa3b0; --neg-bg: #232833; --hit: #18222f; --warn-bg: #2e2412; --warn-ink: #f2c46b; color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.04; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; max-width: 72ch; }
+a { color: var(--accent); }
+.eyebrow { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 1.06rem; }
+.read { color: var(--ink-2); font-size: 0.93rem; }
+.mono { font-family: var(--mono); }
+.num { font-variant-numeric: tabular-nums; }
+.stack { display: grid; gap: 12px; }
+section { padding-block: 34px 6px; }
+nav.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding-block: 10px; font-size: 0.9rem; }
+nav.top b { font-family: var(--display); margin-right: auto; }
+nav.top a { text-decoration: none; color: var(--ink-2); }
+nav.top a[aria-current] { color: var(--ink); font-weight: 600; }
+header.mast { background: var(--surface); border-bottom: 1px solid var(--line); padding-block: 36px 30px; }
+header.mast .wrap { display: grid; gap: 14px; }
+
+/* overview */
+.flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; counter-reset: s; }
+.flow div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; align-content: start; position: relative; }
+.flow div b { font-size: 0.92rem; }
+.flow div span { font-size: 0.82rem; color: var(--ink-2); }
+.flow div i { font-style: normal; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.flow .key { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.flow .key span, .flow .key i { color: var(--accent-ink); opacity: 0.9; }
+@media (max-width: 860px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* playground */
+.play { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .play { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.editor { position: sticky; top: 12px; }
+@media (max-width: 900px) { .editor { position: static; } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; cursor: pointer; }
+.chipbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 12px; font-size: 0.86rem; }
+.chipbtn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label { font-size: 0.8rem; color: var(--muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.05em; }
+input[type=text], textarea { width: 100%; font: inherit; font-size: 0.93rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+textarea { min-height: 260px; resize: vertical; line-height: 1.5; }
+.hint { font-size: 0.8rem; color: var(--muted); }
+
+.step { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+.step + .step { border-top: 1px solid var(--line-2); padding-top: 14px; }
+.no { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-family: var(--display); font-size: 0.9rem; }
+.step .body { display: grid; gap: 8px; min-width: 0; }
+.what { font-size: 0.88rem; color: var(--ink-2); }
+
+/* sentence table */
+.sents { display: grid; gap: 4px; }
+.srow { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 7.5rem; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; }
+.srow:hover { background: var(--line-2); }
+.srow:focus-visible { outline: 2px solid var(--accent); }
+.srow.hit { background: var(--hit); }
+.srow.hit .txt { font-weight: 600; }
+.srow[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.srow .k { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+.srow .txt { overflow-wrap: anywhere; }
+.pbar { position: relative; height: 10px; background: var(--line-2); border-radius: 5px; }
+.pbar i { position: absolute; inset: 0 auto 0 0; background: var(--muted); border-radius: 5px; }
+.srow.hit .pbar i { background: var(--accent); }
+.pbar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px dashed var(--ink-2); opacity: 0.6; }
+.pcell { display: grid; grid-template-columns: minmax(0, 1fr) 2.6rem; gap: 6px; align-items: center; }
+.pcell span { font-family: var(--mono); font-size: 0.8rem; text-align: right; }
+.updlab { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin: 6px 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* word contributions */
+.words { display: flex; flex-wrap: wrap; gap: 5px; }
+.w { font-family: var(--mono); font-size: 0.8rem; border-radius: 5px; padding: 2px 7px; }
+.w.pos { background: var(--pos-bg); color: var(--pos); }
+.w.neg { background: var(--neg-bg); color: var(--neg); }
+.w.ctx { border: 1px dashed currentColor; }
+.w small { opacity: 0.75; margin-left: 4px; }
+
+.verdict { border-radius: 10px; padding: 12px 14px; font-weight: 600; }
+.verdict.yes { background: var(--hit); border: 1px solid var(--accent); }
+.verdict.no { background: var(--line-2); border: 1px solid var(--line); }
+.split { display: flex; height: 14px; border-radius: 7px; overflow: hidden; gap: 2px; background: var(--line-2); }
+.split i { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.78rem; color: var(--ink-2); }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: -1px; }
+.lrow { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 10px; align-items: center; font-size: 0.85rem; }
+table.q { border-collapse: collapse; width: 100%; font-size: 0.86rem; }
+table.q th, table.q td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line-2); }
+table.q th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+table.q td.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.out { font-family: var(--mono); font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+.out b { color: var(--accent); font-weight: 500; }
+.tablewrap { overflow-x: auto; }
+
+/* checks */
+.cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.big { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.05; }
+.tech { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.88rem; }
+.tech th, .tech td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.tech th { font-family: var(--mono); font-weight: 500; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+footer { padding-block: 36px 52px; color: var(--muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: no-preference) { .pbar i, .split i { transition: width 0.25s ease; } }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site">
+  <div class="wrap"><b>We’ve identified the issue</b><a href="index.html">Results</a><a href="pipeline.html" aria-current="page">How the pipeline works</a></div>
+</nav>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Methodology</div>
+    <h1>How the pipeline reads a status page</h1>
+    <p class="lede">Every figure in the results comes from this pipeline, run over all 4,970 incidents. It runs here in your browser, with the exact weights we trained. Pick an example or write your own updates, and follow each step.</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap stack" aria-labelledby="idea-h">
+    <h2 id="idea-h">Find the sentence that says why, then judge only that sentence</h2>
+    <p class="read">An incident has about ten sentences, and usually only one explains the outage. Read as one block, that sentence gets drowned out by “investigating”, “monitoring” and “resolved”. So the pipeline scores every sentence on its own, and decides who is responsible and how specific the cause is from the cause sentences alone.</p>
+    <div class="flow" aria-label="The six steps">
+      <div><i>1</i><b>Split</b><span>Title and every update sentence</span></div>
+      <div><i>2</i><b>Read the words</b><span>Words and word pairs, plus the neighbouring sentences</span></div>
+      <div class="key"><i>3</i><b>Score</b><span>Chance each sentence states a cause</span></div>
+      <div><i>4</i><b>Decide</b><span>Any sentence at 50% or more: cause stated</span></div>
+      <div><i>5</i><b>Who</b><span>Internal, external or unclear, from the cause sentences</span></div>
+      <div><i>6</i><b>How specific</b><span>Category, named component, or mechanism and trigger</span></div>
+    </div>
+  </section>
+
+  <section class="wrap stack" aria-labelledby="try-h">
+    <h2 id="try-h">Try it</h2>
+    <div class="play">
+      <div class="panel editor">
+        <div class="eyebrow">Example incidents (written for this demo)</div>
+        <div class="chips" id="examples"></div>
+        <div class="stack" style="gap:4px"><label for="title">Incident title</label><input type="text" id="title"></div>
+        <div class="stack" style="gap:4px"><label for="updates">Updates, oldest first</label><textarea id="updates" spellcheck="false"></textarea>
+          <div class="hint">Leave a blank line between updates. Edit anything and the steps on the right update as you type.</div></div>
+      </div>
+      <div class="panel" id="trace" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="wrap stack" aria-labelledby="chk-h">
+    <h2 id="chk-h">How it was trained and checked</h2>
+    <p class="read" id="chknote"></p>
+    <div class="cards3" id="checks"></div>
+    <div class="panel tablewrap">
+      <table class="tech">
+        <tr><th>Step</th><th>What it is, technically</th><th>Learned from</th></tr>
+        <tr><td>1 Split</td><td>Title plus each update split at line breaks and sentence-ending punctuation (timestamps such as “14:05 UTC.” are kept whole).</td><td>Fixed rules</td></tr>
+        <tr><td>2 Read the words</td><td>TF-IDF: counts of single words and word pairs, damped (1 + log count), weighted by rarity, scaled to unit length. A second TF-IDF over the sentences before and after, single words only, weighted 0.4.</td><td id="t-vocab">Vocabulary from the training sentences</td></tr>
+        <tr><td>3 Score</td><td>Logistic regression: a weighted sum of the word values, turned into a probability.</td><td id="t-sent">Training sentences, marked cause / not cause</td></tr>
+        <tr><td>4 Decide</td><td>Cause stated if any sentence scores 0.5 or more.</td><td>Fixed threshold</td></tr>
+        <tr><td>5 Who</td><td>Logistic regression over internal, external, mixed and unclear. Votes from each cause sentence are weighted by its step-3 score. Mixed if internal and external each hold more than 35%.</td><td id="t-cause">Cause sentences only</td></tr>
+        <tr><td>6 How specific</td><td>Ordinal model: two logistic regressions ask “above level 1?” and “above level 2?”. The level is 1 plus the number of yeses. The incident takes the highest level of its cause sentences.</td><td>Cause sentences only</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+
+<script>
+/*__CORE__*/
+const MODEL = /*__MODEL__*/null;
+const EXAMPLES = /*__EXAMPLES__*/null;
+const REL = /*__REL__*/null;
+const PL = createPipeline(MODEL);
+const pct = (x, d = 0) => (100 * x).toFixed(d) + "%";
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null) e.append(k); return e; };
+const LCOL = { internal: "var(--internal)", external: "var(--external)", mixed: "var(--mixed)", unclear: "var(--other)" };
+const SPEC = { 1: "category only", 2: "names a component or party", 3: "mechanism and trigger" };
+let chosen = null, current = 0;
+
+function toText(e) { return e.updates.map(u => u.join(" ")).join("\n\n"); }
+function parse() {
+  const raw = document.getElementById("updates").value;
+  return raw.split(/\n\s*\n/).map(b => PL.split(b)).filter(u => u.length);
+}
+
+function step(n, title, what, ...body) {
+  return el("div", { class: "step" }, el("div", { class: "no", "aria-hidden": "true" }, n), el("div", { class: "body" }, el("h3", {}, title), what ? el("p", { class: "what" }, what) : null, ...body));
+}
+function splitBar(dist, order) {
+  const bar = el("div", { class: "split", role: "img", "aria-label": order.map(k => `${k} ${pct(dist[k] || 0)}`).join(", ") });
+  for (const k of order) bar.append(el("i", { style: `width:${100 * (dist[k] || 0)}%;background:${LCOL[k]}` }));
+  return bar;
+}
+
+function render() {
+  const t = PL.run(document.getElementById("title").value, parse());
+  const box = document.getElementById("trace");
+  box.replaceChildren();
+  if (!t.rows.length) return;
+  if (chosen === null || !t.rows.find(r => r.key === chosen)) chosen = t.top || t.rows.reduce((a, b) => b.p > a.p ? b : a).key;
+  const sel = t.rows.find(r => r.key === chosen);
+  const nUpd = new Set(t.rows.filter(r => r.update >= 0).map(r => r.update)).size;
+
+  // 1
+  box.append(step(1, "Split into sentences", `The title plus every sentence of every update: ${t.rows.length} rows from ${nUpd} update${nUpd === 1 ? "" : "s"}. Each row keeps its neighbours, because a cause can be spread across two sentences.`));
+
+  // 2 + 3
+  const list = el("div", { class: "sents" });
+  let lastU = null;
+  for (const r of t.rows) {
+    if (r.update !== lastU) { list.append(el("div", { class: "updlab" }, r.update < 0 ? "Title" : `Update ${r.update + 1}`)); lastU = r.update; }
+    const b = el("button", { class: "srow" + (r.hit ? " hit" : ""), type: "button", "aria-pressed": String(r.key === chosen), "aria-label": `${r.text}: ${pct(r.p)} chance of stating a cause. Show its words.` },
+      el("span", { class: "k" }, r.key), el("span", { class: "txt" }, r.text),
+      el("span", { class: "pcell" }, el("span", { class: "pbar" }, el("i", { style: `width:${100 * r.p}%` })), el("span", {}, pct(r.p))));
+    b.onclick = () => { chosen = r.key; render(); };
+    list.append(b);
+  }
+  const top = sel.contrib.filter(c => Math.abs(c.c) > 0.004).slice(0, 14);
+  const words = el("div", { class: "words" });
+  for (const c of top) words.append(el("span", { class: "w " + (c.c > 0 ? "pos" : "neg") + (c.ctx ? " ctx" : ""), title: c.ctx ? "from a neighbouring sentence" : "from this sentence" }, c.term, el("small", {}, (c.c > 0 ? "+" : "−") + Math.abs(c.c).toFixed(2))));
+  const known = sel.x.filter(f => !f.ctx).length;
+  box.append(step(2, "Read the words", null,
+    el("p", { class: "what" }, `Each sentence becomes numbers: how much each word and word pair matters to it, weighted by how rare the word is. Selected: `, el("b", {}, `“${sel.text}”`), `. It has ${known} known words and pairs. The ones that moved its score most are below, blue towards “cause” and grey away. Dashed ones come from the neighbouring sentences.`),
+    top.length ? words : el("p", { class: "hint" }, "None of these words appeared in training, so the sentence scores near the baseline.")));
+  box.append(step(3, "Score every sentence", "A logistic regression adds up those word weights into the chance that the sentence states a cause. The dashed line is the 50% cut-off. Click a sentence to see its words in step 2.", list));
+
+  // 4
+  box.append(step(4, "Decide for the incident", null, t.cause_stated
+    ? el("div", { class: "verdict yes" }, `Cause stated. ${t.hits.length === 1 ? "One sentence passes" : `${t.hits.length} sentences pass`} the 50% cut-off.`)
+    : el("div", { class: "verdict no" }, `No cause stated. The highest score is ${pct(Math.max(...t.rows.map(r => r.p)))}, below the 50% cut-off. Who and how specific do not apply.`)));
+
+  if (t.cause_stated) {
+    // 5
+    const order = ["internal", "external", "mixed", "unclear"];
+    const per = el("div", { class: "stack", style: "gap:6px" });
+    for (const r of t.hits) per.append(el("div", { class: "lrow" }, el("span", { class: "mono", style: "font-size:.75rem;color:var(--muted)" }, r.key), splitBar(r.locus, order)));
+    per.append(el("div", { class: "lrow" }, el("span", { class: "mono", style: "font-size:.75rem;font-weight:600" }, "total"), splitBar(t.totals, order)));
+    const leg = el("div", { class: "legend" }, ...order.map(k => el("span", { style: `--c:${LCOL[k]}` }, `${k[0].toUpperCase() + k.slice(1)} ${pct(t.totals[k])}`)));
+    box.append(step(5, "Who is responsible?", `A second model, trained only on cause sentences, splits each one between internal, external, mixed and unclear. Votes are weighted by each sentence’s step-3 score. The largest total wins, and if internal and external both hold more than 35% the cause is mixed.`,
+      per, leg, el("div", { class: "verdict yes" }, t.mixed ? "Mixed: internal and external both above 35%." : `${t.locus[0].toUpperCase() + t.locus.slice(1)}.`)));
+    // 6
+    const tb = el("table", { class: "q" }, el("tr", {}, el("th", {}, "Sentence"), el("th", { class: "n" }, "Above 1?"), el("th", { class: "n" }, "Above 2?"), el("th", {}, "Level")));
+    for (const r of t.hits) tb.append(el("tr", {}, el("td", { class: "mono", style: "font-size:.8rem" }, r.key), el("td", { class: "n" }, pct(r.specQ[0])), el("td", { class: "n" }, pct(r.specQ[1])), el("td", {}, `${r.spec} · ${SPEC[r.spec]}`)));
+    box.append(step(6, "How specific?", "Two more yes/no models ask: is it more than a bare category, and does it give mechanism and trigger? Each yes adds a level. The incident takes its highest level.", el("div", { class: "tablewrap" }, tb),
+      el("div", { class: "verdict yes" }, `Level ${t.specificity}: ${SPEC[t.specificity]}.`)));
+  }
+  // output
+  const top1 = t.rows.find(r => r.key === t.top);
+  box.append(step("✓", "What the pipeline records", "These four values per incident are what the results page counts.",
+    el("div", { class: "out" },
+      el("div", {}, "cause_stated: ", el("b", {}, String(t.cause_stated))), el("div", {}, "who:          ", el("b", {}, t.locus)),
+      el("div", {}, "specificity:  ", el("b", {}, String(t.specificity))), el("div", {}, "quote:        ", el("b", {}, top1 ? `“${top1.text}”` : "none")))));
+}
+
+function load(i) {
+  current = i; chosen = null;
+  document.getElementById("title").value = EXAMPLES[i].title;
+  document.getElementById("updates").value = toText(EXAMPLES[i]);
+  for (const b of document.querySelectorAll("#examples button")) b.setAttribute("aria-pressed", String(+b.dataset.i === i));
+  render();
+}
+
+EXAMPLES.forEach((e, i) => { const b = el("button", { class: "chipbtn", type: "button", "data-i": i, "aria-pressed": "false" }, e.name); b.onclick = () => load(i); document.getElementById("examples").append(b); });
+let timer;
+for (const id of ["title", "updates"]) document.getElementById(id).addEventListener("input", () => {
+  for (const b of document.querySelectorAll("#examples button")) b.setAttribute("aria-pressed", "false");
+  clearTimeout(timer); timer = setTimeout(render, 120);
+});
+
+const n = MODEL.trained_on;
+document.getElementById("chknote").textContent = `Trained on ${n.incidents} incidents (${n.sentences.toLocaleString()} sentences, ${n.cause_sentences} of them cause sentences) labelled by an AI annotator (Claude) following a written guide, and spot-checked by the team. Then checked against labels it was never trained on. κ is agreement corrected for chance: 1 is perfect, 0 is chance, above 0.6 is substantial.`;
+const card = (big, cap, sub) => el("div", { class: "panel" }, el("div", { class: "eyebrow" }, sub), el("div", { class: "big" }, big), el("p", { class: "read" }, cap));
+document.getElementById("checks").append(
+  card(`κ ${REL.unseen_kappa.toFixed(2)}`, `On ${REL.unseen_n.toLocaleString()} labelled incidents it never saw. Who: κ ${REL.unseen_locus.toFixed(2)}. How specific: weighted κ ${REL.unseen_spec.toFixed(2)}.`, "Out of sample"),
+  card(`${pct(REL.pipeline_rate, 1)} vs ${pct(REL.label_rate, 1)}`, "Share of those incidents stating a cause, pipeline against labels. Misses and false alarms cancel out.", "Overall rate"),
+  card(`κ ${REL.test_kappa.toFixed(2)}`, `On ${REL.test_n} test incidents locked away before any model was built. Rules, word-count and neural models scored 0.54–0.72.`, "Locked test"));
+document.getElementById("t-sent").textContent = `${n.sentences.toLocaleString()} training sentences, marked cause / not cause`;
+document.getElementById("t-cause").textContent = `The ${n.cause_sentences} cause sentences only`;
+document.getElementById("t-vocab").textContent = `Vocabulary of ${MODEL.sentence.terms.length.toLocaleString()} words and pairs from the training sentences`;
+document.getElementById("foot").textContent = "Example incidents are written for this demo; no company’s text is reproduced. Labels used for training are AI-generated (Claude) under a written guide and spot-checked by the team. The pipeline measures wording, not honesty.";
+load(0);
+</script>
+</body>
+</html>

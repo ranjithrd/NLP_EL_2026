@@ -1,0 +1,20 @@
+[
+ {"name": "Owns the cause", "title": "Elevated API errors", "updates": [
+   ["We are investigating elevated error rates on the API."],
+   ["We have identified the issue.", "The issue was caused by a configuration change that exhausted the database connection pool."],
+   ["A fix has been implemented and we are monitoring the results."],
+   ["This incident has been resolved."]]},
+ {"name": "Blames a third party", "title": "Delayed webhook deliveries", "updates": [
+   ["We are investigating delays in webhook deliveries."],
+   ["Some webhooks are delayed due to an outage at our upstream cloud provider."],
+   ["Webhook delivery has returned to normal."]]},
+ {"name": "Says it knows, never says what", "title": "Login failures", "updates": [
+   ["We are investigating reports of users being unable to log in."],
+   ["We have identified the root cause and are working on a fix."],
+   ["A fix has been deployed and we are monitoring the results."],
+   ["This incident has been resolved."]]},
+ {"name": "Names a vendor", "title": "Card payments failing", "updates": [
+   ["We are seeing elevated failures for card payments."],
+   ["These failures are caused by an issue at one of our card network partners."],
+   ["The partner has resolved the issue and payments are succeeding."]]}
+]

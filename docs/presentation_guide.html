@@ -118,13 +118,13 @@ svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
     <tr><td>6</td><td>Pipeline walk-through</td><td class="n">3</td><td>Pages 7–9</td><td>“Find the one sentence that says why, then judge only that sentence.”</td></tr>
     <tr><td>7</td><td>Does it work?</td><td class="n">1</td><td>Page 10</td><td>κ 0.76 on 4,060 incidents the model never saw.</td></tr>
     <tr><td>8</td><td>Results</td><td class="n">2.5</td><td>Web app stat strip and league table</td><td>Two in three incidents never say why; GitHub 95%, Anthropic 3%.</td></tr>
-    <tr><td>9</td><td>Demo</td><td class="n">3</td><td>Web app (page 13)</td><td>Pick your stack, see what you will be told, switch method.</td></tr>
+    <tr><td>9</td><td>Demo</td><td class="n">3</td><td>Web app (page 13)</td><td>Pick your stack and see what you will be told.</td></tr>
     <tr><td>10</td><td>Limits and close</td><td class="n">1</td><td>Page 14</td><td>Wording, not honesty; AI labels; short histories.</td></tr>
   </table>
 
   <h3>Tabs to have open before you start</h3>
   <ol>
-    <li><b>Web app</b>: the shared artifact link (private by default: share it from its Share menu first), or open <code>webapp/index.html</code> locally. Set the method switch to <b>AI labels</b> and pick the preset <b>Typical SaaS startup</b>.</li>
+    <li><b>Web app</b>: run <code>python3 -m http.server 8000 --directory webapp</code> from the repository and open <a href="http://localhost:8000">localhost:8000</a>. Pick the preset <b>Typical SaaS startup</b>. The methodology page is <a href="http://localhost:8000/pipeline.html">localhost:8000/pipeline.html</a></li>
     <li><b>A forthcoming status page</b>: <a href="https://www.githubstatus.com/history">githubstatus.com/history</a>. Open any recent incident.</li>
     <li><b>A quiet status page</b>: <a href="https://status.twilio.com/history">status.twilio.com/history</a> or <a href="https://status.claude.com/history">status.claude.com/history</a>.</li>
     <li><b>The raw data</b>: <a href="https://www.githubstatus.com/history.json">githubstatus.com/history.json</a> (the index we crawled) and one incident’s JSON, <code>https://www.githubstatus.com/incidents/&lt;code&gt;.json</code>, using the code from the URL in tab 2.</li>
@@ -285,7 +285,7 @@ svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
     <tr><th>Key</th><th>Sentence</th><th class="n">Step 3: P(cause)</th></tr>
     <tr><td>title</td><td>Elevated API errors</td><td class="n">0.01</td></tr>
     <tr><td>0.0</td><td>We are investigating elevated error rates on the API.</td><td class="n">0.00</td></tr>
-    <tr><td>1.0</td><td>We have identified the issue.</td><td class="n">0.11</td></tr>
+    <tr><td>1.0</td><td>We have identified the issue.</td><td class="n">0.16</td></tr>
     <tr class="hit"><td>1.1</td><td>The issue was caused by a configuration change that exhausted the database connection pool.</td><td class="n"><span class="bar" style="width:40pt"></span>0.99</td></tr>
     <tr><td>2.0</td><td>A fix has been implemented and we are monitoring the results.</td><td class="n">0.01</td></tr>
     <tr><td>3.0</td><td>This incident has been resolved.</td><td class="n">0.00</td></tr>
@@ -299,7 +299,7 @@ svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
   <div class="step"><div class="no">3</div><div><h3>Score every sentence: does it state a cause?</h3><p>A logistic regression (a weighted sum of word scores, squashed to a probability) learned from the training sentences which words push towards “cause”. The words it weights most:</p>
     <div class="grid2"><div><h4>Pushes towards cause</h4><p class="small">provider · due to · upstream · bug · caused · resulted in · caused by · regression · vendor · outage · partner · led to · because · root cause · external</p></div>
     <div><h4>Pushes away from cause</h4><p class="small">working with · investigating · are working · to investigate · working to · provide · delay · team is · the incident · cause of (as in “investigating the cause of”) · “identified” in a <i>neighbouring</i> sentence</p></div></div>
-    <p>That is why “We have identified the issue.” scores only 0.11: saying you found the problem is not saying what it is. The strict rule from the guide is learned, not hand-coded.</p></div></div>
+    <p>That is why “We have identified the issue.” scores only 0.16: saying you found the problem is not saying what it is. The strict rule from the guide is learned, not hand-coded.</p></div></div>
   <div class="step"><div class="no">4</div><div><h3>Decide for the incident</h3><p>If any sentence scores ≥ 0.5, the incident states a cause. Here sentence 1.1 (0.99) does, so <b>cause stated = yes</b>. If none does, the answer is “no cause”, locus “none”, specificity 0, and we stop.</p></div></div>
   <div class="step"><div class="no">5</div><div><h3>Who is responsible?</h3><p>A second logistic regression, trained only on cause sentences, gives each one a probability for internal, external, mixed and unclear. If several sentences passed step 4, their votes are added up, each weighted by its step-3 probability. The largest total wins. If internal and external each hold more than 35%, the incident is <b>mixed</b>.</p>
     <table class="sent" style="width:70%"><tr><th>Sentence 1.1</th><th class="n">internal</th><th class="n">external</th><th class="n">mixed</th><th class="n">unclear</th></tr><tr class="hit"><td>probability</td><td class="n">0.94</td><td class="n">0.04</td><td class="n">0.01</td><td class="n">0.01</td></tr></table>
@@ -400,6 +400,7 @@ svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
     <div class="stat"><b>8.7%</b><span>of incidents say the cause is known but never say what it is.</span></div>
   </div>
   <p class="small">All from AI labels on all 4,970 incidents. Excluding GitHub, which explains almost everything, the rate is 23.1%.</p>
+  <div class="warnbox">The web app shows the <b>sentence pipeline’s</b> figures, not these label figures. Cause stated matches (31.6% against 31.8%). The pipeline differs on the details: third party 40.5% against 45.1%, and above all mechanism and trigger 38.8% against 16.2%. It rates specificity higher than the labels do. Quote the web app’s numbers while showing the web app, and this page’s for the report.</div>
 
   <h3>1 · Companies differ enormously</h3>
   <p>Among the 25 ranked companies, the median is 20%. GitHub 94.7% and Snowflake 91.2% at the top; Stripe 55%; most between 10% and 35%; Twilio 4.8%, Reddit 4.1% and Anthropic 3.2% at the bottom. 108 of the 300 company pairs differ significantly after Holm correction.</p>
@@ -428,14 +429,14 @@ svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
   <p>The web app turns the results around. Instead of “here is our dataset”, it asks “<b>which services do you depend on?</b>” and tells you what their status pages will probably tell you during the next outage. Everything runs in the browser from precomputed results; no incident text beyond one short excerpt per example is included.</p>
 
   <div class="step"><div class="no">1</div><div><h3>Masthead and stat strip</h3><p>Point at the four-stage timeline (Identified is highlighted) and the four headline numbers.</p><div class="say">Roughly one in three incidents says why. When they do, it’s about half the time someone else’s fault.</div></div></div>
-  <div class="step"><div class="no">2</div><div><h3>Method switch (“Figures measured by”)</h3><p>Click <b>AI labels → Sentence pipeline → TF-IDF two-stage → Rules v4</b>. Every number on the page recomputes: stat strip, cards, ranking, drivers. The note under the switch says how each method works and how well it agrees with the labels on the 4,060 unseen incidents.</p><div class="say">The labels and our pipeline give nearly the same picture, 32% against 32%. The rules undercount at 25%, because they miss phrasings nobody wrote a pattern for. That’s why we built the pipeline.</div><p>Switch back to <b>AI labels</b> before continuing.</p></div></div>
+  <div class="step"><div class="no">2</div><div><h3>Pipeline note and trust tile</h3><p>Under the masthead, one line says every figure comes from the sentence pipeline and links to <b>How the pipeline works</b>. The fourth tile and the <b>How far can you trust these numbers?</b> section show its agreement with labels it never saw (κ 0.76 on 4,060 incidents, 28.4% against 28.7% stating a cause).</p><div class="say">Everything here is measured by the pipeline I just showed you, run over all 4,970 incidents.</div></div></div>
   <div class="step"><div class="no">3</div><div><h3>Your stack: presets</h3><p>Click <b>Typical SaaS startup</b> (GitHub, Vercel, Stripe, Slack, MongoDB, Twilio), then <b>AI product</b> (OpenAI, Anthropic, Supabase, Vercel, GitHub). The summary line gives the average for the chosen stack and names the most and least forthcoming service.</p></div></div>
   <div class="step"><div class="no">4</div><div><h3>Company cards</h3><p>Each selected service gets a card: a plain-English reading (“rarely says what caused an outage… ask your account contact or watch for a postmortem”), the cause-stated rate with its 95% interval, the internal/external split, the share with mechanism and trigger, warning tags for short or sampled histories, and <b>Example updates</b>, real excerpts showing a stated cause (the sentence the pipeline picked) and a silent one.</p><div class="say">Compare GitHub and Twilio. GitHub explains 95% of incidents and mostly owns the cause. Twilio explains 5%.</div></div></div>
   <div class="step"><div class="no">5</div><div><h3>Build your own stack</h3><p>Tap services in the category chips (Developer tools, Collaboration, Hosting, Data, Payments, Messaging, AI…) or click a row in <b>Every company, ranked</b>. The selection is remembered on reload. <b>Clear selection</b> resets it. Invite someone in the audience to name a service.</p></div></div>
   <div class="step"><div class="no">6</div><div><h3>Ranking, drivers, systems, glossary</h3><p>Scroll through the ranking (asterisks mark short histories, shown but not comparable), <b>When causes get stated</b> (updates, impact, late edits), <b>How well can a model read these updates?</b> (the systems table) and <b>How to read these numbers</b> (definitions, and “what this is not”).</p></div></div>
 
   <h3>What the app lets a user do, in one sentence</h3>
-  <div class="say">Pick the services you rely on and see how often their status pages explain an outage, who they tend to blame, and how specific they are. Read real examples, compare against every other company, and check the numbers hold up under four different measurement methods.</div>
+  <div class="say">Pick the services you rely on and see how often their status pages explain an outage, who they tend to blame, and how specific they are. Read real examples, compare against every other company, and see how the pipeline behind every number works.</div>
 </section>
 
 <section style="margin-top:10pt">
